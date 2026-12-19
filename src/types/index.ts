@@ -175,3 +175,67 @@ export interface ApiResponse<T> {
   success: boolean;
   message?: string;
 }
+
+export interface QuizQuestion {
+  id: string;
+  question: LocalizedText;
+  options: LocalizedText[];
+  correctIndex: number;
+  explanation: LocalizedText;
+  category: string;
+}
+
+export interface QuizResult {
+  score: number;
+  total: number;
+  percentage: number;
+  earnedPoints: number;
+  certificateIssued: boolean;
+  certificateId?: string;
+}
+
+export interface CommunityPost {
+  id: string;
+  authorName: string;
+  authorRole: string;
+  authorInitials: string;
+  subject: string;
+  title: string;
+  content: string;
+  likes: number;
+  likedByMe?: boolean;
+  createdAt: string;
+}
+
+export interface LessonReviewRequest {
+  title: string;
+  subject: string;
+  content: string;
+}
+
+export interface LessonReviewResult {
+  overallScore: number;
+  jadidAlignment: string;
+  strengths: string[];
+  improvements: string[];
+  suggestedMentorId: string;
+}
+
+export interface LeaderboardEntry {
+  rank: number;
+  userId: string;
+  fullName: string;
+  school: string;
+  points: number;
+  streakDays: number;
+  initials: string;
+}
+
+export interface CertificateItem {
+  id: string;
+  title: LocalizedText;
+  issuedAt: string;
+  score: number;
+  verificationCode: string;
+}
+
