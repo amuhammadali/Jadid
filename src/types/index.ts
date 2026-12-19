@@ -154,8 +154,8 @@ export interface KnowledgeItem {
   title: LocalizedText;
   author: LocalizedText;
   year: string;
-  type: 'book' | 'article';
-  category: 'pedagogika' | 'tarix' | 'adabiyot' | 'metodika';
+  type: 'book' | 'article' | 'hadis' | 'hikoya';
+  category: 'pedagogika' | 'tarix' | 'adabiyot' | 'metodika' | 'axloq';
   readTimeMinutes: number;
   summary: LocalizedText;
   content: LocalizedText;

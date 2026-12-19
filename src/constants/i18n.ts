@@ -136,6 +136,8 @@ export const TRANSLATIONS = {
     knowledgeSubtitle: 'Elektron kutubxona',
     books: 'Kitoblar',
     articles: 'Maqolalar',
+    hadiths: 'Hadislar',
+    stories: 'Hikoyalar',
     savedTab: 'Saqlanganlar',
     readTime: 'daq oʻqish',
     // Profile
@@ -298,6 +300,8 @@ export const TRANSLATIONS = {
     knowledgeSubtitle: 'Электрон кутубхона',
     books: 'Китоблар',
     articles: 'Мақолалар',
+    hadiths: 'Ҳадислар',
+    stories: 'Ҳикоялар',
     savedTab: 'Сақланганлар',
     readTime: 'дақ ўқиш',
     // Profile

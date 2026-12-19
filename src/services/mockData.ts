@@ -1189,4 +1189,262 @@ export const MOCK_KNOWLEDGE_ITEMS: KnowledgeItem[] = [
       { uz_lat: 'Falsafa', uz_cyr: 'Фалсафа' },
     ],
   },
+  {
+    id: 'k-h1',
+    title: {
+      uz_lat: 'Goʻzal xulq va ilm fazilati haqida hadislar',
+      uz_cyr: 'Гўзал хулқ ва илм фазилати ҳақида ҳадислар',
+    },
+    author: {
+      uz_lat: 'Imom Buxoriy va Imom Termiziy toʻplamlaridan',
+      uz_cyr: 'Имом Бухорий ва Имом Термизий тўпламларидан',
+    },
+    year: 'Hadis',
+    type: 'hadis',
+    category: 'axloq',
+    readTimeMinutes: 5,
+    summary: {
+      uz_lat: 'Inson kamoloti, goʻzal xulq, muallimlik masʼuliyati va ilm olish fazilati haqidagi sahih hadislar.',
+      uz_cyr: 'Инсон камолоти, гўзал хулқ, муаллимлик масъулияти ва илм олиш фазилати ҳақидаги саҳиҳ ҳадислар.',
+    },
+    content: {
+      uz_lat: '1. «Sizlarning eng yaxshingiz — xulqi eng goʻzal boʻlganingizdir.» (Imom Buxoriy rivoyati)\n\nPedagogik talqin: Abdulla Avloniy taʼkidlaganidek, bilim bilan birga goʻzal xulq tarbiyasini berish ustozning bosh vazifasidir.\n\n2. «Osonlashtiring, qiyinlashtirmang; xushxabar bering, bezdirmang.» (Imom Buxoriy va Muslim)\n\nPedagogik talqin: Zamonaviy darsda oʻquvchini qoʻrqitish emas, qiziqtirish va ragʻbatlantirish orqali ilmga muhabbat uygʻotish lozim.\n\n3. «Beshikdan qabrgacha ilm izlang.»\n\nPedagogik talqin: Uzluksiz oʻrganish (lifelong learning) — ham ustoz, ham shogird uchun taraqqiyot kalitidir.',
+      uz_cyr: '1. «Сизларнинг энг яхшингиз — хулқи энг гўзал бўлганингиздир.» (Имом Бухорий ривояти)\n\nПедагогик талқин: Абдулла Авлоний таъкидлаганидек, билим билан бирга гўзал хулқ тарбиясини бериш устознинг бош вазифасидир.\n\n2. «Осонлаштиринг, қийинлаштирманг; хушхабар беринг, бездирманг.» (Имом Бухорий ва Муслим)\n\nПедагогик талқин: Замонавий дарсда ўқувчини қўрқитиш эмас, қизиқтириш ва рағбатлантириш орқали илмга муҳаббат уйғотиш лозим.\n\n3. «Бешикдан қабргача илм изланг.»\n\nПедагогик талқин: Узлуксиз ўрганиш (lifelong learning) — ҳам устоз, ҳам шогирд учун тараққиёт калитидир.',
+    },
+    tags: [
+      { uz_lat: 'Hadis', uz_cyr: 'Ҳадис' },
+      { uz_lat: 'Axloq', uz_cyr: 'Ахлоқ' },
+    ],
+  },
+  {
+    id: 'k-h2',
+    title: {
+      uz_lat: 'Rostgoʻylik, omonat va hurmat haqida hadislar',
+      uz_cyr: 'Ростгўйлик, омонат ва ҳурмат ҳақида ҳадислар',
+    },
+    author: {
+      uz_lat: 'Imom Buxoriy va Abu Dovud rivoyatlaridan',
+      uz_cyr: 'Имом Бухорий ва Абу Довуд ривоятларидан',
+    },
+    year: 'Hadis',
+    type: 'hadis',
+    category: 'axloq',
+    readTimeMinutes: 5,
+    summary: {
+      uz_lat: 'Halollik, kattalarga hurmat, kichiklarga mehr va oʻzaro muomala odobi haqidagi hikmatli hadislar.',
+      uz_cyr: 'Ҳалоллик, катталарга ҳурмат, кичикларга меҳр ва ўзаро муомала одоби ҳақидаги ҳикматли ҳадислар.',
+    },
+    content: {
+      uz_lat: '1. «Rostgoʻylik ezgulikka yetaklaydi, ezgulik esa jannatga olib boradi.» (Imom Buxoriy)\n\nDarsda qoʻllash: Baholashda va uy vazifalarida akademik halollik madaniyatini shakllantirish.\n\n2. «Kichiklarimizga rahm qilmagan va kattalarimizning qadrini bilmagan kishi bizdan emas.» (Imom Termiziy)\n\nDarsda qoʻllash: Sinfda katta-kichikka hurmat, oʻzaro empatiya va hamjihatlik muhitini yaratish.\n\n3. «Ota-ona farzandiga goʻzal odobdan koʻra yaxshiroq meros qoldira olmaydi.» (Imom Termiziy)\n\nDarsda qoʻllash: Fitratning «Oila» asaridagi ota-ona va maktab hamkorligi gʻoyasi bilan bevosita uygʻundir.',
+      uz_cyr: '1. «Ростгўйлик эзгуликка етаклайди, эзгулик эса жаннатга олиб боради.» (Имом Бухорий)\n\nДарсда қўллаш: Баҳолашда ва уй вазифаларида академик ҳалоллик маданиятини шакллантириш.\n\n2. «Кичикларимизга раҳм қилмаган ва катталаримизнинг қадрини билмаган киши биздан эмас.» (Имом Термизий)\n\nДарсда қўллаш: Синфда катта-кичикка ҳурмат, ўзаро эмпатия ва ҳамжиҳатлик муҳитини яратиш.\n\n3. «Ота-она фарзандига гўзал одобдан кўра яхшироқ мерос қолдира олмайди.» (Имом Термизий)\n\nДарсда қўллаш: Фитратнинг «Оила» асаридаги ота-она ва мактаб ҳамкорлиги ғояси билан бевосита уйғундир.',
+    },
+    tags: [
+      { uz_lat: 'Hadis', uz_cyr: 'Ҳадис' },
+      { uz_lat: 'Odob', uz_cyr: 'Одоб' },
+    ],
+  },
+  {
+    id: 'k-h3',
+    title: {
+      uz_lat: 'Sabr, mehr va jamoaviy hamjihatlik hadislari',
+      uz_cyr: 'Сабр, меҳр ва жамоавий ҳамжиҳатлик ҳадислари',
+    },
+    author: {
+      uz_lat: 'Sahih hadislar toʻplamidan',
+      uz_cyr: 'Саҳиҳ ҳадислар тўпламидан',
+    },
+    year: 'Hadis',
+    type: 'hadis',
+    category: 'axloq',
+    readTimeMinutes: 4,
+    summary: {
+      uz_lat: 'Gʻazabni jilovlash, kechirimlilik va jamiyatga foydali inson boʻlish haqidagi hadislar.',
+      uz_cyr: 'Ғазабни жиловлаш, кечиримлилик ва жамиятга фойдали инсон бўлиш ҳақидаги ҳадислар.',
+    },
+    content: {
+      uz_lat: '1. «Kuchli kishi kurashda yenggan emas, balki gʻazablangan vaqtda oʻzini tuta olgan kishidir.» (Imom Buxoriy)\n\nPedagogik xulosa: Sinfdagi konfliktli vaziyatlarda muallimning vazminligi muammoni yarim yoʻlda hal qiladi.\n\n2. «Insonlarning eng yaxshisi — insonlarga koʻproq foydasi tegadiganidir.»\n\nPedagogik xulosa: Oʻquvchilarda ijtimoiy masʼuliyat va jamoaga xizmat qilish tuygʻusini tarbiyalash.',
+      uz_cyr: '1. «Кучли киши курашда енгган эмас, балки ғазабланган вақтда ўзини тута олган кишидир.» (Имом Бухорий)\n\nПедагогик хулоса: Синфдаги конфликтли вазиятларда муаллимнинг вазминлиги муаммони ярим йўлда ҳал қилади.\n\n2. «Инсонларнинг энг яхшиси — инсонларга кўпроқ фойдаси тегадиганидир.»\n\nПедагогик хулоса: Ўқувчиларда ижтимоий масъулият ва жамоага хизмат қилиш туйғусини тарбиялаш.',
+    },
+    tags: [
+      { uz_lat: 'Sabr', uz_cyr: 'Сабр' },
+      { uz_lat: 'Axloq', uz_cyr: 'Ахлоқ' },
+    ],
+  },
+  {
+    id: 'k-s1',
+    title: {
+      uz_lat: 'Ikki doʻst va halol mehnat (Jadid hikoyasi)',
+      uz_cyr: 'Икки дўст ва ҳалол меҳнат (Жадид ҳикояси)',
+    },
+    author: { uz_lat: 'Abdulla Avloniy merosidan', uz_cyr: 'Абдулла Авлоний меросидан' },
+    year: '1913',
+    type: 'hikoya',
+    category: 'adabiyot',
+    readTimeMinutes: 5,
+    summary: {
+      uz_lat: 'Chin doʻstlik, sinovli damlarda sadoqat va halol mehnatning qadri haqidagi ibratli jadid hikoyasi.',
+      uz_cyr: 'Чин дўстлик, синовли дамларда садоқат ва ҳалол меҳнатнинг қадри ҳақидаги ибратли жадид ҳикояси.',
+    },
+    content: {
+      uz_lat: 'Qadimda ikki yaqin doʻst boʻlgan ekan. Biri ilm va hunar oʻrganib, halol mehnati bilan elga naf keltirar, ikkinchisi esa yengil yoʻl bilan boyishni orzu qilar ekan. Kunlardan bir kun ular safarga chiqishibdi. Yoʻlda ogʻir sinov kelganda, yengil hayotga oʻrgangan doʻst chorasiz qolibdi. Shunda ilmli va hunarli doʻst oʻz bilimi va mehnati bilan ikkalasini ham qutqaribdi.\n\nIbrat: Avloniy yozganidek, «Ilm va hunar — hech qachon tugamaydigan xazinadir; mol-dunyo ketadi, ammo aql va odob inson bilan qoladi».',
+      uz_cyr: 'Қадимда икки яқин дўст бўлган экан. Бири илм ва ҳунар ўрганиб, ҳалол меҳнати билан элга наф келтирар, иккинчиси эса енгил йўл билан бойишни орзу қилар экан. Кунлардан бир кун улар сафарга чиқишибди. Йўлда оғир синов келганда, енгил ҳаётга ўрганган дўст чорасиз қолибди. Шунда илмли ва ҳунарли дўст ўз билими ва меҳнати билан иккаласини ҳам қутқарибди.\n\nИбрат: Авлоний ёзганидек, «Илм ва ҳунар — хеч қачон тугамайдиган хазинадир; мол-дунё кетади, аммо ақл ва одоб инсон билан қолади».',
+    },
+    tags: [
+      { uz_lat: 'Hikoya', uz_cyr: 'Ҳикоя' },
+      { uz_lat: 'Doʻstlik', uz_cyr: 'Дўстлик' },
+    ],
+  },
+  {
+    id: 'k-s2',
+    title: {
+      uz_lat: 'Vaqtni qadrlagan shogird (Jadid hikoyasi)',
+      uz_cyr: 'Вақтни қадрлаган шогирд (Жадид ҳикояси)',
+    },
+    author: { uz_lat: 'Sadriddin Ayniy («Tahzib us-sibyon»)', uz_cyr: 'Садриддин Айний («Таҳзиб ус-сибён»)' },
+    year: '1909',
+    type: 'hikoya',
+    category: 'adabiyot',
+    readTimeMinutes: 4,
+    summary: {
+      uz_lat: 'Vaqtni behuda sarflamaslik, har bir kundan foydali ilm olish haqida maktab oʻquvchilari uchun hikoya.',
+      uz_cyr: 'Вақтни беҳуда сарфламаслик, ҳар бир кундан фойдали илм олиш ҳақида мактаб ўқувчилари учун ҳикоя.',
+    },
+    content: {
+      uz_lat: 'Ustoz bir kuni shogirdlariga ikkita koʻza koʻrsatibdi: birining tubi butun, ikkinchisi esa teshik ekan. «Agar teshik koʻzaga suv quysangiz, nima boʻladi?» — deb soʻrabdi. Shogirdlar: «Suv oqib ketadi, koʻza toʻlmaydi», — deyishibdi.\n\nUstoz shunda tabassum bilan debdi: «Vaqtni behuda oʻyin va dangasalik bilan oʻtkazadigan kishining umri ham shu teshik koʻzaga oʻxshaydi. Har kun bir sahifa oʻqigan bola esa yil oxirida katta xazina toʻplaydi».',
+      uz_cyr: 'Устоз бир куни шогирдларига иккита кўза кўрсатибди: бирининг туби бутун, иккинчиси эса тешик экан. «Агар тешик кўзага сув қуйсангиз, нима бўлади?» — деб сўрабди. Шогирдлар: «Сув оқиб кетади, кўза тўлмайди», — дейишибди.\n\nУстоз шунда табассум билан дебди: «Вақтни беҳуда ўйин ва дангасалик билан ўтказадиган кишининг умри ҳам шу тешик кўзага ўхшайди. Ҳар кун бир саҳифа ўқиган бола эса йил охирида катта хазина тўплайди».',
+    },
+    tags: [
+      { uz_lat: 'Hikoya', uz_cyr: 'Ҳикоя' },
+      { uz_lat: 'Vaqt', uz_cyr: 'Вақт' },
+    ],
+  },
+  {
+    id: 'k-s3',
+    title: {
+      uz_lat: 'Ilmsiz boylikning oqibati (Jadid hikoyasi)',
+      uz_cyr: 'Илмсиз бойликнинг оқибати (Жадид ҳикояси)',
+    },
+    author: { uz_lat: 'Mahmudxoʻja Behbudiy gʻoyalari asosida', uz_cyr: 'Маҳмудхўжа Беҳбудий ғоялари асосида' },
+    year: '1911',
+    type: 'hikoya',
+    category: 'adabiyot',
+    readTimeMinutes: 5,
+    summary: {
+      uz_lat: 'Farzandga faqat mol-mulk emas, balki zamonaviy ilm va kasb-hunar oʻrgatish zarurligi haqida hikoya.',
+      uz_cyr: 'Фарзандга фақат мол-мулк эмас, балки замонавий илм ва касб-ҳунар ўргатиш зарурлиги ҳақида ҳикоя.',
+    },
+    content: {
+      uz_lat: 'Bir badavlat savdogar oʻgʻlini maktabga bermay, «Mening davlatim yetadi, oʻqib nima qiladi?» deb oʻylardi. Oʻgʻil esa yomon davralarga qoʻshilib, hisob-kitobni va kasbni bilmagani uchun bor boylikni tezda yoʻqotdi. Shunda u otasining doʻstidan najot soʻradi. Doʻsti esa unga pul emas, hunar va oʻqish-yozish oʻrgatdi.\n\nXulosa: Behbudiy taʼkidlaganidek, «Ilmsiz va tarbiyasiz qoldirilgan farzand — ota-onaning eng katta pushaymonidir».',
+      uz_cyr: 'Бир бадавлат савдогар ўғлини мактабга бермай, «Менинг давлатим етади, ўқиб нима қилади?» деб ўйларди. Ўғил эса ёмон давраларга қўшилиб, ҳисоб-китобни ва касбни билмагани учун бор бойликни тезда йўқотди. Шунда у отасининг дўстидан нажот сўради. Дўсти эса унга пул эмас, ҳунар ва ўқиш-ёзиш ўргатди.\n\nХулоса: Беҳбудий таъкидлаганидек, «Илмсиз ва тарбиясиз қолдирилган фарзанд — ота-онанинг энг катта пушаймонилир».',
+    },
+    tags: [
+      { uz_lat: 'Hikoya', uz_cyr: 'Ҳикоя' },
+      { uz_lat: 'Ilm', uz_cyr: 'Илм' },
+    ],
+  },
+  {
+    id: 'k-s4',
+    title: {
+      uz_lat: 'Ona tili va kitobga mehr (Jadid hikoyasi)',
+      uz_cyr: 'Она тили ва китобга меҳр (Жадид ҳикояси)',
+    },
+    author: { uz_lat: 'Munavvarqori («Adibi soniy» ruhida)', uz_cyr: 'Мунавварқори («Адиби соний» руҳида)' },
+    year: '1907',
+    type: 'hikoya',
+    category: 'adabiyot',
+    readTimeMinutes: 4,
+    summary: {
+      uz_lat: 'Ona tilini asrash, kitobni eʼzozlash va savodxonlikning inson hayotidagi oʻrni haqida hikoya.',
+      uz_cyr: 'Она тилини асраш, китобни эъзозлаш ва саводхонликнинг инсон ҳаётидаги ўрни ҳақида ҳикоя.',
+    },
+    content: {
+      uz_lat: 'Kichkina Kamol yangi usul maktabiga borgan birinchi haftasidayoq boʻgʻinlarni qoʻshib oʻqishni oʻrgandi. Uyga kelib, bobosiga gazeta oʻqib berganda, bobosining koʻzlariga sevinch yoshi keldi: «Bolam, sen bugun nafaqat oʻzing, balki butun xonadonimizning koʻzini ochding», — dedi.\n\nSabogʻi: Savod va kitobxonlik bir insonni emas, butun jamiyatni yorugʻlikka olib chiqadi.',
+      uz_cyr: 'Кичкина Камол янги усул мактабига борган биринчи ҳафтасидаёқ бўғинларни қўшиб ўқишни ўрганди. Уйга келиб, бобосига газета ўқиб берганда, бобосининг кўзларига севинч ёши келди: «Болам, сен бугун нафақат ўзинг, балки бутун хонадонимизнинг кўзини очдинг», — деди.\n\nСабоғи: Савод ва китобхонлик бир инсонни эмас, бутун жамиятни ёруғликка олиб чиқади.',
+    },
+    tags: [
+      { uz_lat: 'Kitobxonlik', uz_cyr: 'Китобхонлик' },
+      { uz_lat: 'Ona tili', uz_cyr: 'Она тили' },
+    ],
+  },
+  {
+    id: 'k-sm1',
+    title: {
+      uz_lat: 'Shamoili Muhammadiyya: Nutq odobi va muomala',
+      uz_cyr: 'Шамоили Муҳаммадия: Нутқ одоби ва муомала',
+    },
+    author: {
+      uz_lat: 'Imom at-Termiziy (Tarj. Sayyid Maxmud Taroziy)',
+      uz_cyr: 'Имом ат-Термизий (Тарж. Саййид Махмуд Тарозий)',
+    },
+    year: 'Shamoili Muhammadiyya',
+    type: 'hadis',
+    category: 'axloq',
+    readTimeMinutes: 6,
+    summary: {
+      uz_lat: '«Shamoili Muhammadiyya» asaridan nutq madaniyati, tushuntirish mahorati va sabr haqidagi hadislar (168, 169, 269).',
+      uz_cyr: '«Шамоили Муҳаммадия» асаридан нутқ маданияти, тушунтириш маҳорати ва сабр ҳақидаги ҳадислар (168, 169, 269).',
+    },
+    content: {
+      uz_lat: '1. Nutq ravonligi (168-hadis, Oisha r.a.): «Rasululloh sollallohu alayhi vasallamning soʻzlari paydar-pay va shoshqaloq boʻlmas edi. Balki sof-sof, har jumlalari bir-biridan alohida va ravshan boʻlardi. Majlislarida oʻtirgan odam soʻzlarini tushunib, yod ham qilib olar edi.»\n\n2. Tushuntirishda takror (169-hadis, Anas r.a.): «Mazmuni mushkul boʻlgan soʻzni xalq yaxshi tushunsin deb, uch marta qaytarib aytardilar.»\n\n3. Sabr va muloyimlik (269-hadis, Anas r.a.): «Men Rasululloh sollallohu alayhi vasallamga oʻn yil xizmat qildim. Bu uzun muddatda menga biror marta “uf” demadilar; qilgan ishimga “nima uchun bunday qilding?” yoki qilmagan ishimga “nima uchun buni qilmading?” deb ranjitmadilar.»\n\nPedagogik xulosa: Darsda aniq, dona-dona gapirish, murakkab mavzuni sabr bilan tushuntirish va oʻquvchiga muloyim muomala qilish — ustozlik odobining eng oliy namunasi.',
+      uz_cyr: '1. Нутқ равонлиги (168-ҳадис, Оиша р.а.): «Расулуллоҳ соллаллоҳу алайҳи васалламнинг сўзлари пайдар-пай ва шошқалоқ бўлмас эди. Балки соф-соф, ҳар жумлалари бир-биридан алоҳида ва равшан бўларди. Мажлисларида ўтирган одам сўзларини тушуниб, ёд ҳам қилиб олар эди.»\n\n2. Тушунтиришда такрор (169-ҳадис, Анас р.а.): «Мазмуни мушкул бўлган сўзни халқ яхши тушунсин деб, уч марта қайтариб айтардилар.»\n\n3. Сабр ва мулойимлик (269-ҳадис, Анас р.а.): «Мен Расулуллоҳ соллаллоҳу алайҳи васалламга ўн йил хизмат қилдим. Бу узун муддатда менга бирор марта “уф” демадилар; қилган ишимга “нима учун бундай қилдинг?” ёки қилмаган ишимга “нима учун буни қилмадинг?” деб ранжитмадилар.»\n\nПедагогик хулоса: Дарсда аниқ, дона-дона гапириш, мураккаб мавзуни сабр билан тушунтириш ва ўқувчига мулойим муомала қилиш — устозлик одобининг энг олий намунаси.',
+    },
+    tags: [
+      { uz_lat: 'Shamoil', uz_cyr: 'Шамоил' },
+      { uz_lat: 'Nutq odobi', uz_cyr: 'Нутқ одоби' },
+    ],
+  },
+  {
+    id: 'k-sm2',
+    title: {
+      uz_lat: 'Shamoili Muhammadiyya: Kechirimlilik, halimlik va tavoze',
+      uz_cyr: 'Шамоили Муҳаммадия: Кечиримлилик, ҳалимлик ва тавозе',
+    },
+    author: {
+      uz_lat: 'Imom at-Termiziy (Tarj. Sayyid Maxmud Taroziy)',
+      uz_cyr: 'Имом ат-Термизий (Тарж. Саййид Махмуд Тарозий)',
+    },
+    year: 'Shamoili Muhammadiyya',
+    type: 'hadis',
+    category: 'axloq',
+    readTimeMinutes: 7,
+    summary: {
+      uz_lat: 'Yomonlikka yaxshilik bilan javob berish (Zayd ibn Saʼna voqeasi), birovni ayblamaslik va kamtarlik (271, 275-hadislar).',
+      uz_cyr: 'Ёмонликка яхшилик билан жавоб бериш (Зайд ибн Саъна воқеаси), бировни айбламаслик ва камтарлик (271, 275-ҳадислар).',
+    },
+    content: {
+      uz_lat: '1. Kechirimlilik va halimlik (271-hadis, Oisha r.a.): «Bir kishi Janobga yomonlik qilsa, u kishi yomonlik qilmas edilar, balki afv etar edilar.» Zayd ibn Saʼna qarz soʻrab qoʻpol muomala qilganda ham, gʻazablanmasdan tabassum bilan haqqini ortigʻi bilan ado etganlar.\n\n2. Uch yuksak xulq (275-hadis, Hasan r.a.): «Uch narsadan oʻzlarini tiyar edilar: hech kimni yuziga yomonlamas edilar, hech kimni ortidan ayblamas edilar, hech kimning aybini topish uchun tajassus (kovlashtirish) qilmas edilar.»\n\n3. Kamtarlik (257-hadis): Bir ayol hojatini aytmoqchi boʻlganda, «Madina koʻchalaridan qaysi birini xohlasang, oʻsha yerda oʻtirib arzingni eshitay», — deb tavoze koʻrsatganlar.\n\nPedagogik xulosa: Oʻqituvchi sinfdagi nizolarda shaxsiy ranjishdan ustun turishi, oʻquvchining aybini ommaga oshkor qilmasligi zarur.',
+      uz_cyr: '1. Кечиримлилик ва ҳалимлик (271-ҳадис, Оиша р.а.): «Бир киши Жанобга ёмонлик қилса, у киши ёмонлик қилмас эдилар, балки афв этар эдилар.» Зайд ибн Саъна қарз сўраб қўпол муомала қилганда ҳам, ғазабланмасдан табассум билан ҳаққини ортиғи билан адо этганлар.\n\n2. Уч юксак хулқ (275-ҳадис, Ҳасан р.а.): «Уч нарсадан ўзларини тияр эдилар: ҳеч кимни юзига ёмонламас эдилар, ҳеч кимни ортидан айбламас эдилар, ҳеч кимнинг айбини топиш учун тажассус (ковлаштириш) қилмас эдилар.»\n\n3. Камтарлик (257-ҳадис): Бир аёл ҳожатини айтмоқчи бўлганда, «Мадина кўчаларидан қайси бирини хоҳласанг, ўша ерда ўтириб арзингни эшитай», — деб тавозе кўрсатганлар.\n\nПедагогик хулоса: Ўқитувчи синфдаги низоларда шахсий ранжишдан устун туриши, ўқувчининг айбини оммага ошкор қилмаслиги зарур.',
+    },
+    tags: [
+      { uz_lat: 'Shamoil', uz_cyr: 'Шамоил' },
+      { uz_lat: 'Halimlik', uz_cyr: 'Ҳалимлик' },
+    ],
+  },
+  {
+    id: 'k-sm3',
+    title: {
+      uz_lat: 'Shamoili Muhammadiyya: Tabassum, xatoni tuzatish va ustoz tanlash',
+      uz_cyr: 'Шамоили Муҳаммадия: Табассум, хатони тузатиш ва устоз танлаш',
+    },
+    author: {
+      uz_lat: 'Imom at-Termiziy (Tarj. Sayyid Maxmud Taroziy)',
+      uz_cyr: 'Имом ат-Термизий (Тарж. Саййид Махмуд Тарозий)',
+    },
+    year: 'Shamoili Muhammadiyya',
+    type: 'hadis',
+    category: 'axloq',
+    readTimeMinutes: 5,
+    summary: {
+      uz_lat: 'Ochiq chehra va tabassum, odamni izza qilmasdan xatosini toʻgʻrilash hamda ishonchli ustozdan ilm olish (172, 270, 326).',
+      uz_cyr: 'Очиқ чеҳра ва табассум, одамни изза қилмасдан хатосини тўғрилаш ҳамда ишончли устоздан илм олиш (172, 270, 326).',
+    },
+    content: {
+      uz_lat: '1. Tabassum bilan muloqot (172-hadis): «Rasululloh sollallohu alayhi vasallamdan ziyoda tabassum qiladigan bir zotni koʻrmadim — oʻzlari naqadar gʻamda boʻlsalar ham, sahobalarga tabassum bilan muloqot etar edilar.»\n\n2. Yuziga aytib ranjitmaslik (270-hadis): Bir kishida nomunosib holatni koʻrsalar, uning yuziga aytib izza qilmas, balki ketganidan keyin umumiy tarzda toʻgʻri yoʻlni tushuntirar edilar.\n\n3. Ustoz va ilm masʼuliyati (326-hadis, Imom ibn Sirin): «Ilmni kimlardan olayotganingizga qaranglar — ustoz va shogird suhbatining taʼsiri uzoq zamon qoladi.»\n\nPedagogik xulosa: Sinfga tabassum bilan kirish, oʻquvchini shaxsan kamsitmasdan toʻgʻrilash va muallimning shaxsiy maʼnaviy pokligi tarbiyaning asosidir.',
+      uz_cyr: '1. Табассум билан мулоқот (172-ҳадис): «Расулуллоҳ соллаллоҳу алайҳи васалламдан зиёда табассум қиладиган бир зотни кўрмадим — ўзлари нақадар ғамда бўлсалар ҳам, саҳобаларга табассум билан мулоқот этар эдилар.»\n\n2. Юзига айтиб ранжитмаслик (270-ҳадис): Бир кишида номуносиб ҳолатни кўрсалар, унинг юзига айтиб изза қилмас, балки кетганидан кейин умумий тарзда тўғри йўлни тушунтирар эдилар.\n\n3. Устоз ва илм масъулияти (326-ҳадис, Имом ибн Сирин): «Илмни кимлардан олаётганингизга қаранглар — устоз ва шогирд суҳбатининг таъсири узоқ замон қолади.»\n\nПедагогик хулоса: Синфга табассум билан кириш, ўқувчини шахсан камситмасдан тўғрилаш ва муаллимнинг шахсий маънавий поклиги тарбиянинг асосидир.',
+    },
+    tags: [
+      { uz_lat: 'Shamoil', uz_cyr: 'Шамоил' },
+      { uz_lat: 'Ustoz odobi', uz_cyr: 'Устоз одоби' },
+    ],
+  },
 ];

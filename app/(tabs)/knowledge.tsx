@@ -26,7 +26,14 @@ import { useTranslation } from '../../src/hooks/useTranslation';
 import { knowledgeService } from '../../src/services/modulesService';
 import { useAppStore } from '../../src/store/useAppStore';
 
-type FilterTab = 'all' | 'pedagogika' | 'metodika' | 'tarix' | 'saved';
+type FilterTab =
+  | 'all'
+  | 'hadis'
+  | 'hikoya'
+  | 'pedagogika'
+  | 'metodika'
+  | 'tarix'
+  | 'saved';
 
 export default function KnowledgeScreen() {
   const router = useRouter();
@@ -50,6 +57,8 @@ export default function KnowledgeScreen() {
 
   const tabs: { key: FilterTab; label: string }[] = [
     { key: 'all', label: t('all') },
+    { key: 'hadis', label: t('hadiths') },
+    { key: 'hikoya', label: t('stories') },
     { key: 'pedagogika', label: 'Pedagogika' },
     { key: 'metodika', label: 'Metodika' },
     { key: 'tarix', label: 'Tarix' },
@@ -63,6 +72,8 @@ export default function KnowledgeScreen() {
           ? true
           : filter === 'saved'
           ? savedIds.includes(item.id)
+          : filter === 'hadis' || filter === 'hikoya'
+          ? item.type === filter
           : item.category === filter;
 
       const q = search.trim().toLowerCase();
@@ -151,8 +162,20 @@ export default function KnowledgeScreen() {
               >
                 <View style={styles.topRow}>
                   <Badge
-                    label={item.type === 'book' ? t('books') : t('articles')}
-                    variant={item.type === 'book' ? 'primary' : 'accent'}
+                    label={
+                      item.type === 'hadis'
+                        ? t('hadiths')
+                        : item.type === 'hikoya'
+                        ? t('stories')
+                        : item.type === 'book'
+                        ? t('books')
+                        : t('articles')
+                    }
+                    variant={
+                      item.type === 'book' || item.type === 'hadis'
+                        ? 'primary'
+                        : 'accent'
+                    }
                   />
                   <Pressable
                     onPress={() => toggleSave(item.id)}

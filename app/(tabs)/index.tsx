@@ -579,7 +579,15 @@ export default function HomeDashboardScreen() {
             >
               <View style={styles.matTop}>
                 <Badge
-                  label={item.type === 'book' ? t('books') : t('articles')}
+                  label={
+                    item.type === 'hadis'
+                      ? t('hadiths')
+                      : item.type === 'hikoya'
+                      ? t('stories')
+                      : item.type === 'book'
+                      ? t('books')
+                      : t('articles')
+                  }
                 />
                 <Text style={[styles.readTime, { color: colors.textMuted }]}>
                   {item.readTimeMinutes} {t('readTime')}

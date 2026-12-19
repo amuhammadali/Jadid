@@ -66,7 +66,15 @@ export default function KnowledgeDetailScreen() {
       style={[styles.safe, { backgroundColor: colors.background }]}
     >
       <ScreenHeader
-        title={item.type === 'book' ? t('books') : t('articles')}
+        title={
+          item.type === 'hadis'
+            ? t('hadiths')
+            : item.type === 'hikoya'
+            ? t('stories')
+            : item.type === 'book'
+            ? t('books')
+            : t('articles')
+        }
         showBack
         rightElement={
           <Pressable
