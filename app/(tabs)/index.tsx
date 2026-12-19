@@ -51,85 +51,88 @@ export default function HomeDashboardScreen() {
 
   const featuredMentor = mentors[0];
 
-  const quickModules = [
+  const coreModules = [
     {
       id: 'chat',
       label: t('modChat'),
-      desc: 'AI ustoz bilan muloqot',
+      desc: 'AI ustoz bilan suhbat',
       icon: 'chatbubble-ellipses-outline' as const,
       color: '#16203B',
       route: '/(tabs)/chat',
     },
     {
-      id: 'voice',
-      label: t('modVoice'),
-      desc: 'Ovozli savol-javob',
-      icon: 'mic-outline' as const,
+      id: 'mentor',
+      label: t('modMentor'),
+      desc: '11 nafar mutafakkir',
+      icon: 'people-outline' as const,
       color: '#0369A1',
-      route: '/voice',
-    },
-    {
-      id: 'simulator',
-      label: t('modSimulator'),
-      desc: 'Pedagogik keyslar',
-      icon: 'game-controller-outline' as const,
-      color: '#15803D',
-      route: '/simulator',
-    },
-    {
-      id: 'conflict',
-      label: t('modConflict'),
-      desc: 'Nizolarni hal etish',
-      icon: 'git-compare-outline' as const,
-      color: '#B45309',
-      route: '/conflict',
-    },
-    {
-      id: 'method',
-      label: t('modMethod'),
-      desc: 'Dars rejasi tuzish',
-      icon: 'create-outline' as const,
-      color: '#6D28D9',
-      route: '/method',
-    },
-    {
-      id: 'values',
-      label: t('modValues'),
-      desc: '7 milliy qadriyat',
-      icon: 'heart-outline' as const,
-      color: '#BE123C',
-      route: '/values',
+      route: '/(tabs)/mentor',
     },
     {
       id: 'quiz',
       label: t('modQuiz'),
-      desc: 'Attestatsiya testi',
+      desc: 'Oson, Oʻrta, Qiyin',
       icon: 'school-outline' as const,
       color: '#0F766E',
       route: '/quiz',
     },
     {
+      id: 'knowledge',
+      label: t('modKnowledge'),
+      desc: 'Elektron kutubxona',
+      icon: 'library-outline' as const,
+      color: '#B45309',
+      route: '/(tabs)/knowledge',
+    },
+  ];
+
+  const extraTools = [
+    {
+      id: 'voice',
+      label: t('modVoice'),
+      icon: 'mic-outline' as const,
+      route: '/voice',
+    },
+    {
+      id: 'simulator',
+      label: t('modSimulator'),
+      icon: 'game-controller-outline' as const,
+      route: '/simulator',
+    },
+    {
+      id: 'conflict',
+      label: t('modConflict'),
+      icon: 'git-compare-outline' as const,
+      route: '/conflict',
+    },
+    {
+      id: 'method',
+      label: t('modMethod'),
+      icon: 'create-outline' as const,
+      route: '/method',
+    },
+    {
       id: 'reviewer',
       label: t('modReviewer'),
-      desc: 'Konspekt tahlili',
       icon: 'document-text-outline' as const,
-      color: '#4338CA',
       route: '/lesson-review',
+    },
+    {
+      id: 'values',
+      label: t('modValues'),
+      icon: 'heart-outline' as const,
+      route: '/values',
     },
     {
       id: 'community',
       label: t('modCommunity'),
-      desc: 'Ustozlar forumi',
       icon: 'people-circle-outline' as const,
-      color: '#B91C1C',
       route: '/community',
     },
     {
       id: 'leaderboard',
       label: t('modLeaderboard'),
-      desc: 'Reyting & Sertifikat',
       icon: 'trophy-outline' as const,
-      color: '#B45309',
       route: '/leaderboard',
     },
   ];
@@ -153,7 +156,7 @@ export default function HomeDashboardScreen() {
             </View>
             <View>
               <Text style={[styles.greeting, { color: colors.textSecondary }]}>
-                {greeting},
+                {greeting} • {user?.role || 'Oʻqituvchi'}
               </Text>
               <Text style={[styles.userName, { color: colors.text }]}>
                 {user?.fullName || 'Ustoz'}
@@ -249,12 +252,12 @@ export default function HomeDashboardScreen() {
           </Card>
         ) : null}
 
-        {/* Quick Actions Grid (2-column rich cards) */}
+        {/* Core 4 Quick Actions */}
         <Text style={[styles.sectionTitle, { color: colors.text }]}>
           {t('quickActions')}
         </Text>
         <View style={styles.grid}>
-          {quickModules.map((mod) => (
+          {coreModules.map((mod) => (
             <Pressable
               key={mod.id}
               onPress={() => router.push(mod.route as any)}
@@ -294,6 +297,37 @@ export default function HomeDashboardScreen() {
             </Pressable>
           ))}
         </View>
+
+        {/* Compact Extra Tools Strip */}
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.toolsStrip}
+        >
+          {extraTools.map((tool) => (
+            <Pressable
+              key={tool.id}
+              onPress={() => router.push(tool.route as any)}
+              style={({ pressed }) => [
+                styles.toolPill,
+                {
+                  backgroundColor: colors.surface,
+                  borderColor: colors.border,
+                  opacity: pressed ? 0.8 : 1,
+                },
+              ]}
+            >
+              <Ionicons
+                name={tool.icon}
+                size={16}
+                color={COLORS.accentDark}
+              />
+              <Text style={[styles.toolLabel, { color: colors.text }]}>
+                {tool.label}
+              </Text>
+            </Pressable>
+          ))}
+        </ScrollView>
 
         {/* Recommended Jadids */}
         <View style={styles.sectionHeader}>
@@ -638,6 +672,24 @@ const styles = StyleSheet.create({
   modDesc: {
     fontSize: 11,
     marginTop: 1,
+  },
+  toolsStrip: {
+    gap: 8,
+    paddingTop: 12,
+    paddingBottom: 4,
+  },
+  toolPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 13,
+    paddingVertical: 9,
+    borderRadius: RADIUS.full,
+    borderWidth: 1,
+  },
+  toolLabel: {
+    fontSize: 12,
+    fontWeight: '700',
   },
   horizontalList: {
     gap: 12,
