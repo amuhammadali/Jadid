@@ -89,7 +89,7 @@ export default function OnboardingScreen() {
     >
       <View style={styles.topBar}>
         <Text style={[styles.brand, { color: colors.text }]}>
-          JADID <Text style={{ color: COLORS.accent }}>AI</Text>
+          TAFAKKUR <Text style={{ color: COLORS.accent }}>AI</Text>
         </Text>
         <Pressable onPress={handleFinish} hitSlop={10}>
           <Text style={[styles.skip, { color: colors.textSecondary }]}>

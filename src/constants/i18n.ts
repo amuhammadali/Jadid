@@ -2,7 +2,7 @@ import { AppLanguage, LocalizedText } from '../types';
 
 export const TRANSLATIONS = {
   uz_lat: {
-    appName: 'JADID AI',
+    appName: 'Tafakkur AI',
     slogan: 'Ajdodlar tafakkuri, zamonaviy pedagogika, kelajak avlodi.',
     loading: 'Yuklanmoqda...',
     retry: 'Qayta urinish',
@@ -164,7 +164,7 @@ export const TRANSLATIONS = {
     leaderboardSubtitle: 'Faol pedagoglar va yutuqlar',
   },
   uz_cyr: {
-    appName: 'JADID AI',
+    appName: 'Tafakkur AI',
     slogan: 'Аждодлар тафаккури, замонавий педагогика, келажак авлоди.',
     loading: 'Юкланмоқда...',
     retry: 'Қайта уриниш',

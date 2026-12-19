@@ -4,6 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import {
+  Image,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -242,9 +243,11 @@ export default function HomeDashboardScreen() {
         {/* Top Greeting Header */}
         <View style={styles.headerRow}>
           <View style={styles.brandRow}>
-            <View style={styles.miniCrest}>
-              <Ionicons name="sparkles" size={14} color={COLORS.accent} />
-            </View>
+            <Image
+              source={require('../../assets/icon.png')}
+              style={styles.miniCrest}
+              resizeMode="cover"
+            />
             <View>
               <Text style={[styles.greeting, { color: colors.textSecondary }]}>
                 {greeting} • {user?.role || 'Oʻqituvchi'}
@@ -357,7 +360,7 @@ export default function HomeDashboardScreen() {
         >
           <View style={styles.heroTop}>
             <View>
-              <Text style={styles.heroEyebrow}>JADID AI • AKADEMIYA</Text>
+              <Text style={styles.heroEyebrow}>TAFAKKUR AI • AKADEMIYA</Text>
               <Text style={styles.heroTitle}>{t('progressTitle')}</Text>
             </View>
             <View style={styles.streakPill}>
@@ -669,14 +672,11 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   miniCrest: {
-    width: 32,
-    height: 32,
-    borderRadius: 10,
-    backgroundColor: COLORS.primary,
-    borderWidth: 1,
+    width: 36,
+    height: 36,
+    borderRadius: 11,
+    borderWidth: 1.5,
     borderColor: COLORS.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   greeting: {
     fontSize: 12,

@@ -175,7 +175,7 @@ export default function ProfileScreen() {
             <Text style={styles.phdTitle}>PhD Ilmiy-Metodik Platforma</Text>
           </View>
           <Text style={styles.phdBody}>
-            JADID AI — jadid mutafakkirlarining pedagogik merosini zamonaviy
+            Tafakkur AI — jadid mutafakkirlarining pedagogik merosini zamonaviy
             sun’iy intellekt bilan uyg‘unlashtiruvchi ilmiy-amaliy ta’lim
             tizimi (v1.0.0).
           </Text>
@@ -286,7 +286,7 @@ export default function ProfileScreen() {
             <Text style={styles.phdTitle}>PhD Ilmiy-Metodik Platforma</Text>
           </View>
           <Text style={styles.phdBody}>
-            JADID AI — jadid mutafakkirlarining pedagogik merosini zamonaviy
+            Tafakkur AI — jadid mutafakkirlarining pedagogik merosini zamonaviy
             sun’iy intellekt bilan uyg‘unlashtiruvchi ilmiy-amaliy ta’lim
             tizimi (v1.0.0).
           </Text>

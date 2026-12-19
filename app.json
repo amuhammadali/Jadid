@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "JADID AI",
-    "slug": "jadid-ai",
-    "scheme": "jadid-ai",
+    "name": "Tafakkur AI",
+    "slug": "tafakkur-ai",
+    "scheme": "tafakkur-ai",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
