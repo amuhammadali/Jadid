@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useMutation } from '@tanstack/react-query';
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Badge } from '../src/components/ui/Badge';
 import { Button } from '../src/components/ui/Button';
@@ -206,7 +206,44 @@ export default function JadidMethodScreen() {
 
         {plan ? (
           <Card style={styles.planCard}>
-            <Badge label={t('generatedPlan')} variant="success" />
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
+              <Badge label={t('generatedPlan')} variant="success" />
+              <Pressable
+                onPress={() => {
+                  const stagesText = plan.stages
+                    .map(
+                      (s) =>
+                        `${s.name} (${s.minutes} daq)\n${s.description}\nTavsiya: ${s.teacherAction}`
+                    )
+                    .join('\n\n');
+                  Share.share({
+                    message: `${plan.title}\n${plan.subject} • ${plan.grade}\n\n${stagesText}\n\nBaholash: ${plan.assessment}\nUyga vazifa: ${plan.homework}`,
+                  });
+                }}
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}
+              >
+                <Ionicons
+                  name="share-outline"
+                  size={16}
+                  color={COLORS.accentDark}
+                />
+                <Text
+                  style={{
+                    fontSize: 12,
+                    fontWeight: '700',
+                    color: COLORS.accentDark,
+                  }}
+                >
+                  Ulashish
+                </Text>
+              </Pressable>
+            </View>
             <Text style={[styles.planTitle, { color: colors.text }]}>
               {plan.title}
             </Text>

@@ -34,6 +34,8 @@ export default function ProfileScreen() {
   const setNotificationsEnabled = useSettingsStore(
     (s) => s.setNotificationsEnabled
   );
+  const dailyReminderTime = useSettingsStore((s) => s.dailyReminderTime);
+  const setDailyReminderTime = useSettingsStore((s) => s.setDailyReminderTime);
   const [backendStatus, setBackendStatus] = useState<'idle' | 'online' | 'offline'>('idle');
 
   const handleCheckBackend = async () => {
@@ -221,6 +223,46 @@ export default function ProfileScreen() {
               thumbColor={COLORS.white}
             />
           </View>
+
+          {notificationsEnabled ? (
+            <View style={{ marginTop: 4, gap: 8 }}>
+              <Text style={{ fontSize: 12, color: colors.textSecondary }}>
+                Kun hikmati eslatma vaqti:
+              </Text>
+              <View style={{ flexDirection: 'row', gap: 8 }}>
+                {(['08:00', '12:00', '18:00'] as const).map((tm) => {
+                  const active = dailyReminderTime === tm;
+                  return (
+                    <Pressable
+                      key={tm}
+                      onPress={() => setDailyReminderTime(tm)}
+                      style={{
+                        flex: 1,
+                        paddingVertical: 8,
+                        borderRadius: RADIUS.md,
+                        borderWidth: 1,
+                        alignItems: 'center',
+                        backgroundColor: active
+                          ? COLORS.primary
+                          : colors.background,
+                        borderColor: active ? COLORS.accent : colors.border,
+                      }}
+                    >
+                      <Text
+                        style={{
+                          fontSize: 12,
+                          fontWeight: '700',
+                          color: active ? COLORS.accent : colors.text,
+                        }}
+                      >
+                        {tm}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+          ) : null}
         </Card>
 
         <Card style={styles.settingsCard}>

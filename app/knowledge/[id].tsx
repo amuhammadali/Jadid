@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams } from 'expo-router';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Badge } from '../../src/components/ui/Badge';
@@ -23,6 +23,7 @@ export default function KnowledgeDetailScreen() {
   const { t, loc } = useTranslation();
   const savedIds = useAppStore((s) => s.savedKnowledgeIds);
   const toggleSave = useAppStore((s) => s.toggleSaveKnowledge);
+  const setLastReadKnowledgeId = useAppStore((s) => s.setLastReadKnowledgeId);
 
   const { data: items = [], isLoading } = useQuery({
     queryKey: ['knowledge'],
@@ -30,6 +31,12 @@ export default function KnowledgeDetailScreen() {
   });
 
   const item = items.find((k) => k.id === id);
+
+  useEffect(() => {
+    if (item?.id) {
+      setLastReadKnowledgeId(item.id);
+    }
+  }, [item?.id]);
   const isSaved = item ? savedIds.includes(item.id) : false;
 
   if (isLoading) {

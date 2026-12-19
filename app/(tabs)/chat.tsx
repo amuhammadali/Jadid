@@ -9,6 +9,7 @@ import {
   Platform,
   Pressable,
   ScrollView,
+  Share,
   StyleSheet,
   Text,
   TextInput,
@@ -359,11 +360,49 @@ export default function JadidChatScreen() {
                     </View>
                   ) : null}
 
-                  <Text
-                    style={[styles.timeMuted, { color: colors.textMuted }]}
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      marginTop: 4,
+                    }}
                   >
-                    {item.timestamp}
-                  </Text>
+                    <Pressable
+                      onPress={() => {
+                        const msg = item.structured
+                          ? `${item.text}\n\nManba: ${item.structured.source}\nTavsiya: ${item.structured.aiRecommendation}`
+                          : item.text;
+                        Share.share({ message: msg });
+                      }}
+                      style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        gap: 4,
+                      }}
+                      hitSlop={8}
+                    >
+                      <Ionicons
+                        name="share-outline"
+                        size={15}
+                        color={COLORS.accentDark}
+                      />
+                      <Text
+                        style={{
+                          fontSize: 12,
+                          fontWeight: '700',
+                          color: COLORS.accentDark,
+                        }}
+                      >
+                        Ulashish
+                      </Text>
+                    </Pressable>
+                    <Text
+                      style={[styles.timeMuted, { color: colors.textMuted }]}
+                    >
+                      {item.timestamp}
+                    </Text>
+                  </View>
                 </Card>
               </View>
             );
