@@ -178,6 +178,7 @@ export interface ApiResponse<T> {
 
 export interface QuizQuestion {
   id: string;
+  difficulty: 'easy' | 'medium' | 'hard';
   question: LocalizedText;
   options: LocalizedText[];
   correctIndex: number;

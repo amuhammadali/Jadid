@@ -8,85 +8,7 @@ import {
   QuizResult,
 } from '../types';
 import { apiClient, simulateNetworkDelay, USE_MOCK_API } from './api';
-
-const MOCK_QUIZ: QuizQuestion[] = [
-  {
-    id: 'q-1',
-    category: 'Pedagogika',
-    question: {
-      uz_lat: '«Tarbiya biz uchun yo hayot – yo mamot» hikmati qaysi jadid mutafakkiriga tegishli?',
-      uz_cyr: '«Тарбия биз учун ё ҳаёт – ё мамот» ҳикмати қайси жадид мутафаккирига тегишли?',
-    },
-    options: [
-      { uz_lat: 'Abdulla Avloniy', uz_cyr: 'Абдулла Авлоний' },
-      { uz_lat: 'Isʼhoqxon Ibrat', uz_cyr: 'Исҳоқхон Ибрат' },
-      { uz_lat: 'Abdurauf Fitrat', uz_cyr: 'Абдурауф Фитрат' },
-      { uz_lat: 'Munavvarqori', uz_cyr: 'Мунавварқори' },
-    ],
-    correctIndex: 0,
-    explanation: {
-      uz_lat: 'Abdulla Avloniy ushbu mashhur fikrni «Turkiy guliston yoxud axloq» asarida yozgan.',
-      uz_cyr: 'Абдулла Авлоний ушбу машҳур фикрни «Туркий гулистон ёхуд ахлоқ» асарида ёзган.',
-    },
-  },
-  {
-    id: 'q-2',
-    category: 'Metodika',
-    question: {
-      uz_lat: 'Toshkentda ilk «usuli savtiya» (tovush metodi) maktabini kim ochgan?',
-      uz_cyr: 'Тошкентда илк «усули савтия» (товуш методи) мактабини ким очган?',
-    },
-    options: [
-      { uz_lat: 'Mahmudxoʻja Behbudiy', uz_cyr: 'Маҳмудхўжа Беҳбудий' },
-      { uz_lat: 'Munavvarqori Abdurashidxonov', uz_cyr: 'Мунавварқори Абдурашидхонов' },
-      { uz_lat: 'Abdulla Qodiriy', uz_cyr: 'Абдулла Қодирий' },
-      { uz_lat: 'Choʻlpon', uz_cyr: 'Чўлпон' },
-    ],
-    correctIndex: 1,
-    explanation: {
-      uz_lat: 'Munavvarqori 1901-yilda Toshkentda usuli savtiya maktabini ochib, «Adibi avval» darsligini yaratgan.',
-      uz_cyr: 'Мунавварқори 1901 йилда Тошкентда усули савтия мактабини очиб, «Адиби аввал» дарслигини яратган.',
-    },
-  },
-  {
-    id: 'q-3',
-    category: 'Til va Maʼrifat',
-    question: {
-      uz_lat: '«Ikki emas, toʻrt til lozim» maqolasi muallifi kim?',
-      uz_cyr: '«Икки эмас, тўрт тил лозим» мақоласи муаллифи ким?',
-    },
-    options: [
-      { uz_lat: 'Abdurauf Fitrat', uz_cyr: 'Абдурауф Фитрат' },
-      { uz_lat: 'Mahmudxoʻja Behbudiy', uz_cyr: 'Маҳмудхўжа Беҳбудий' },
-      { uz_lat: 'Abdulla Avloniy', uz_cyr: 'Абдулла Авлоний' },
-      { uz_lat: 'Hamza Hakimzoda', uz_cyr: 'Ҳамза Ҳакимзода' },
-    ],
-    correctIndex: 1,
-    explanation: {
-      uz_lat: 'Mahmudxoʻja Behbudiy 1913-yilda «Oyina» jurnalida koʻp tillilikning ahamiyatini asoslab bergan.',
-      uz_cyr: 'Маҳмудхўжа Беҳбудий 1913 йилда «Ойина» журналида кўп тиллиликнинг аҳамиятини асослаб берган.',
-    },
-  },
-  {
-    id: 'q-4',
-    category: 'Oila va Tarbiya',
-    question: {
-      uz_lat: 'Abdurauf Fitratning oila va bola tarbiyasiga bagʻishlangan asari qaysi?',
-      uz_cyr: 'Абдурауф Фитратнинг оила ва бола тарбиясига бағишланган асари қайси?',
-    },
-    options: [
-      { uz_lat: 'Padarkush', uz_cyr: 'Падаркуш' },
-      { uz_lat: 'Lugʻati sitta al-sina', uz_cyr: 'Луғати ситта ал-сина' },
-      { uz_lat: 'Oila', uz_cyr: 'Оила' },
-      { uz_lat: 'Birinchi muallim', uz_cyr: 'Биринчи муаллим' },
-    ],
-    correctIndex: 2,
-    explanation: {
-      uz_lat: 'Fitrat 1914-yilda «Oila» asarida jismoniy, aqliy va axloqiy tarbiya uygʻunligini bayon qilgan.',
-      uz_cyr: 'Фитрат 1914 йилда «Оила» асарида жисмоний, ақлий ва ахлоқий тарбия уйғунлигини баён қилган.',
-    },
-  },
-];
+import { QUIZ_QUESTIONS_BANK } from './quizData';
 
 let MOCK_POSTS: CommunityPost[] = [
   {
@@ -168,32 +90,48 @@ const MOCK_CERTIFICATES: CertificateItem[] = [
 ];
 
 export const expansionService = {
-  async getQuizQuestions(): Promise<QuizQuestion[]> {
+  async getQuizQuestions(
+    difficulty: 'easy' | 'medium' | 'hard' = 'easy'
+  ): Promise<QuizQuestion[]> {
     if (USE_MOCK_API) {
-      await simulateNetworkDelay(250);
-      return MOCK_QUIZ;
+      await simulateNetworkDelay(220);
+      return QUIZ_QUESTIONS_BANK.filter((q) => q.difficulty === difficulty);
     }
-    const { data } = await apiClient.get<QuizQuestion[]>('/quiz/questions');
+    const { data } = await apiClient.get<QuizQuestion[]>(
+      `/quiz/questions?difficulty=${difficulty}`
+    );
     return data;
   },
 
-  async submitQuiz(answers: number[]): Promise<QuizResult> {
+  async submitQuiz(payload: {
+    answers: number[];
+    difficulty: 'easy' | 'medium' | 'hard';
+  }): Promise<QuizResult> {
     if (USE_MOCK_API) {
-      await simulateNetworkDelay(400);
+      await simulateNetworkDelay(380);
+      const questions = QUIZ_QUESTIONS_BANK.filter(
+        (q) => q.difficulty === payload.difficulty
+      );
       let score = 0;
-      MOCK_QUIZ.forEach((q, i) => {
-        if (answers[i] === q.correctIndex) score += 1;
+      questions.forEach((q, i) => {
+        if (payload.answers[i] === q.correctIndex) score += 1;
       });
-      const total = MOCK_QUIZ.length;
-      const percentage = Math.round((score / total) * 100);
-      const earnedPoints = score * 30;
+      const total = questions.length;
+      const percentage = Math.round((score / Math.max(1, total)) * 100);
+      const multiplier =
+        payload.difficulty === 'hard'
+          ? 40
+          : payload.difficulty === 'medium'
+          ? 30
+          : 20;
+      const earnedPoints = score * multiplier;
       const certificateIssued = percentage >= 80;
       if (certificateIssued) {
         MOCK_CERTIFICATES.unshift({
           id: `cert-${Date.now()}`,
           title: {
-            uz_lat: 'Jadid pedagogikasi attestatsiyasi',
-            uz_cyr: 'Жадид педагогикаси аттестацияси',
+            uz_lat: `Jadid pedagogikasi attestatsiyasi (${payload.difficulty})`,
+            uz_cyr: `Жадид педагогикаси аттестацияси (${payload.difficulty})`,
           },
           issuedAt: new Date().toISOString().split('T')[0],
           score: percentage,
@@ -202,7 +140,7 @@ export const expansionService = {
       }
       return { score, total, percentage, earnedPoints, certificateIssued };
     }
-    const { data } = await apiClient.post<QuizResult>('/quiz/submit', { answers });
+    const { data } = await apiClient.post<QuizResult>('/quiz/submit', payload);
     return data;
   },
 

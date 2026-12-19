@@ -255,6 +255,289 @@ export const MOCK_MENTORS: JadidMentor[] = [
       },
     ],
   },
+  {
+    id: 'qodiriy',
+    name: {
+      uz_lat: 'Abdulla Qodiriy',
+      uz_cyr: 'Абдулла Қодирий',
+    },
+    years: '1894 – 1938',
+    birthPlace: {
+      uz_lat: 'Toshkent',
+      uz_cyr: 'Тошкент',
+    },
+    specialty: {
+      uz_lat: 'Oʻzbek romanchiligi asoschisi, adib, publitsist',
+      uz_cyr: 'Ўзбек романчилиги асосчиси, адиб, публицист',
+    },
+    category: 'adib',
+    initials: 'AQ',
+    accentColor: '#3B2F4A',
+    rating: 5.0,
+    shortBio: {
+      uz_lat: '«Oʻtkan kunlar» va «Mehrobdan chayon» romanlari muallifi, milliy uygʻonish va axloqiy poklik kuychisi.',
+      uz_cyr: '«Ўткан кунлар» ва «Меҳробдан чаён» романлари муаллифи, миллий уйғониш ва ахлоқий поклик куйчиси.',
+    },
+    biography: {
+      uz_lat: 'Abdulla Qodiriy (Julqunboy) 1894-yilda Toshkentda bogʻbon oilasida tugʻilgan. Eski maktab va rus-tuzem maktabida tahsil olgan. U «Mushtum» jurnalida hajviy asarlari bilan jamiyat illatlarini tanqid qilgan, «Oʻtkan kunlar» romani bilan esa oʻzbek adabiyotida yangi davrni boshlab bergan.',
+      uz_cyr: 'Абдулла Қодирий (Жулқунбой) 1894 йилда Тошкентда боғбон оиласида туғилган. Эски мактаб ва рус-тузем мактабида таҳсил олган. У «Муштум» журналида ҳажвий асарлари билан жамият иллатларини танқид қилган, «Ўткан кунлар» романи билан эса ўзбек адабиётида янги даврни бошлаб берган.',
+    },
+    quote: {
+      uz_lat: 'Moziyga qaytib ish koʻrish xayrlidir.',
+      uz_cyr: 'Мозийга қайтиб иш кўриш хайрлидир.',
+    },
+    works: [
+      { uz_lat: 'Oʻtkan kunlar (1925)', uz_cyr: 'Ўткан кунлар (1925)' },
+      { uz_lat: 'Mehrobdan chayon (1929)', uz_cyr: 'Меҳробдан чаён (1929)' },
+      { uz_lat: 'Obid ketmon (1934)', uz_cyr: 'Обид кетмон (1934)' },
+      { uz_lat: 'Baxtsiz kuyov (1915)', uz_cyr: 'Бахтсиз куёв (1915)' },
+    ],
+    pedagogicalViews: [
+      {
+        uz_lat: 'Tarixiy xotira va ajdodlar tajribasini oʻrganmasdan kelajakni qurib boʻlmaydi.',
+        uz_cyr: 'Тарихий хотира ва аждодлар тажрибасини ўрганмасдан келажакни қуриб бўлмайди.',
+      },
+      {
+        uz_lat: 'Badiiy adabiyot yoshlarda yuksak did, halollik va insoniy tuygʻularni tarbiyalaydi.',
+        uz_cyr: 'Бадиий адабиёт ёшларда юксак дид, ҳалоллик ва инсоний туйғуларни тарбиялайди.',
+      },
+    ],
+  },
+  {
+    id: 'cholpon',
+    name: {
+      uz_lat: 'Abdulhamid Choʻlpon',
+      uz_cyr: 'Абдулҳамид Чўлпон',
+    },
+    years: '1897 – 1938',
+    birthPlace: {
+      uz_lat: 'Andijon',
+      uz_cyr: 'Андижон',
+    },
+    specialty: {
+      uz_lat: 'Shoir, adib, dramaturg, tarjimon',
+      uz_cyr: 'Шоир, адиб, драматург, таржимон',
+    },
+    category: 'adib',
+    initials: 'AC',
+    accentColor: '#1B4332',
+    rating: 4.9,
+    shortBio: {
+      uz_lat: 'Yangi oʻzbek sheʼriyati asoschisi, «Kecha va kunduz» romani hamda erk va maʼrifat sheʼrlari muallifi.',
+      uz_cyr: 'Янги ўзбек шеърияти асосчиси, «Кеча ва кундуз» романи ҳамда эрк ва маърифат шеърлари муаллифи.',
+    },
+    biography: {
+      uz_lat: 'Abdulhamid Sulaymon oʻgʻli Choʻlpon 1897-yilda Andijonda tugʻilgan. U oʻzbek sheʼriyatini mazmun va shakl jihatidan yangilab, ozodlik, maʼrifat va inson qadri gʻoyalarini kuylagan. Shekspir, Pushkin va Tagor asarlarini mahorat bilan oʻzbek tiliga tarjima qilgan.',
+      uz_cyr: 'Абдулҳамид Сулаймон ўғли Чўлпон 1897 йилда Андижонда туғилган. У ўзбек шеъриятини мазмун ва шакл жиҳатидан янгилаб, озодлик, маърифат ва инсон қадри ғояларини куйлаган. Шекспир, Пушкин ва Тагор асарларини маҳорат билан ўзбек тилига таржима қилган.',
+    },
+    quote: {
+      uz_lat: 'Adabiyot yashasa — millat yashar.',
+      uz_cyr: 'Адабиёт яшаса — миллат яшар.',
+    },
+    works: [
+      { uz_lat: 'Uygʻonish (1922)', uz_cyr: 'Уйғониш (1922)' },
+      { uz_lat: 'Buloqlar (1923)', uz_cyr: 'Булоқлар (1923)' },
+      { uz_lat: 'Tong sirlari (1926)', uz_cyr: 'Тонг сирлари (1926)' },
+      { uz_lat: 'Kecha va kunduz (1936)', uz_cyr: 'Кеча ва кундуз (1936)' },
+    ],
+    pedagogicalViews: [
+      {
+        uz_lat: 'Yoshlarda estetik did va ona tilining goʻzalligini his qilish koʻnikmasini shakllantirish zarur.',
+        uz_cyr: 'Ёшларда эстетик дид ва она тилининг гўзаллигини ҳис қилиш кўникмасини шакллантириш зарур.',
+      },
+      {
+        uz_lat: 'Jahon adabiyoti durdonalari bilan tanishish fikr ufqini kengaytiradi.',
+        uz_cyr: 'Жаҳон адабиёти дурдоналари билан танишиш фикр уфқини кенгайтиради.',
+      },
+    ],
+  },
+  {
+    id: 'hamza',
+    name: {
+      uz_lat: 'Hamza Hakimzoda Niyoziy',
+      uz_cyr: 'Ҳамза Ҳакимзода Ниёзий',
+    },
+    years: '1889 – 1929',
+    birthPlace: {
+      uz_lat: 'Qoʻqon',
+      uz_cyr: 'Қўқон',
+    },
+    specialty: {
+      uz_lat: 'Pedagog, shoir, dramaturg, darsliklar muallifi',
+      uz_cyr: 'Педагог, шоир, драматург, дарсликлар муаллифи',
+    },
+    category: 'pedagog',
+    initials: 'HH',
+    accentColor: '#7C2D12',
+    rating: 4.8,
+    shortBio: {
+      uz_lat: 'Qoʻqon va Margʻilonda bepul yangi usul maktablari ochgan, «Yengil adabiyot» va «Qiroat kitobi» muallifi.',
+      uz_cyr: 'Қўқон ва Марғилонда бепул янги усул мактаблари очган, «Енгил адабиёт» ва «Қироат китоби» муаллифи.',
+    },
+    biography: {
+      uz_lat: 'Hamza Hakimzoda Niyoziy 1889-yilda Qoʻqonda tabib oilasida tugʻilgan. U kambagʻal bolalari uchun bepul maktablar tashkil etib, boshlangʻich sinflar uchun «Yengil adabiyot», «Oʻqish kitobi», «Qiroat kitobi» kabi amaliy darsliklarni yozgan.',
+      uz_cyr: 'Ҳамза Ҳакимзода Ниёзий 1889 йилда Қўқонда табиб оиласида туғилган. У камбағал болалари учун бепул мактаблар ташкил этиб, бошланғич синфлар учун «Енгил адабиёт», «Ўқиш китоби», «Қироат китоби» каби амалий дарсликларни ёзган.',
+    },
+    quote: {
+      uz_lat: 'Ilm istasang, avval odob va gʻayratni mahkam tut.',
+      uz_cyr: 'Илм истасанг, аввал одоб ва ғайратни маҳкам тут.',
+    },
+    works: [
+      { uz_lat: 'Yengil adabiyot (1914)', uz_cyr: 'Енгил адабиёт (1914)' },
+      { uz_lat: 'Qiroat kitobi (1915)', uz_cyr: 'Қироат китоби (1915)' },
+      { uz_lat: 'Milliy ashulalar (1916)', uz_cyr: 'Миллий ашулалар (1916)' },
+      { uz_lat: 'Boy ila xizmatchi (1918)', uz_cyr: 'Бой ила хизматчи (1918)' },
+    ],
+    pedagogicalViews: [
+      {
+        uz_lat: 'Taʼlim barcha ijtimoiy qatlam bolalari uchun ochiq va tushunarli boʻlishi shart.',
+        uz_cyr: 'Таълим барча ижтимоий қатлам болалари учун очиқ ва тушунарли бўлиши шарт.',
+      },
+      {
+        uz_lat: 'Musiqa va badiiy oʻqish bolalarda ilmga muhabbat uygʻotadi.',
+        uz_cyr: 'Мусиқа ва бадиий ўқиш болаларда илмга муҳаббат уйғотади.',
+      },
+    ],
+  },
+  {
+    id: 'ayniy',
+    name: {
+      uz_lat: 'Sadriddin Ayniy',
+      uz_cyr: 'Садриддин Айний',
+    },
+    years: '1878 – 1954',
+    birthPlace: {
+      uz_lat: 'Buxoro (Gʻijduvon)',
+      uz_cyr: 'Бухоро (Ғиждувон)',
+    },
+    specialty: {
+      uz_lat: 'Alloma, pedagog, adib, darsliklar muallifi',
+      uz_cyr: 'Аллома, педагог, адиб, дарсликлар муаллифи',
+    },
+    category: 'pedagog',
+    initials: 'SA',
+    accentColor: '#1E3A5F',
+    rating: 4.9,
+    shortBio: {
+      uz_lat: '«Tahzib us-sibyon» («Bolalar tarbiyasi») darsligi muallifi, Buxoro jadid maktablarining faol tashkilotchisi.',
+      uz_cyr: '«Таҳзиб ус-сибён» («Болалар тарбияси») дарслиги муаллифи, Бухоро жадид мактабларининг фаол ташкилотчиси.',
+    },
+    biography: {
+      uz_lat: 'Sadriddin Ayniy 1878-yilda Buxoro amirligining Soktare qishlogʻida tugʻilgan. U jadid maktablari uchun «Tahzib us-sibyon» nomli mashhur tarbiya va oʻqish darsligini yaratgan, oʻzbek va tojik adabiyotshunosligi rivojiga beqiyos hissa qoʻshgan.',
+      uz_cyr: 'Садриддин Айний 1878 йилда Бухоро амирлигининг Соктаре қишлоғида туғилган. У жадид мактаблари учун «Таҳзиб ус-сибён» номли машҳур тарбия ва ўқиш дарслигини яратган, ўзбек ва тожик адабиётшунослиги ривожига беқиёс ҳисса қўшган.',
+    },
+    quote: {
+      uz_lat: 'Kitob — insonni kamolotga yetaklovchi eng sodiq ustozdir.',
+      uz_cyr: 'Китоб — инсонни камолотга етакловчи энг содиқ устоздир.',
+    },
+    works: [
+      { uz_lat: 'Tahzib us-sibyon (1909)', uz_cyr: 'Таҳзиб ус-сибён (1909)' },
+      { uz_lat: 'Qizbola yoxud Xolida (1914)', uz_cyr: 'Қизбола ёхуд Холида (1914)' },
+      { uz_lat: 'Odina (1924)', uz_cyr: 'Одина (1924)' },
+      { uz_lat: 'Esdaliklar (1949–1954)', uz_cyr: 'Эсдаликлар (1949–1954)' },
+    ],
+    pedagogicalViews: [
+      {
+        uz_lat: 'Bolalar uchun yozilgan matnlar qisqa, hikmatli va kundalik hayotga yaqin boʻlishi lozim.',
+        uz_cyr: 'Болалар учун ёзилган матнлар қисқа, ҳикматли ва кундалик ҳаётга яқин бўлиши лозим.',
+      },
+      {
+        uz_lat: 'Qiz bolalarning taʼlim olishi jamiyat taraqqiyotining asosiy shartidir.',
+        uz_cyr: 'Қиз болаларнинг таълим олиши жамият тараққиётининг асосий шартидир.',
+      },
+    ],
+  },
+  {
+    id: 'zohiriy',
+    name: {
+      uz_lat: 'Ashurali Zohiriy',
+      uz_cyr: 'Ашурали Зоҳирий',
+    },
+    years: '1885 – 1937',
+    birthPlace: {
+      uz_lat: 'Qoʻqon',
+      uz_cyr: 'Қўқон',
+    },
+    specialty: {
+      uz_lat: 'Tilshunos, pedagog, jurnalist, lugʻatshunos',
+      uz_cyr: 'Тилшунос, педагог, журналист, луғатшунос',
+    },
+    category: 'tilshunos',
+    initials: 'AZ',
+    accentColor: '#3F4E4F',
+    rating: 4.8,
+    shortBio: {
+      uz_lat: '«Imlo» va «Ruscha-oʻzbekcha mukammal lugʻat» muallifi, oʻqituvchilar tayyorlash kurslari tashkilotchisi.',
+      uz_cyr: '«Имло» ва «Русча-ўзбекча мукаммал луғат» муаллифи, ўқитувчилар тайёрлаш курслари ташкилотчиси.',
+    },
+    biography: {
+      uz_lat: 'Ashurali Zohiriy 1885-yilda Qoʻqon yaqinidagi Oyim qishlogʻida tugʻilgan. U yangi usul maktablarida dars berib, oʻzbek tili imlosi, grammatikasi va oʻqitish metodikasiga oid koʻplab ilmiy maqolalar hamda lugʻatlar yaratgan.',
+      uz_cyr: 'Ашурали Зоҳирий 1885 йилда Қўқон яқинидаги Ойим қишлоғида туғилган. У янги усул мактабларида дарс бериб, ўзбек тили имлоси, грамматикаси ва ўқитиш методикасига оид кўплаб илмий мақолалар ҳамда луғатлар яратган.',
+    },
+    quote: {
+      uz_lat: 'Millatning borligi va taraqqiyoti uning ona tili sofligi va taʼlimiga bogʻliqdir.',
+      uz_cyr: 'Миллатнинг борлиги ва тараққиёти унинг она тили софлиги ва таълимига боғлиқдир.',
+    },
+    works: [
+      { uz_lat: 'Imlo (1916)', uz_cyr: 'Имло (1916)' },
+      { uz_lat: 'Ruscha-oʻzbekcha mukammal lugʻat', uz_cyr: 'Русча-ўзбекча мукаммал луғат' },
+      { uz_lat: 'Oʻzbek adabiyoti va tili haqida maqolalar', uz_cyr: 'Ўзбек адабиёти ва тили ҳақида мақолалар' },
+    ],
+    pedagogicalViews: [
+      {
+        uz_lat: 'Ona tili imlosini puxta oʻrgatish barcha boshqa fanlarni oʻzlashtirishning poydevoridir.',
+        uz_cyr: 'Она тили имлосини пухта ўргатиш барча бошқа фанларни ўзлаштиришнинг пойдеворидир.',
+      },
+      {
+        uz_lat: 'Muallimlar malakasini muntazam oshirib borish taʼlim sifatini belgilaydi.',
+        uz_cyr: 'Муаллимлар малакасини мунтазам ошириб бориш таълим сифатини белгилайди.',
+      },
+    ],
+  },
+  {
+    id: 'usmonnosir',
+    name: {
+      uz_lat: 'Usmon Nosir',
+      uz_cyr: 'Усмон Носир',
+    },
+    years: '1912 – 1944',
+    birthPlace: {
+      uz_lat: 'Namangan',
+      uz_cyr: 'Наманган',
+    },
+    specialty: {
+      uz_lat: 'Shoir, dramaturg, tarjimon',
+      uz_cyr: 'Шоир, драматург, таржимон',
+    },
+    category: 'adib',
+    initials: 'UN',
+    accentColor: '#581C87',
+    rating: 4.9,
+    shortBio: {
+      uz_lat: 'Joʻshqin sheʼriyat ustasi, yoshlar tafakkurini uygʻotuvchi asarlar va «Bogʻchasaroy fontani» tarjimoni.',
+      uz_cyr: 'Жўшқин шеърият устаси, ёшлар тафаккурини уйғотувчи асарлар ва «Боғчасарой фонтани» таржимони.',
+    },
+    biography: {
+      uz_lat: 'Usmon Nosir 1912-yilda Namanganda tugʻilgan. U yoshligidan sheʼriyat va tarjimaga qiziqib, «Quyosh bilan suhbat», «Yurak», «Mehrim» toʻplamlari bilan oʻzbek adabiyotida yorqin iz qoldirgan.',
+      uz_cyr: 'Усмон Носир 1912 йилда Наманганда туғилган. У ёшлигидан шеърият ва таржимага қизиқиб, «Қуёш билан суҳбат», «Юрак», «Меҳрим» тўпламлари билан ўзбек адабиётида ёрқин из қолдирган.',
+    },
+    quote: {
+      uz_lat: 'Ilhom va mehnat birlashgan joyda haqiqiy ijod tugʻiladi.',
+      uz_cyr: 'Илҳом ва меҳнат бирлашган жойда ҳақиқий ижод туғилади.',
+    },
+    works: [
+      { uz_lat: 'Quyosh bilan suhbat (1932)', uz_cyr: 'Қуёш билан суҳбат (1932)' },
+      { uz_lat: 'Yurak (1935)', uz_cyr: 'Юрак (1935)' },
+      { uz_lat: 'Mehrim (1936)', uz_cyr: 'Меҳрим (1936)' },
+      { uz_lat: 'Naxshon (1935)', uz_cyr: 'Нахшон (1935)' },
+    ],
+    pedagogicalViews: [
+      {
+        uz_lat: 'Yosh avlodda ijodkorlik, jasorat va soʻzga masʼuliyat hissini tarbiyalash lozim.',
+        uz_cyr: 'Ёш авлодда ижодкорлик, жасорат ва сўзга масъулият ҳиссини тарбиялаш лозим.',
+      },
+    ],
+  },
 ];
 
 export const MOCK_SIMULATOR_CASES: SimulatorCase[] = [

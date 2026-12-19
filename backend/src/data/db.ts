@@ -12,8 +12,8 @@ import {
   CertificateItem,
   CommunityPost,
   LeaderboardEntry,
-  QuizQuestion,
 } from '../../../src/types';
+import { QUIZ_QUESTIONS_BANK } from '../../../src/services/quizData';
 
 export interface BackendUser {
   id: string;
@@ -37,103 +37,7 @@ export function hashPassword(password: string): string {
   return crypto.createHash('sha256').update(password).digest('hex');
 }
 
-export const QUIZ_QUESTIONS: QuizQuestion[] = [
-  {
-    id: 'q-1',
-    category: 'Pedagogika',
-    question: {
-      uz_lat: '«Tarbiya biz uchun yo hayot – yo mamot» hikmati qaysi jadid mutafakkiriga tegishli?',
-      uz_cyr: '«Тарбия биз учун ё ҳаёт – ё мамот» ҳикмати қайси жадид мутафаккирига тегишли?',
-    },
-    options: [
-      { uz_lat: 'Abdulla Avloniy', uz_cyr: 'Абдулла Авлоний' },
-      { uz_lat: 'Isʼhoqxon Ibrat', uz_cyr: 'Исҳоқхон Ибрат' },
-      { uz_lat: 'Abdurauf Fitrat', uz_cyr: 'Абдурауф Фитрат' },
-      { uz_lat: 'Munavvarqori', uz_cyr: 'Мунавварқори' },
-    ],
-    correctIndex: 0,
-    explanation: {
-      uz_lat: 'Abdulla Avloniy ushbu mashhur fikrni «Turkiy guliston yoxud axloq» asarida yozgan.',
-      uz_cyr: 'Абдулла Авлоний ушбу машҳур фикрни «Туркий гулистон ёхуд ахлоқ» асарида ёзган.',
-    },
-  },
-  {
-    id: 'q-2',
-    category: 'Metodika',
-    question: {
-      uz_lat: 'Toshkentda ilk «usuli savtiya» (tovush metodi) maktabini kim ochgan?',
-      uz_cyr: 'Тошкентда илк «усули савтия» (товуш методи) мактабини ким очган?',
-    },
-    options: [
-      { uz_lat: 'Mahmudxoʻja Behbudiy', uz_cyr: 'Маҳмудхўжа Беҳбудий' },
-      { uz_lat: 'Munavvarqori Abdurashidxonov', uz_cyr: 'Мунавварқори Абдурашидхонов' },
-      { uz_lat: 'Abdulla Qodiriy', uz_cyr: 'Абдулла Қодирий' },
-      { uz_lat: 'Choʻlpon', uz_cyr: 'Чўлпон' },
-    ],
-    correctIndex: 1,
-    explanation: {
-      uz_lat: 'Munavvarqori 1901-yilda Toshkentda usuli savtiya maktabini ochib, «Adibi avval» darsligini yaratgan.',
-      uz_cyr: 'Мунавварқори 1901 йилда Тошкентда усули савтия мактабини очиб, «Адиби аввал» дарслигини яратган.',
-    },
-  },
-  {
-    id: 'q-3',
-    category: 'Til va Maʼrifat',
-    question: {
-      uz_lat: '«Ikki emas, toʻrt til lozim» maqolasi muallifi kim?',
-      uz_cyr: '«Икки эмас, тўрт тил лозим» мақоласи муаллифи ким?',
-    },
-    options: [
-      { uz_lat: 'Abdurauf Fitrat', uz_cyr: 'Абдурауф Фитрат' },
-      { uz_lat: 'Mahmudxoʻja Behbudiy', uz_cyr: 'Маҳмудхўжа Беҳбудий' },
-      { uz_lat: 'Abdulla Avloniy', uz_cyr: 'Абдулла Авлоний' },
-      { uz_lat: 'Hamza Hakimzoda', uz_cyr: 'Ҳамза Ҳакимзода' },
-    ],
-    correctIndex: 1,
-    explanation: {
-      uz_lat: 'Mahmudxoʻja Behbudiy 1913-yilda «Oyina» jurnalida koʻp tillilikning ahamiyatini asoslab bergan.',
-      uz_cyr: 'Маҳмудхўжа Беҳбудий 1913 йилда «Ойина» журналида кўп тиллиликнинг аҳамиятини асослаб берган.',
-    },
-  },
-  {
-    id: 'q-4',
-    category: 'Oila va Tarbiya',
-    question: {
-      uz_lat: 'Abdurauf Fitratning oila va bola tarbiyasiga bagʻishlangan asari qaysi?',
-      uz_cyr: 'Абдурауф Фитратнинг оила ва бола тарбиясига бағишланган асари қайси?',
-    },
-    options: [
-      { uz_lat: 'Padarkush', uz_cyr: 'Падаркуш' },
-      { uz_lat: 'Lugʻati sitta al-sina', uz_cyr: 'Луғати ситта ал-сина' },
-      { uz_lat: 'Oila', uz_cyr: 'Оила' },
-      { uz_lat: 'Birinchi muallim', uz_cyr: 'Биринчи муаллим' },
-    ],
-    correctIndex: 2,
-    explanation: {
-      uz_lat: 'Fitrat 1914-yilda «Oila» asarida jismoniy, aqliy va axloqiy tarbiya uygʻunligini bayon qilgan.',
-      uz_cyr: 'Фитрат 1914 йилда «Оила» асарида жисмоний, ақлий ва ахлоқий тарбия уйғунлигини баён қилган.',
-    },
-  },
-  {
-    id: 'q-5',
-    category: 'Tarix',
-    question: {
-      uz_lat: 'Olti tilda lugʻat («Lugʻati sitta al-sina») tuzgan va Toʻraqoʻrgʻonda bosmaxona ochgan alloma kim?',
-      uz_cyr: 'Олти тилда луғат («Луғати ситта ал-сина») тузган ва Тўрақўрғонда босмахона очган аллома ким?',
-    },
-    options: [
-      { uz_lat: 'Isʼhoqxon Ibrat', uz_cyr: 'Исҳоқхон Ибрат' },
-      { uz_lat: 'Abdulla Avloniy', uz_cyr: 'Абдулла Авлоний' },
-      { uz_lat: 'Munavvarqori', uz_cyr: 'Мунавварқори' },
-      { uz_lat: 'Behbudiy', uz_cyr: 'Беҳбудий' },
-    ],
-    correctIndex: 0,
-    explanation: {
-      uz_lat: 'Isʼhoqxon Ibrat 1901-yilda «Lugʻati sitta al-sina»ni tuzgan va «Matbaai Isʼhoqiya»ni tashkil etgan.',
-      uz_cyr: 'Исҳоқхон Ибрат 1901 йилда «Луғати ситта ал-сина»ни тузган ва «Матбааи Исҳоқия»ни ташкил этган.',
-    },
-  },
-];
+export const QUIZ_QUESTIONS = QUIZ_QUESTIONS_BANK;
 
 const INITIAL_POSTS: CommunityPost[] = [
   {
