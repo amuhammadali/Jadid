@@ -4,7 +4,7 @@ import { retrieveAndSynthesize } from '../services/ragService';
 
 export const chatRouter = Router();
 
-chatRouter.post('/ask', (req, res) => {
+chatRouter.post('/ask', async (req, res) => {
   const { mentorId, question, language } = req.body as {
     mentorId?: string;
     question?: string;
@@ -16,7 +16,7 @@ chatRouter.post('/ask', (req, res) => {
     return;
   }
 
-  const rag = retrieveAndSynthesize(
+  const rag = await retrieveAndSynthesize(
     mentorId || 'avloniy',
     question.trim(),
     language || 'uz_lat'
