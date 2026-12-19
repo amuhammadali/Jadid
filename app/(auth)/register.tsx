@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '../../src/components/ui/Button';
 import { Input } from '../../src/components/ui/Input';
 import { ScreenHeader } from '../../src/components/ui/ScreenHeader';
+import { COLORS, RADIUS } from '../../src/constants/theme';
 import { useTheme } from '../../src/hooks/useTheme';
 import { useTranslation } from '../../src/hooks/useTranslation';
 import { authService } from '../../src/services/authService';
@@ -28,15 +29,16 @@ import {
 export default function RegisterScreen() {
   const router = useRouter();
   const { colors } = useTheme();
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const loginStore = useAuthStore((s) => s.login);
 
   const [fullName, setFullName] = useState('');
-  const [role, setRole] = useState('Oʻqituvchi');
+  const [roleType, setRoleType] = useState<'teacher' | 'student'>('teacher');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [serverError, setServerError] = useState<string | null>(null);
 
   const registerMutation = useMutation({
     mutationFn: authService.register,
@@ -44,9 +46,15 @@ export default function RegisterScreen() {
       loginStore(res.user, res.token);
       router.replace('/(tabs)');
     },
+    onError: (err: any) => {
+      setServerError(
+        err?.response?.data?.message || 'Roʻyxatdan oʻtishda xatolik yuz berdi'
+      );
+    },
   });
 
   const handleRegister = () => {
+    setServerError(null);
     const nextErrors: Record<string, string> = {};
     if (!validateRequired(fullName, 3)) {
       nextErrors.fullName = 'Ism-familiyani toʻliq kiriting';
@@ -64,8 +72,10 @@ export default function RegisterScreen() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    registerMutation.mutate({ fullName, email, password, role });
+    registerMutation.mutate({ fullName, email, password, roleType });
   };
+
+  const isCyr = language === 'uz_cyr';
 
   return (
     <SafeAreaView
@@ -84,6 +94,75 @@ export default function RegisterScreen() {
             {t('registerSubtitle')}
           </Text>
 
+          <Text style={[styles.roleHeading, { color: colors.text }]}>
+            {isCyr ? 'Ролингизни танланг' : 'Rolingizni tanlang'}
+          </Text>
+          <View style={styles.roleRow}>
+            <Pressable
+              onPress={() => setRoleType('teacher')}
+              style={[
+                styles.roleCard,
+                {
+                  backgroundColor:
+                    roleType === 'teacher' ? COLORS.primary : colors.surface,
+                  borderColor:
+                    roleType === 'teacher' ? COLORS.accent : colors.border,
+                },
+              ]}
+            >
+              <Ionicons
+                name="school-outline"
+                size={22}
+                color={
+                  roleType === 'teacher' ? COLORS.accent : colors.textSecondary
+                }
+              />
+              <Text
+                style={[
+                  styles.roleTitle,
+                  {
+                    color:
+                      roleType === 'teacher' ? COLORS.white : colors.text,
+                  },
+                ]}
+              >
+                {isCyr ? 'Ўқитувчи' : 'Oʻqituvchi'}
+              </Text>
+            </Pressable>
+
+            <Pressable
+              onPress={() => setRoleType('student')}
+              style={[
+                styles.roleCard,
+                {
+                  backgroundColor:
+                    roleType === 'student' ? COLORS.primary : colors.surface,
+                  borderColor:
+                    roleType === 'student' ? COLORS.accent : colors.border,
+                },
+              ]}
+            >
+              <Ionicons
+                name="book-outline"
+                size={22}
+                color={
+                  roleType === 'student' ? COLORS.accent : colors.textSecondary
+                }
+              />
+              <Text
+                style={[
+                  styles.roleTitle,
+                  {
+                    color:
+                      roleType === 'student' ? COLORS.white : colors.text,
+                  },
+                ]}
+              >
+                {isCyr ? 'Ўқувчи' : 'Oʻquvchi'}
+              </Text>
+            </Pressable>
+          </View>
+
           <Input
             label={t('fullName')}
             value={fullName}
@@ -93,20 +172,6 @@ export default function RegisterScreen() {
             leftIcon={
               <Ionicons
                 name="person-outline"
-                size={18}
-                color={colors.textMuted}
-              />
-            }
-          />
-
-          <Input
-            label={t('roleLabel')}
-            value={role}
-            onChangeText={setRole}
-            placeholder="Tarix fani oʻqituvchisi"
-            leftIcon={
-              <Ionicons
-                name="briefcase-outline"
                 size={18}
                 color={colors.textMuted}
               />
@@ -162,6 +227,12 @@ export default function RegisterScreen() {
             }
           />
 
+          {serverError ? (
+            <Text style={[styles.serverError, { color: colors.error }]}>
+              {serverError}
+            </Text>
+          ) : null}
+
           <Button
             title={t('registerBtn')}
             onPress={handleRegister}
@@ -198,7 +269,37 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 14,
     lineHeight: 20,
-    marginBottom: 20,
+    marginBottom: 16,
+  },
+  roleHeading: {
+    fontSize: 13,
+    fontWeight: '700',
+    marginBottom: 8,
+  },
+  roleRow: {
+    flexDirection: 'row',
+    gap: 10,
+    marginBottom: 16,
+  },
+  roleCard: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingVertical: 13,
+    borderRadius: RADIUS.md,
+    borderWidth: 1.5,
+  },
+  roleTitle: {
+    fontSize: 14,
+    fontWeight: '800',
+  },
+  serverError: {
+    fontSize: 13,
+    fontWeight: '600',
+    marginBottom: 8,
+    textAlign: 'center',
   },
   btn: {
     marginTop: 8,

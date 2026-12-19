@@ -11,7 +11,7 @@ export interface RegisterPayload {
   fullName: string;
   email: string;
   password: string;
-  role: string;
+  roleType: 'teacher' | 'student';
 }
 
 export interface AuthResponse {
@@ -55,12 +55,15 @@ export const authService = {
   async register(payload: RegisterPayload): Promise<AuthResponse> {
     if (USE_MOCK_API) {
       await simulateNetworkDelay(700);
+      const roleLabel =
+        payload.roleType === 'student' ? 'Oʻquvchi' : 'Oʻqituvchi';
       return {
         user: {
           id: `usr-${Date.now()}`,
           fullName: payload.fullName.trim(),
           email: payload.email.trim(),
-          role: payload.role.trim() || 'Pedagog',
+          role: roleLabel,
+          roleType: payload.roleType,
           avatarInitials: getInitials(payload.fullName),
           joinedAt: new Date().toISOString().split('T')[0],
           stats: {

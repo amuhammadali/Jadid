@@ -33,6 +33,7 @@ export default function LoginScreen() {
   const [errors, setErrors] = useState<{ email?: string; password?: string }>(
     {}
   );
+  const [serverError, setServerError] = useState<string | null>(null);
 
   const loginMutation = useMutation({
     mutationFn: authService.login,
@@ -40,9 +41,15 @@ export default function LoginScreen() {
       loginStore(res.user, res.token);
       router.replace('/(tabs)');
     },
+    onError: (err: any) => {
+      setServerError(
+        err?.response?.data?.message || 'Email yoki parol notoʻgʻri'
+      );
+    },
   });
 
   const handleLogin = () => {
+    setServerError(null);
     const nextErrors: { email?: string; password?: string } = {};
     if (!validateEmail(email)) {
       nextErrors.email = 'Toʻgʻri elektron pochta kiriting';
@@ -138,6 +145,20 @@ export default function LoginScreen() {
                 </Pressable>
               </Link>
             </View>
+
+            {serverError ? (
+              <Text
+                style={{
+                  color: colors.error,
+                  fontSize: 13,
+                  fontWeight: '600',
+                  textAlign: 'center',
+                  marginBottom: 8,
+                }}
+              >
+                {serverError}
+              </Text>
+            ) : null}
 
             <Button
               title={t('loginBtn')}
