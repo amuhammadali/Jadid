@@ -25,6 +25,12 @@ import { mentorService } from '../../src/services/mentorService';
 import { useAppStore } from '../../src/store/useAppStore';
 import { ChatMessage } from '../../src/types';
 
+const QUICK_PROMPTS = [
+  'Sinfda intizomni jazolashsiz qanday saqlash mumkin?',
+  'Oʻquvchilarda kitobxonlikka qiziqish uygʻotish usullari',
+  'Ota-onalar bilan samarali hamkorlik qilish yoʻllari',
+];
+
 export default function JadidChatScreen() {
   const { colors, isDark } = useTheme();
   const { t, loc, language } = useTranslation();
@@ -219,8 +225,29 @@ export default function JadidChatScreen() {
                 style={[styles.emptyDesc, { color: colors.textSecondary }]}
               >
                 Dars metodikasi, tarbiya yoki pedagogik vaziyat boʻyicha
-                savolingizni yozing.
+                savolingizni yozing yoki quyidagilardan birini tanlang:
               </Text>
+              <View style={styles.promptChips}>
+                {QUICK_PROMPTS.map((q, idx) => (
+                  <Pressable
+                    key={idx}
+                    onPress={() => setInputText(q)}
+                    style={[
+                      styles.promptChip,
+                      {
+                        backgroundColor: colors.surface,
+                        borderColor: colors.border,
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={[styles.promptChipText, { color: colors.text }]}
+                    >
+                      {q}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
             </View>
           }
           renderItem={({ item }) => {
@@ -517,6 +544,22 @@ const styles = StyleSheet.create({
     fontSize: 14,
     textAlign: 'center',
     lineHeight: 20,
+  },
+  promptChips: {
+    width: '100%',
+    gap: 8,
+    marginTop: 8,
+  },
+  promptChip: {
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 12,
+    borderWidth: 1,
+  },
+  promptChipText: {
+    fontSize: 13,
+    fontWeight: '600',
+    textAlign: 'center',
   },
   userBubbleWrap: {
     alignItems: 'flex-end',

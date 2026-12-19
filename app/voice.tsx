@@ -39,6 +39,13 @@ export default function JadidVoiceScreen() {
   const [subtitleIndex, setSubtitleIndex] = useState(0);
 
   const pulseAnim = useRef(new Animated.Value(1)).current;
+  const barAnims = useRef([
+    new Animated.Value(0.3),
+    new Animated.Value(0.6),
+    new Animated.Value(0.9),
+    new Animated.Value(0.5),
+    new Animated.Value(0.3),
+  ]).current;
 
   useEffect(() => {
     if (voiceState === 'recording' || voiceState === 'playing') {
@@ -56,10 +63,31 @@ export default function JadidVoiceScreen() {
           }),
         ])
       );
+      const barLoops = barAnims.map((bar, idx) =>
+        Animated.loop(
+          Animated.sequence([
+            Animated.timing(bar, {
+              toValue: 1,
+              duration: 280 + idx * 70,
+              useNativeDriver: true,
+            }),
+            Animated.timing(bar, {
+              toValue: 0.25,
+              duration: 280 + idx * 70,
+              useNativeDriver: true,
+            }),
+          ])
+        )
+      );
       loop.start();
-      return () => loop.stop();
+      barLoops.forEach((b) => b.start());
+      return () => {
+        loop.stop();
+        barLoops.forEach((b) => b.stop());
+      };
     } else {
       pulseAnim.setValue(1);
+      barAnims.forEach((b) => b.setValue(0.3));
     }
   }, [voiceState]);
 
@@ -193,6 +221,22 @@ export default function JadidVoiceScreen() {
             </Pressable>
           </Animated.View>
 
+          <View style={styles.waveRow}>
+            {barAnims.map((bar, i) => (
+              <Animated.View
+                key={i}
+                style={[
+                  styles.waveBar,
+                  {
+                    backgroundColor:
+                      voiceState === 'recording' ? colors.error : COLORS.accent,
+                    transform: [{ scaleY: bar }],
+                  },
+                ]}
+              />
+            ))}
+          </View>
+
           <Text style={[styles.statusText, { color: colors.text }]}>
             {voiceState === 'recording'
               ? t('listening')
@@ -288,6 +332,17 @@ const styles = StyleSheet.create({
   statusText: {
     fontSize: 15,
     fontWeight: '700',
+  },
+  waveRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    height: 32,
+  },
+  waveBar: {
+    width: 5,
+    height: 28,
+    borderRadius: 3,
   },
   subtitleCard: {
     gap: 10,

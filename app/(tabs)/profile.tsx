@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -16,6 +16,10 @@ import { ScreenHeader } from '../../src/components/ui/ScreenHeader';
 import { COLORS, RADIUS } from '../../src/constants/theme';
 import { useTheme } from '../../src/hooks/useTheme';
 import { useTranslation } from '../../src/hooks/useTranslation';
+import {
+  checkBackendHealth,
+  USE_MOCK_API,
+} from '../../src/services/api';
 import { useAuthStore } from '../../src/store/useAuthStore';
 import { useSettingsStore } from '../../src/store/useSettingsStore';
 
@@ -30,6 +34,12 @@ export default function ProfileScreen() {
   const setNotificationsEnabled = useSettingsStore(
     (s) => s.setNotificationsEnabled
   );
+  const [backendStatus, setBackendStatus] = useState<'idle' | 'online' | 'offline'>('idle');
+
+  const handleCheckBackend = async () => {
+    const res = await checkBackendHealth();
+    setBackendStatus(res.online ? 'online' : 'offline');
+  };
 
   const handleLogout = () => {
     logout();
@@ -182,6 +192,32 @@ export default function ProfileScreen() {
               onValueChange={setNotificationsEnabled}
               trackColor={{ false: colors.border, true: COLORS.accent }}
               thumbColor={COLORS.white}
+            />
+          </View>
+        </Card>
+
+        <Card style={styles.settingsCard}>
+          <View style={styles.settingRow}>
+            <View style={styles.settingLeft}>
+              <Ionicons name="server-outline" size={20} color={colors.text} />
+              <View>
+                <Text style={[styles.settingLabel, { color: colors.text }]}>
+                  Backend API ({USE_MOCK_API ? 'Mock Mode' : 'Live REST'})
+                </Text>
+                <Text style={{ fontSize: 11, color: colors.textMuted }}>
+                  {backendStatus === 'online'
+                    ? 'Server ulangan (Online)'
+                    : backendStatus === 'offline'
+                    ? 'Server topilmadi (Mock faol)'
+                    : 'Holatni tekshirish'}
+                </Text>
+              </View>
+            </View>
+            <Button
+              title="Tekshirish"
+              onPress={handleCheckBackend}
+              size="sm"
+              variant="outline"
             />
           </View>
         </Card>

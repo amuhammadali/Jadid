@@ -13,7 +13,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Badge } from '../../src/components/ui/Badge';
 import { Card } from '../../src/components/ui/Card';
-import { COLORS, RADIUS } from '../../src/constants/theme';
+import { COLORS, RADIUS, SHADOWS } from '../../src/constants/theme';
 import { useTheme } from '../../src/hooks/useTheme';
 import { useTranslation } from '../../src/hooks/useTranslation';
 import { mentorService } from '../../src/services/mentorService';
@@ -23,10 +23,13 @@ import { useAuthStore } from '../../src/store/useAuthStore';
 
 export default function HomeDashboardScreen() {
   const router = useRouter();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const { t, loc } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const recentActivities = useAppStore((s) => s.recentActivities);
+  const completedSim = useAppStore((s) => s.completedSimulatorIds.length);
+  const completedConf = useAppStore((s) => s.completedConflictIds.length);
+  const createChatSession = useAppStore((s) => s.createChatSession);
 
   const { data: mentors = [] } = useQuery({
     queryKey: ['mentors'],
@@ -46,10 +49,13 @@ export default function HomeDashboardScreen() {
       ? t('greetingDay')
       : t('greetingEvening');
 
+  const featuredMentor = mentors[0];
+
   const quickModules = [
     {
       id: 'chat',
       label: t('modChat'),
+      desc: 'AI ustoz bilan muloqot',
       icon: 'chatbubble-ellipses-outline' as const,
       color: '#16203B',
       route: '/(tabs)/chat',
@@ -57,6 +63,7 @@ export default function HomeDashboardScreen() {
     {
       id: 'voice',
       label: t('modVoice'),
+      desc: 'Ovozli savol-javob',
       icon: 'mic-outline' as const,
       color: '#0369A1',
       route: '/voice',
@@ -64,6 +71,7 @@ export default function HomeDashboardScreen() {
     {
       id: 'simulator',
       label: t('modSimulator'),
+      desc: 'Pedagogik keyslar',
       icon: 'game-controller-outline' as const,
       color: '#15803D',
       route: '/simulator',
@@ -71,6 +79,7 @@ export default function HomeDashboardScreen() {
     {
       id: 'conflict',
       label: t('modConflict'),
+      desc: 'Nizolarni hal etish',
       icon: 'git-compare-outline' as const,
       color: '#B45309',
       route: '/conflict',
@@ -78,6 +87,7 @@ export default function HomeDashboardScreen() {
     {
       id: 'method',
       label: t('modMethod'),
+      desc: 'Dars rejasi tuzish',
       icon: 'create-outline' as const,
       color: '#6D28D9',
       route: '/method',
@@ -85,11 +95,14 @@ export default function HomeDashboardScreen() {
     {
       id: 'values',
       label: t('modValues'),
+      desc: '7 milliy qadriyat',
       icon: 'heart-outline' as const,
       color: '#BE123C',
       route: '/values',
     },
   ];
+
+  const totalCases = (user?.stats.casesSolved ?? 8) + completedSim + completedConf;
 
   return (
     <SafeAreaView
@@ -102,13 +115,18 @@ export default function HomeDashboardScreen() {
       >
         {/* Top Greeting Header */}
         <View style={styles.headerRow}>
-          <View>
-            <Text style={[styles.greeting, { color: colors.textSecondary }]}>
-              {greeting},
-            </Text>
-            <Text style={[styles.userName, { color: colors.text }]}>
-              {user?.fullName || 'Ustoz'}
-            </Text>
+          <View style={styles.brandRow}>
+            <View style={styles.miniCrest}>
+              <Ionicons name="sparkles" size={14} color={COLORS.accent} />
+            </View>
+            <View>
+              <Text style={[styles.greeting, { color: colors.textSecondary }]}>
+                {greeting},
+              </Text>
+              <Text style={[styles.userName, { color: colors.text }]}>
+                {user?.fullName || 'Ustoz'}
+              </Text>
+            </View>
           </View>
           <Pressable
             onPress={() => router.push('/(tabs)/profile')}
@@ -125,13 +143,16 @@ export default function HomeDashboardScreen() {
 
         {/* Hero Stats Card */}
         <LinearGradient
-          colors={[COLORS.primary, '#23325B']}
+          colors={[COLORS.primaryDark, COLORS.primary, '#23325B']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
-          style={styles.heroCard}
+          style={[styles.heroCard, !isDark && SHADOWS.md]}
         >
           <View style={styles.heroTop}>
-            <Text style={styles.heroTitle}>{t('progressTitle')}</Text>
+            <View>
+              <Text style={styles.heroEyebrow}>JADID AI • AKADEMIYA</Text>
+              <Text style={styles.heroTitle}>{t('progressTitle')}</Text>
+            </View>
             <View style={styles.streakPill}>
               <Ionicons name="flame" size={14} color={COLORS.accent} />
               <Text style={styles.streakText}>
@@ -139,6 +160,8 @@ export default function HomeDashboardScreen() {
               </Text>
             </View>
           </View>
+
+          <View style={styles.heroGoldLine} />
 
           <View style={styles.statsRow}>
             <View style={styles.statBox}>
@@ -149,7 +172,7 @@ export default function HomeDashboardScreen() {
             </View>
             <View style={styles.statDivider} />
             <View style={styles.statBox}>
-              <Text style={styles.statVal}>{user?.stats.casesSolved ?? 8}</Text>
+              <Text style={styles.statVal}>{totalCases}</Text>
               <Text style={styles.statLabel}>{t('cases')}</Text>
             </View>
             <View style={styles.statDivider} />
@@ -160,7 +183,41 @@ export default function HomeDashboardScreen() {
           </View>
         </LinearGradient>
 
-        {/* Quick Actions Grid */}
+        {/* Daily Jadid Wisdom */}
+        {featuredMentor ? (
+          <Card style={styles.wisdomCard} elevated>
+            <View style={styles.wisdomTop}>
+              <Badge label="KUN HIKMATI" variant="accent" />
+              <Pressable
+                onPress={() => {
+                  createChatSession(
+                    featuredMentor.id,
+                    loc(featuredMentor.name)
+                  );
+                  router.push('/(tabs)/chat');
+                }}
+                style={styles.wisdomAskBtn}
+              >
+                <Ionicons
+                  name="chatbubble-outline"
+                  size={13}
+                  color={COLORS.accentDark}
+                />
+                <Text style={[styles.wisdomAsk, { color: COLORS.accentDark }]}>
+                  Muhokama
+                </Text>
+              </Pressable>
+            </View>
+            <Text style={[styles.wisdomQuote, { color: colors.text }]}>
+              «{loc(featuredMentor.quote)}»
+            </Text>
+            <Text style={[styles.wisdomAuthor, { color: colors.textSecondary }]}>
+              — {loc(featuredMentor.name)}
+            </Text>
+          </Card>
+        ) : null}
+
+        {/* Quick Actions Grid (2-column rich cards) */}
         <Text style={[styles.sectionTitle, { color: colors.text }]}>
           {t('quickActions')}
         </Text>
@@ -174,24 +231,34 @@ export default function HomeDashboardScreen() {
                 {
                   backgroundColor: colors.surface,
                   borderColor: colors.border,
-                  opacity: pressed ? 0.86 : 1,
+                  opacity: pressed ? 0.88 : 1,
+                  transform: [{ scale: pressed ? 0.985 : 1 }],
                 },
+                !isDark && SHADOWS.sm,
               ]}
             >
               <View
                 style={[
                   styles.modIconBox,
-                  { backgroundColor: `${mod.color}18` },
+                  { backgroundColor: `${mod.color}16` },
                 ]}
               >
                 <Ionicons name={mod.icon} size={22} color={mod.color} />
               </View>
-              <Text
-                style={[styles.modLabel, { color: colors.text }]}
-                numberOfLines={1}
-              >
-                {mod.label}
-              </Text>
+              <View style={styles.modTextWrap}>
+                <Text
+                  style={[styles.modLabel, { color: colors.text }]}
+                  numberOfLines={1}
+                >
+                  {mod.label}
+                </Text>
+                <Text
+                  style={[styles.modDesc, { color: colors.textMuted }]}
+                  numberOfLines={1}
+                >
+                  {mod.desc}
+                </Text>
+              </View>
             </Pressable>
           ))}
         </View>
@@ -213,19 +280,27 @@ export default function HomeDashboardScreen() {
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.horizontalList}
         >
-          {mentors.slice(0, 4).map((mentor) => (
+          {mentors.map((mentor) => (
             <Card
               key={mentor.id}
               onPress={() => router.push(`/mentor/${mentor.id}`)}
               style={styles.mentorCard}
             >
-              <View
-                style={[
-                  styles.mentorAvatar,
-                  { backgroundColor: mentor.accentColor },
-                ]}
-              >
-                <Text style={styles.mentorInitials}>{mentor.initials}</Text>
+              <View style={styles.mentorCardTop}>
+                <View
+                  style={[
+                    styles.mentorAvatar,
+                    { backgroundColor: mentor.accentColor },
+                  ]}
+                >
+                  <Text style={styles.mentorInitials}>{mentor.initials}</Text>
+                </View>
+                <View style={styles.ratingPill}>
+                  <Ionicons name="star" size={11} color={COLORS.accent} />
+                  <Text style={[styles.ratingTxt, { color: colors.text }]}>
+                    {mentor.rating.toFixed(1)}
+                  </Text>
+                </View>
               </View>
               <Text
                 style={[styles.mentorName, { color: colors.text }]}
@@ -301,7 +376,7 @@ export default function HomeDashboardScreen() {
               <View
                 style={[
                   styles.activityIcon,
-                  { backgroundColor: `${COLORS.accent}25` },
+                  { backgroundColor: `${COLORS.accent}22` },
                 ]}
               >
                 <Ionicons
@@ -342,51 +417,78 @@ const styles = StyleSheet.create({
   safe: { flex: 1 },
   scroll: {
     padding: 16,
-    paddingBottom: 28,
+    paddingBottom: 32,
   },
   headerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 18,
+    marginBottom: 16,
+  },
+  brandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  miniCrest: {
+    width: 32,
+    height: 32,
+    borderRadius: 10,
+    backgroundColor: COLORS.primary,
+    borderWidth: 1,
+    borderColor: COLORS.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   greeting: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '600',
   },
   userName: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '800',
-    marginTop: 2,
   },
   avatarCircle: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
   },
   avatarText: {
     color: COLORS.accent,
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '800',
   },
   heroCard: {
     borderRadius: RADIUS.xl,
     padding: 18,
-    marginBottom: 22,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(210,180,117,0.35)',
   },
   heroTop: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 16,
+    alignItems: 'flex-start',
+  },
+  heroEyebrow: {
+    color: COLORS.accent,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.2,
+    marginBottom: 2,
   },
   heroTitle: {
     color: COLORS.white,
-    fontSize: 15,
-    fontWeight: '700',
+    fontSize: 16,
+    fontWeight: '800',
+  },
+  heroGoldLine: {
+    height: 1,
+    backgroundColor: 'rgba(210,180,117,0.22)',
+    marginVertical: 14,
   },
   streakPill: {
     flexDirection: 'row',
@@ -394,12 +496,12 @@ const styles = StyleSheet.create({
     gap: 4,
     backgroundColor: 'rgba(255,255,255,0.12)',
     paddingHorizontal: 10,
-    paddingVertical: 4,
+    paddingVertical: 5,
     borderRadius: 99,
   },
   streakText: {
     color: COLORS.accentLight,
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '700',
   },
   statsRow: {
@@ -426,6 +528,36 @@ const styles = StyleSheet.create({
     height: 28,
     backgroundColor: 'rgba(255,255,255,0.15)',
   },
+  wisdomCard: {
+    marginBottom: 20,
+    borderLeftWidth: 4,
+    borderLeftColor: COLORS.accent,
+    gap: 8,
+  },
+  wisdomTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  wisdomAskBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  wisdomAsk: {
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  wisdomQuote: {
+    fontSize: 14,
+    fontStyle: 'italic',
+    lineHeight: 21,
+    fontWeight: '600',
+  },
+  wisdomAuthor: {
+    fontSize: 12,
+    fontWeight: '700',
+  },
   sectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -449,46 +581,68 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   gridItem: {
-    width: '31.3%',
+    width: '48.4%',
     borderRadius: RADIUS.lg,
     borderWidth: 1,
-    paddingVertical: 14,
-    paddingHorizontal: 8,
+    padding: 12,
+    flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 10,
   },
   modIconBox: {
-    width: 42,
-    height: 42,
+    width: 40,
+    height: 40,
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  modTextWrap: {
+    flex: 1,
+  },
   modLabel: {
-    fontSize: 12,
-    fontWeight: '700',
-    textAlign: 'center',
+    fontSize: 13,
+    fontWeight: '800',
+  },
+  modDesc: {
+    fontSize: 11,
+    marginTop: 1,
   },
   horizontalList: {
     gap: 12,
     paddingRight: 8,
   },
   mentorCard: {
-    width: 158,
+    width: 172,
     padding: 14,
+  },
+  mentorCardTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: 10,
   },
   mentorAvatar: {
     width: 46,
     height: 46,
     borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: COLORS.accent,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 10,
   },
   mentorInitials: {
     color: COLORS.accent,
     fontWeight: '800',
     fontSize: 16,
+  },
+  ratingPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+  },
+  ratingTxt: {
+    fontSize: 11,
+    fontWeight: '700',
   },
   mentorName: {
     fontSize: 14,
