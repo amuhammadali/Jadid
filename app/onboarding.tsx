@@ -8,7 +8,6 @@ import {
   StyleSheet,
   Text,
   View,
-  ViewToken,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '../src/components/ui/Button';
@@ -76,9 +75,10 @@ export default function OnboardingScreen() {
   };
 
   const onViewableItemsChanged = useRef(
-    ({ viewableItems }: { viewableItems: ViewToken[] }) => {
-      if (viewableItems.length > 0 && viewableItems[0].index !== null) {
-        setActiveIndex(viewableItems[0].index);
+    ({ viewableItems }: { viewableItems: Array<{ index?: number | null }> }) => {
+      const idx = viewableItems[0]?.index;
+      if (typeof idx === 'number') {
+        setActiveIndex(idx);
       }
     }
   ).current;

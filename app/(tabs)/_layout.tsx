@@ -38,7 +38,7 @@ export default function TabsLayout() {
             <Ionicons
               name={focused ? 'home' : 'home-outline'}
               size={22}
-              color={color}
+              color={color as string}
             />
           ),
         }}
@@ -51,7 +51,7 @@ export default function TabsLayout() {
             <Ionicons
               name={focused ? 'people' : 'people-outline'}
               size={22}
-              color={color}
+              color={color as string}
             />
           ),
         }}
@@ -64,7 +64,7 @@ export default function TabsLayout() {
             <Ionicons
               name={focused ? 'chatbubbles' : 'chatbubbles-outline'}
               size={22}
-              color={color}
+              color={color as string}
             />
           ),
         }}
@@ -77,7 +77,7 @@ export default function TabsLayout() {
             <Ionicons
               name={focused ? 'library' : 'library-outline'}
               size={22}
-              color={color}
+              color={color as string}
             />
           ),
         }}
@@ -90,7 +90,7 @@ export default function TabsLayout() {
             <Ionicons
               name={focused ? 'person' : 'person-outline'}
               size={22}
-              color={color}
+              color={color as string}
             />
           ),
         }}
