@@ -28,6 +28,7 @@ import { useAppStore } from '../../src/store/useAppStore';
 
 type FilterTab =
   | 'all'
+  | 'axloq'
   | 'hadis'
   | 'hikoya'
   | 'pedagogika'
@@ -57,6 +58,7 @@ export default function KnowledgeScreen() {
 
   const tabs: { key: FilterTab; label: string }[] = [
     { key: 'all', label: t('all') },
+    { key: 'axloq', label: 'Axloq' },
     { key: 'hadis', label: t('hadiths') },
     { key: 'hikoya', label: t('stories') },
     { key: 'pedagogika', label: 'Pedagogika' },

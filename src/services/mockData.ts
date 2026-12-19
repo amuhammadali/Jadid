@@ -1683,4 +1683,112 @@ export const MOCK_KNOWLEDGE_ITEMS: KnowledgeItem[] = [
       { uz_lat: 'Odob', uz_cyr: 'Одоб' },
     ],
   },
+  {
+    id: 'k-an1',
+    title: {
+      uz_lat: 'Axloqi Nosiriy (1-maqola): Axloqni poklash va toʻrt fazilat',
+      uz_cyr: 'Ахлоқи Носирий (1-мақола): Ахлоқни поклаш ва тўрт фазилат',
+    },
+    author: {
+      uz_lat: 'Xoʻja Nosiriddin Tusiy (1201–1274)',
+      uz_cyr: 'Хўжа Носириддин Тусий (1201–1274)',
+    },
+    year: '2022 (Buxoro nashri)',
+    type: 'book',
+    category: 'axloq',
+    readTimeMinutes: 10,
+    summary: {
+      uz_lat: '«Axloqi Nosiriy»ning 1-maqolasi: insoniy nafs kamoloti, Hikmat, Shijoat, Iffat, Adolat fazilatlari hamda gʻazab, hasad va yolgʻonni davolash usullari.',
+      uz_cyr: '«Ахлоқи Носирий»нинг 1-мақоласи: инсоний нафс камолоти, Ҳикмат, Шижоат, Иффат, Адолат фазилатлари ҳамда ғазаб, ҳасад ва ёлғонни даволаш усуллари.',
+    },
+    content: {
+      uz_lat: 'Xoʻja Nosiriddin Tusiy «Axloqi Nosiriy»ning birinchi maqolasida inson axloqining poydevori boʻlgan 4 ta asosiy fazilatni bayon qiladi:\n\n1. Hikmat — aql va idrokning komilligi (zako, zehn oydinligi, diqqat, xotira, hozirjavoblik).\n2. Shijoat — gʻazab quvvatini aqlga boʻysundirish, matonat, hilm va tavoze.\n3. Iffat — hayo, halimlik, sabr, qanoat, viqor va saxovat.\n4. Adolat — barcha quvvatlarning oʻrtaligi va muvozanati (sadoqat, vafo, rahmdillik, insof).\n\nNafsiy xastaliklar muolajasi: Tusiy gʻazab, qoʻrqoqlik, vahima, tanballik, qaygʻu va hasadni «ruhiy xastaliklar» deb atab, ularni ilm, sabr va oʻz-oʻzini taftish qilish orqali davolash yoʻllarini koʻrsatadi.',
+      uz_cyr: 'Хўжа Носириддин Тусий «Ахлоқи Носирий»нинг биринчи мақоласида инсон ахлоқининг пойдевори бўлган 4 та асосий фазилатни баён қилади:\n\n1. Ҳикмат — ақл ва идрокнинг комиллиги (зако, зеҳн ойдинлиги, диққат, хотира, ҳозиржавоблик).\n2. Шижоат — ғазаб қувватини ақлга бўйсундириш, матонат, ҳилм ва тавозе.\n3. Иффат — ҳаё, ҳалимлик, сабр, қаноат, виқор ва саховат.\n4. Адолат — барча қувватларнинг ўрталиги ва мувозанати (садоқат, вафо, раҳмдиллик, инсоф).\n\nНафсий хасталиклар муолажаси: Тусий ғазаб, қўрқоқлик, ваҳима, танбаллик, қайғу ва ҳасадни «руҳий хасталиклар» деб атаб, уларни илм, сабр ва ўз-ўзини тафтиш қилиш орқали даволаш йўлларини кўрсатади.',
+    },
+    tags: [
+      { uz_lat: 'Axloqi Nosiriy', uz_cyr: 'Ахлоқи Носирий' },
+      { uz_lat: 'Axloq', uz_cyr: 'Ахлоқ' },
+    ],
+  },
+  {
+    id: 'k-an2',
+    title: {
+      uz_lat: 'Axloqi Nosiriy (2-maqola): Avlod tarbiyasi va ota-ona haqqi',
+      uz_cyr: 'Ахлоқи Носирий (2-мақола): Авлод тарбияси ва ота-она ҳаққи',
+    },
+    author: {
+      uz_lat: 'Xoʻja Nosiriddin Tusiy',
+      uz_cyr: 'Хўжа Носириддин Тусий',
+    },
+    year: '2022 (Buxoro nashri)',
+    type: 'book',
+    category: 'pedagogika',
+    readTimeMinutes: 11,
+    summary: {
+      uz_lat: 'Oilada bola tarbiyasi, hayo tuygʻusini asrash, jazolash emas tushuntirish va ragʻbatlantirish, qobiliyatga qarab kasb-hunar oʻrgatish qoidalari.',
+      uz_cyr: 'Оилада бола тарбияси, ҳаё туйғусини асраш, жазолаш эмас тушунтириш ва рағбатлантириш, қобилиятга қараб касб-ҳунар ўргатиш қоидалари.',
+    },
+    content: {
+      uz_lat: 'Ikkinchi maqolaning «Avlod boqib tarbiya etmoq» faslida Tusiy zamonaviy pedagogika uchun oltin qoidalarni yozadi:\n\n• Bolada eng avval hayo va uyalish alomatlari koʻrinadi — bu uning oliyjanoblik isteʼdodidan dalolatdir.\n• Bolani pul va quruq maqtanchoqlik bilan emas, aqlga va idrokka taʼsir etuvchi tushuntirish bilan tarbiyalash lozim.\n• Yaxshi ish qilganda darhol maqtab ragʻbatlantirish, xato qilganda esa har daqiqa urushmasdan, xatosini muloyim tushuntirish kerak (haddan ortiq taqiq oʻjarlikni kuchaytiradi).\n• Har bir bolaning tabiiy moyilligi va qobiliyatini aniqlab, oʻziga mos kasb va fanga yoʻnaltirish zarur.\n• Ota-onaning haqqi uch narsa bilan ado etiladi: yurakdan sevish va itoat, moddiy koʻmak, hamda dunyo-oxirat saodati uchun xayrixohlik.',
+      uz_cyr: 'Иккинчи мақоланинг «Авлод боқиб тарбия этмоқ» фаслида Тусий замонавий педагогика учун олтин қоидаларни ёзади:\n\n• Болада энг аввал ҳаё ва уялиш аломатлари кўринади — бу унинг олийжаноблик истеъдодидан далолатдир.\n• Болани пул ва қуруқ мақтанчоқлик билан эмас, ақлга ва идрокка таъсир этувчи тушунтириш билан тарбиялаш лозим.\n• Яхши иш қилганда дарҳол мақтаб рағбатлантириш, хато қилганда эса ҳар дақиқа урушмасдан, хатосини мулойим тушунтириш керак (ҳаддан ортиқ тақиқ ўжарликни кучайтиради).\n• Ҳар бир боланинг табиий мойиллиги ва қобилиятини аниқлаб, ўзига мос касб ва фанга йўналтириш зарур.\n• Ота-онанинг ҳаққи уч нарса билан адо этилади: юракдан севиш ва итоат, моддий кўмак, ҳамда дунё-охират саодати учун хайрихоҳлик.',
+    },
+    tags: [
+      { uz_lat: 'Tarbiya', uz_cyr: 'Тарбия' },
+      { uz_lat: 'Oila', uz_cyr: 'Оила' },
+    ],
+  },
+  {
+    id: 'k-an3',
+    title: {
+      uz_lat: 'Axloqi Nosiriy: Soʻz aytmoq, oʻtirib-turmoq va muomala odobi',
+      uz_cyr: 'Ахлоқи Носирий: Сўз айтмоқ, ўтириб-турмоқ ва муомала одоби',
+    },
+    author: {
+      uz_lat: 'Xoʻja Nosiriddin Tusiy',
+      uz_cyr: 'Хўжа Носириддин Тусий',
+    },
+    year: '2022 (Buxoro nashri)',
+    type: 'article',
+    category: 'metodika',
+    readTimeMinutes: 7,
+    summary: {
+      uz_lat: 'Nutq madaniyati («Ikki eshitib, bir gapir»), suhbatdoshning soʻzini boʻlmaslik, majlis odobi va shogird-ustoz muloqot meʼyorlari.',
+      uz_cyr: 'Нутқ маданияти («Икки эшитиб, бир гапир»), суҳбатдошнинг сўзини бўлмаслик, мажлис одоби ва шогирд-устоз мулоқот меъёрлари.',
+    },
+    content: {
+      uz_lat: 'Tusiy «Soʻz aytmoq qoidalari» boʻlimida nutq va muloqot madaniyatining asosiy mezonlarini keltiradi:\n\n1. Koʻp gapirmang, boshqaning soʻzini yarmidan kesmang.\n2. Boshqadan soʻralgan savolga talashib javob bermang; fikrni avval miyada pishitib, keyin ayting.\n3. Kattalar bilan suhbatda kinoya ishlatmang, na haddan tashqari baland, na juda past ovozda gapiring.\n4. Bahs-munozarada raqibingiz haq ekanini koʻrsangiz, qaysarlik qilmay haqiqatni tan oling.\n5. Faylasuf hikmati: «Menga ikki quloq va bir til beribdilar — yaʼni ikki eshitib, bir gapir!»',
+      uz_cyr: 'Тусий «Сўз айтмоқ қоидалари» бўлимида нутқ ва мулоқот маданиятининг асосий мезонларини келтиради:\n\n1. Кўп гапирманг, бошқанинг сўзини ярмидан кесманг.\n2. Бошқадан сўралган саволга талашиб жавоб берманг; фикрни аввал мияда пишитиб, кейин айтинг.\n3. Катталар билан суҳбатда киноя ишлатманг, на ҳаддан ташқари баланд, на жуда паст овозда гапиринг.\n4. Баҳс-мунозарада рақибингиз ҳақ эканини кўрсангиз, қайсарлик қилмай ҳақиқатни тан олинг.\n5. Файласуф ҳикмати: «Менга икки қулоқ ва бир тил берибдилар — яъни икки эшитиб, бир гапир!»',
+    },
+    tags: [
+      { uz_lat: 'Nutq odobi', uz_cyr: 'Нутқ одоби' },
+      { uz_lat: 'Metodika', uz_cyr: 'Методика' },
+    ],
+  },
+  {
+    id: 'k-an4',
+    title: {
+      uz_lat: 'Axloqi Nosiriy (3-maqola): Jamoa, sadoqat, muallim qadri va Aflotun vasiyatlari',
+      uz_cyr: 'Ахлоқи Носирий (3-мақола): Жамоа, садоқат, муаллим қадри ва Афлотун васиятлари',
+    },
+    author: {
+      uz_lat: 'Xoʻja Nosiriddin Tusiy',
+      uz_cyr: 'Хўжа Носириддин Тусий',
+    },
+    year: '2022 (Buxoro nashri)',
+    type: 'book',
+    category: 'tarix',
+    readTimeMinutes: 10,
+    summary: {
+      uz_lat: 'Jamiyat boshqaruvi, doʻstlik va sadoqat mezonlari, muallimning maʼnaviy maqomi hamda Aflotunning shogirdi Aristotelga vasiyatlari.',
+      uz_cyr: 'Жамият бошқаруви, дўстлик ва садоқат мезонлари, муаллимнинг маънавий мақоми ҳамда Афлотуннинг шогирди Аристотелга васиятлари.',
+    },
+    content: {
+      uz_lat: 'Uchinchi maqolada jamiyatshunoslik, adolatli boshqaruv va ustozlik maqomi chuqur yoritilgan:\n\n• Muallimning maqomi: «Haqiqatan, muallim — ruhiy otadir». Iskandardek hukmdordan «Otangni koʻp sevasanmi yoki muallimingni?» deb soʻraganlarida: «Muallimni! Otam meni foniy dunyoga keltirgandir, muallimim esa menga abadiyat baxsh etgandir», — deb javob bergan.\n• Doʻstlik va sadoqat: «Eng qiyin va og‘ir kunlarda insonning qo‘lidan tutgan, dodiga yetgan — do‘stdir». Do‘stdan bilim va maʼrifatni ayamaslik lozim.\n• Aflotun vasiyatlari: «Har kecha uxlashdan avval o‘zingdan uch narsani so‘ra: bugun xato qilmadimmi, biror xayrli ishni bajarmay qolmadimmi, qaysi ishda beparvolik qilib fursatni boy berdim?»',
+      uz_cyr: 'Учинчи мақолада жамиятшунослик, адолатли бошқарув ва устозлик мақоми чуқур ёритилган:\n\n• Муаллимнинг мақоми: «Ҳақиқатан, муаллим — руҳий отадир». Искандардек ҳукмдордан «Отангни кўп севасанми ёки муаллимингни?» деб сўраганларида: «Муаллимни! Отам мени фоний дунёга келтиргандир, муаллимим эса менга абадият бахш этгандир», — деб жавоб берган.\n• Дўстлик ва садоқат: «Энг қийин ва оғир кунларда инсоннинг қўлидан тутган, додига етган — дўстдир». Дўстдан билим ва маърифатни аямаслик лозим.\n• Афлотун васиятлари: «Ҳар кеча ухлашдан аввал ўзингдан уч нарсани сўра: бугун хато қилмадимми, бирор хайрли ишни бажармай қолмадимми, қайси ишда бепарволик қилиб фурсатни бой бердим?»',
+    },
+    tags: [
+      { uz_lat: 'Axloqi Nosiriy', uz_cyr: 'Ахлоқи Носирий' },
+      { uz_lat: 'Muallim qadri', uz_cyr: 'Муаллим қадри' },
+    ],
+  },
 ];
