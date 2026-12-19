@@ -100,6 +100,38 @@ export default function HomeDashboardScreen() {
       color: '#BE123C',
       route: '/values',
     },
+    {
+      id: 'quiz',
+      label: t('modQuiz'),
+      desc: 'Attestatsiya testi',
+      icon: 'school-outline' as const,
+      color: '#0F766E',
+      route: '/quiz',
+    },
+    {
+      id: 'reviewer',
+      label: t('modReviewer'),
+      desc: 'Konspekt tahlili',
+      icon: 'document-text-outline' as const,
+      color: '#4338CA',
+      route: '/lesson-review',
+    },
+    {
+      id: 'community',
+      label: t('modCommunity'),
+      desc: 'Ustozlar forumi',
+      icon: 'people-circle-outline' as const,
+      color: '#B91C1C',
+      route: '/community',
+    },
+    {
+      id: 'leaderboard',
+      label: t('modLeaderboard'),
+      desc: 'Reyting & Sertifikat',
+      icon: 'trophy-outline' as const,
+      color: '#B45309',
+      route: '/leaderboard',
+    },
   ];
 
   const totalCases = (user?.stats.casesSolved ?? 8) + completedSim + completedConf;

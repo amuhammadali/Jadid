@@ -3,8 +3,11 @@ import dotenv from 'dotenv';
 import express from 'express';
 import { authRouter } from './routes/auth.routes';
 import { chatRouter } from './routes/chat.routes';
+import { communityRouter } from './routes/community.routes';
+import { expansionRouter } from './routes/expansion.routes';
 import { mentorsRouter } from './routes/mentors.routes';
 import { modulesRouter } from './routes/modules.routes';
+import { quizRouter } from './routes/quiz.routes';
 
 dotenv.config();
 
@@ -25,6 +28,9 @@ app.get('/v1/health', (_req, res) => {
 app.use('/v1/auth', authRouter);
 app.use('/v1/mentors', mentorsRouter);
 app.use('/v1/chat', chatRouter);
+app.use('/v1/quiz', quizRouter);
+app.use('/v1/community', communityRouter);
+app.use('/v1', expansionRouter);
 app.use('/v1', modulesRouter);
 
 app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {

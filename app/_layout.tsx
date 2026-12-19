@@ -39,6 +39,10 @@ function RootNavigator() {
         <Stack.Screen name="method" />
         <Stack.Screen name="values/index" />
         <Stack.Screen name="values/[slug]" />
+        <Stack.Screen name="quiz" />
+        <Stack.Screen name="lesson-review" />
+        <Stack.Screen name="community" />
+        <Stack.Screen name="leaderboard" />
       </Stack>
     </>
   );
