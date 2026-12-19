@@ -18,7 +18,10 @@ import { useTranslation } from '../../src/hooks/useTranslation';
 import { knowledgeService } from '../../src/services/modulesService';
 import { useAppStore } from '../../src/store/useAppStore';
 import {
-  exportKnowledgeToPdf,
+  PdfDocumentData,
+  PdfDocumentModal,
+} from '../../src/components/ui/PdfDocumentModal';
+import {
   speakText,
   stopSpeaking,
 } from '../../src/utils/mediaExport';
@@ -38,7 +41,7 @@ export default function KnowledgeDetailScreen() {
 
   const item = items.find((k) => k.id === id);
   const [isSpeaking, setIsSpeaking] = useState(false);
-  const [pdfLoading, setPdfLoading] = useState(false);
+  const [pdfData, setPdfData] = useState<PdfDocumentData | null>(null);
 
   useEffect(() => {
     if (item?.id) {
@@ -64,20 +67,15 @@ export default function KnowledgeDetailScreen() {
     }
   };
 
-  const handleExportPdf = async () => {
+  const handleExportPdf = () => {
     if (!item) return;
-    setPdfLoading(true);
-    try {
-      await exportKnowledgeToPdf({
-        title: loc(item.title),
-        author: loc(item.author),
-        year: item.year,
-        summary: loc(item.summary),
-        content: loc(item.content),
-      });
-    } finally {
-      setPdfLoading(false);
-    }
+    setPdfData({
+      eyebrow: 'TAFAKKUR AI • ELEKTRON KUTUBXONA',
+      title: loc(item.title),
+      subtitle: `${loc(item.author)} • ${item.year}`,
+      highlight: loc(item.summary),
+      sections: [{ body: loc(item.content) }],
+    });
   };
   const isSaved = item ? savedIds.includes(item.id) : false;
 
@@ -163,7 +161,6 @@ export default function KnowledgeDetailScreen() {
           <Button
             title="PDF shaklida"
             onPress={handleExportPdf}
-            loading={pdfLoading}
             variant="accent"
             size="sm"
             style={{ flex: 1 }}
@@ -205,6 +202,12 @@ export default function KnowledgeDetailScreen() {
           </Text>
         </Card>
       </ScrollView>
+
+      <PdfDocumentModal
+        visible={Boolean(pdfData)}
+        data={pdfData}
+        onClose={() => setPdfData(null)}
+      />
     </SafeAreaView>
   );
 }

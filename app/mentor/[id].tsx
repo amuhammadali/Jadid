@@ -18,8 +18,10 @@ import { useTranslation } from '../../src/hooks/useTranslation';
 import { mentorService } from '../../src/services/mentorService';
 import { useAppStore } from '../../src/store/useAppStore';
 import {
-  exportMentorToPdf,
-  exportWorkToPdf,
+  PdfDocumentData,
+  PdfDocumentModal,
+} from '../../src/components/ui/PdfDocumentModal';
+import {
   speakText,
   stopSpeaking,
 } from '../../src/utils/mediaExport';
@@ -31,7 +33,7 @@ export default function MentorDetailScreen() {
   const { t, loc } = useTranslation();
   const createChatSession = useAppStore((s) => s.createChatSession);
   const [isSpeaking, setIsSpeaking] = useState(false);
-  const [pdfLoading, setPdfLoading] = useState(false);
+  const [pdfData, setPdfData] = useState<PdfDocumentData | null>(null);
 
   useEffect(() => {
     return () => stopSpeaking();
@@ -66,23 +68,25 @@ export default function MentorDetailScreen() {
     }
   };
 
-  const handleExportPdf = async () => {
+  const handleExportPdf = () => {
     if (!mentor) return;
-    setPdfLoading(true);
-    try {
-      await exportMentorToPdf({
-        name: loc(mentor.name),
-        years: mentor.years,
-        birthPlace: loc(mentor.birthPlace),
-        specialty: loc(mentor.specialty),
-        quote: loc(mentor.quote),
-        biography: loc(mentor.biography),
-        works: mentor.works.map((w) => loc(w)),
-        views: mentor.pedagogicalViews.map((v) => loc(v)),
-      });
-    } finally {
-      setPdfLoading(false);
-    }
+    setPdfData({
+      eyebrow: 'TAFAKKUR AI • JADID MUTAFAKKIRLARI MEROSI',
+      title: loc(mentor.name),
+      subtitle: `${mentor.years} • ${loc(mentor.birthPlace)} • ${loc(mentor.specialty)}`,
+      highlight: `«${loc(mentor.quote)}»`,
+      sections: [
+        { heading: 'Biografiya', body: loc(mentor.biography) },
+        {
+          heading: 'Asosiy asarlari',
+          body: mentor.works.map((w) => `• ${loc(w)}`).join('\n'),
+        },
+        {
+          heading: 'Pedagogik qarashlari',
+          body: mentor.pedagogicalViews.map((v) => `• ${loc(v)}`).join('\n'),
+        },
+      ],
+    });
   };
 
   if (isLoading) {
@@ -148,7 +152,6 @@ export default function MentorDetailScreen() {
           <Button
             title="PDF yuklab olish"
             onPress={handleExportPdf}
-            loading={pdfLoading}
             variant="accent"
             size="sm"
             style={{ flex: 1 }}
@@ -190,13 +193,20 @@ export default function MentorDetailScreen() {
             <Pressable
               key={index}
               onPress={() =>
-                exportWorkToPdf({
-                  mentorName: loc(mentor.name),
-                  mentorYears: mentor.years,
-                  workTitle: loc(work),
-                  quote: loc(mentor.quote),
-                  biography: loc(mentor.biography),
-                  views: mentor.pedagogicalViews.map((v) => loc(v)),
+                setPdfData({
+                  eyebrow: 'TAFAKKUR AI • JADID ASARLARI TOʻPLAMI',
+                  title: loc(work),
+                  subtitle: `Muallif: ${loc(mentor.name)} (${mentor.years})`,
+                  highlight: `«${loc(mentor.quote)}»`,
+                  sections: [
+                    { heading: 'Asar va muallif haqida', body: loc(mentor.biography) },
+                    {
+                      heading: 'Asosiy pedagogik gʻoyalar',
+                      body: mentor.pedagogicalViews
+                        .map((v) => `• ${loc(v)}`)
+                        .join('\n'),
+                    },
+                  ],
                 })
               }
               style={({ pressed }) => [
@@ -250,6 +260,12 @@ export default function MentorDetailScreen() {
           style={styles.cta}
         />
       </ScrollView>
+
+      <PdfDocumentModal
+        visible={Boolean(pdfData)}
+        data={pdfData}
+        onClose={() => setPdfData(null)}
+      />
     </SafeAreaView>
   );
 }
