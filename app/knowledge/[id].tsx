@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams } from 'expo-router';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Badge } from '../../src/components/ui/Badge';
+import { Button } from '../../src/components/ui/Button';
 import { Card } from '../../src/components/ui/Card';
 import { ScreenHeader } from '../../src/components/ui/ScreenHeader';
 import {
@@ -16,6 +17,11 @@ import { useTheme } from '../../src/hooks/useTheme';
 import { useTranslation } from '../../src/hooks/useTranslation';
 import { knowledgeService } from '../../src/services/modulesService';
 import { useAppStore } from '../../src/store/useAppStore';
+import {
+  exportKnowledgeToPdf,
+  speakText,
+  stopSpeaking,
+} from '../../src/utils/mediaExport';
 
 export default function KnowledgeDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -31,12 +37,48 @@ export default function KnowledgeDetailScreen() {
   });
 
   const item = items.find((k) => k.id === id);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [pdfLoading, setPdfLoading] = useState(false);
 
   useEffect(() => {
     if (item?.id) {
       setLastReadKnowledgeId(item.id);
     }
   }, [item?.id]);
+
+  useEffect(() => {
+    return () => stopSpeaking();
+  }, []);
+
+  const handleToggleAudio = () => {
+    if (!item) return;
+    if (isSpeaking) {
+      stopSpeaking();
+      setIsSpeaking(false);
+    } else {
+      setIsSpeaking(true);
+      speakText(`${loc(item.title)}. ${loc(item.summary)}. ${loc(item.content)}`, {
+        onDone: () => setIsSpeaking(false),
+        onError: () => setIsSpeaking(false),
+      });
+    }
+  };
+
+  const handleExportPdf = async () => {
+    if (!item) return;
+    setPdfLoading(true);
+    try {
+      await exportKnowledgeToPdf({
+        title: loc(item.title),
+        author: loc(item.author),
+        year: item.year,
+        summary: loc(item.summary),
+        content: loc(item.content),
+      });
+    } finally {
+      setPdfLoading(false);
+    }
+  };
   const isSaved = item ? savedIds.includes(item.id) : false;
 
   if (isLoading) {
@@ -103,6 +145,38 @@ export default function KnowledgeDetailScreen() {
           {t('readTime')}
         </Text>
 
+        <View style={styles.mediaRow}>
+          <Button
+            title={isSpeaking ? 'Toʻxtatish' : 'Audio tinglash'}
+            onPress={handleToggleAudio}
+            variant={isSpeaking ? 'danger' : 'primary'}
+            size="sm"
+            style={{ flex: 1 }}
+            icon={
+              <Ionicons
+                name={isSpeaking ? 'stop-circle-outline' : 'volume-high-outline'}
+                size={16}
+                color={isSpeaking ? colors.error : colors.white}
+              />
+            }
+          />
+          <Button
+            title="PDF shaklida"
+            onPress={handleExportPdf}
+            loading={pdfLoading}
+            variant="accent"
+            size="sm"
+            style={{ flex: 1 }}
+            icon={
+              <Ionicons
+                name="document-text-outline"
+                size={16}
+                color={COLORS.primary}
+              />
+            }
+          />
+        </View>
+
         <Card style={styles.summaryCard}>
           <Text style={[styles.summaryText, { color: colors.text }]}>
             {loc(item.summary)}
@@ -142,6 +216,10 @@ const styles = StyleSheet.create({
   meta: {
     fontSize: 13,
     fontWeight: '600',
+  },
+  mediaRow: {
+    flexDirection: 'row',
+    gap: 10,
   },
   summaryCard: {
     borderLeftWidth: 4,

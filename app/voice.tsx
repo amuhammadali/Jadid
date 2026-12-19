@@ -16,6 +16,7 @@ import { ScreenHeader } from '../src/components/ui/ScreenHeader';
 import { COLORS } from '../src/constants/theme';
 import { useTheme } from '../src/hooks/useTheme';
 import { useTranslation } from '../src/hooks/useTranslation';
+import { speakText, stopSpeaking } from '../src/utils/mediaExport';
 
 type VoiceState = 'idle' | 'recording' | 'processing' | 'ready' | 'playing';
 
@@ -120,12 +121,21 @@ export default function JadidVoiceScreen() {
 
   const handlePlayToggle = () => {
     if (voiceState === 'playing') {
+      stopSpeaking();
       setVoiceState('ready');
     } else {
       setSubtitleIndex(2);
       setVoiceState('playing');
+      speakText(SAMPLE_QA[selectedSample].a, {
+        onDone: () => setVoiceState('ready'),
+        onError: () => setVoiceState('ready'),
+      });
     }
   };
+
+  useEffect(() => {
+    return () => stopSpeaking();
+  }, []);
 
   const currentQA = SAMPLE_QA[selectedSample];
   const words = currentQA.a.split(' ');

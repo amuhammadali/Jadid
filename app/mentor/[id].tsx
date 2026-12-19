@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '../../src/components/ui/Button';
@@ -17,6 +17,11 @@ import { useTheme } from '../../src/hooks/useTheme';
 import { useTranslation } from '../../src/hooks/useTranslation';
 import { mentorService } from '../../src/services/mentorService';
 import { useAppStore } from '../../src/store/useAppStore';
+import {
+  exportMentorToPdf,
+  speakText,
+  stopSpeaking,
+} from '../../src/utils/mediaExport';
 
 export default function MentorDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -24,6 +29,12 @@ export default function MentorDetailScreen() {
   const { colors } = useTheme();
   const { t, loc } = useTranslation();
   const createChatSession = useAppStore((s) => s.createChatSession);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [pdfLoading, setPdfLoading] = useState(false);
+
+  useEffect(() => {
+    return () => stopSpeaking();
+  }, []);
 
   const { data: mentor, isLoading } = useQuery({
     queryKey: ['mentor', id],
@@ -35,6 +46,42 @@ export default function MentorDetailScreen() {
     if (!mentor) return;
     createChatSession(mentor.id, loc(mentor.name));
     router.push('/(tabs)/chat');
+  };
+
+  const handleToggleAudio = () => {
+    if (!mentor) return;
+    if (isSpeaking) {
+      stopSpeaking();
+      setIsSpeaking(false);
+    } else {
+      setIsSpeaking(true);
+      const fullText = `${loc(mentor.name)}. ${loc(mentor.biography)}. ${loc(
+        mentor.quote
+      )}`;
+      speakText(fullText, {
+        onDone: () => setIsSpeaking(false),
+        onError: () => setIsSpeaking(false),
+      });
+    }
+  };
+
+  const handleExportPdf = async () => {
+    if (!mentor) return;
+    setPdfLoading(true);
+    try {
+      await exportMentorToPdf({
+        name: loc(mentor.name),
+        years: mentor.years,
+        birthPlace: loc(mentor.birthPlace),
+        specialty: loc(mentor.specialty),
+        quote: loc(mentor.quote),
+        biography: loc(mentor.biography),
+        works: mentor.works.map((w) => loc(w)),
+        views: mentor.pedagogicalViews.map((v) => loc(v)),
+      });
+    } finally {
+      setPdfLoading(false);
+    }
   };
 
   if (isLoading) {
@@ -81,6 +128,38 @@ export default function MentorDetailScreen() {
           </Text>
           <Text style={styles.heroSpec}>{loc(mentor.specialty)}</Text>
         </LinearGradient>
+
+        <View style={styles.mediaRow}>
+          <Button
+            title={isSpeaking ? 'Toʻxtatish' : 'Audio tinglash'}
+            onPress={handleToggleAudio}
+            variant={isSpeaking ? 'danger' : 'primary'}
+            size="sm"
+            style={{ flex: 1 }}
+            icon={
+              <Ionicons
+                name={isSpeaking ? 'stop-circle-outline' : 'volume-high-outline'}
+                size={16}
+                color={isSpeaking ? colors.error : colors.white}
+              />
+            }
+          />
+          <Button
+            title="PDF yuklab olish"
+            onPress={handleExportPdf}
+            loading={pdfLoading}
+            variant="accent"
+            size="sm"
+            style={{ flex: 1 }}
+            icon={
+              <Ionicons
+                name="document-text-outline"
+                size={16}
+                color={COLORS.primary}
+              />
+            }
+          />
+        </View>
 
         <Card style={styles.quoteCard}>
           <Ionicons
@@ -195,6 +274,10 @@ const styles = StyleSheet.create({
     color: '#CBD5E1',
     fontSize: 13,
     textAlign: 'center',
+  },
+  mediaRow: {
+    flexDirection: 'row',
+    gap: 10,
   },
   quoteCard: {
     gap: 8,
