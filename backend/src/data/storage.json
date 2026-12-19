@@ -1,0 +1,77 @@
+{
+  "users": [
+    {
+      "id": "usr-1",
+      "fullName": "Dilnoza Karimova",
+      "email": "dilnoza@jadid.ai",
+      "passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "role": "Ona tili va adabiyot oʻqituvchisi",
+      "school": "Toshkent shahar 110-maktab",
+      "avatarInitials": "DK",
+      "joinedAt": "2026-09-01",
+      "stats": {
+        "lessonsCompleted": 14,
+        "casesSolved": 8,
+        "chatSessions": 23,
+        "streakDays": 7,
+        "points": 1240
+      }
+    }
+  ],
+  "posts": [
+    {
+      "id": "post-1",
+      "authorName": "Dilnoza Karimova",
+      "authorRole": "Ona tili oʻqituvchisi",
+      "authorInitials": "DK",
+      "subject": "Ona tili",
+      "title": "7-sinfda «Turkiy guliston» asosida munozara darsi",
+      "content": "Bugun darsda Avloniyning «Fatonat» va «Sabr» haqidagi fikrlarini zamonaviy maktab hayoti bilan bogʻlab kichik guruhlarda muhokama oʻtkazdik. Oʻquvchilar juda faol qatnashdi!",
+      "likes": 18,
+      "createdAt": "Bugun, 11:20"
+    },
+    {
+      "id": "post-2",
+      "authorName": "Sardorbek Tursunov",
+      "authorRole": "Tarix fani oʻqituvchisi",
+      "authorInitials": "ST",
+      "subject": "Tarix",
+      "title": "Munavvarqori usuli savtiya metodini tezkor takrorlashda qoʻllash",
+      "content": "Yangi atamalarni quruq yodlatish oʻrniga ularni hayotiy misollar va klaster usulida tushuntirish natijani 40% ga oshirdi.",
+      "likes": 24,
+      "createdAt": "Kecha"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "cert-1797680621057",
+      "title": {
+        "uz_lat": "Jadid pedagogikasi attestatsiyasi",
+        "uz_cyr": "Жадид педагогикаси аттестацияси"
+      },
+      "issuedAt": "2026-12-19",
+      "score": 100,
+      "verificationCode": "JADID-712115"
+    },
+    {
+      "id": "cert-demo-1",
+      "title": {
+        "uz_lat": "Jadid pedagogikasi asoslari — 1-bosqich",
+        "uz_cyr": "Жадид педагогикаси асослари — 1-босқич"
+      },
+      "issuedAt": "2026-12-10",
+      "score": 92,
+      "verificationCode": "JADID-2026-8492"
+    }
+  ],
+  "chatHistory": [
+    {
+      "id": "msg-1797680621005",
+      "userId": "usr-1",
+      "mentorId": "avloniy",
+      "question": "Sinfda intizom",
+      "answer": "Savolingiz («Sinfda intizom») yuzasidan Abdulla Avloniyning pedagogik qarashlariga tayanib shuni taʼkidlaymiz: Tarbiya badan tarbiyasi, fikr tarbiyasi va axloq tarbiyasidan iborat yaxlit jarayondir. Oʻquvchi qalbiga mehr, mantiqiy savol va amaliy namuna orqali yoʻl topish eng samarali usuldir.",
+      "createdAt": "2026-12-19T11:43:41.044Z"
+    }
+  ]
+}

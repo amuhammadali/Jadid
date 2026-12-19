@@ -36,7 +36,7 @@ export const DARK_COLORS = {
   white: '#FFFFFF',
   text: '#F6F3EC',
   textSecondary: '#CBD5E1',
-  textMuted: '#64748B',
+  textMuted: '#94A3B8',
   border: '#253354',
   success: '#22C55E',
   successBg: '#14532D',

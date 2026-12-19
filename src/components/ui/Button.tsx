@@ -13,7 +13,7 @@ import { useTheme } from '../../hooks/useTheme';
 interface ButtonProps {
   title: string;
   onPress: () => void;
-  variant?: 'primary' | 'accent' | 'outline' | 'ghost';
+  variant?: 'primary' | 'accent' | 'outline' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   loading?: boolean;
   disabled?: boolean;
@@ -37,13 +37,16 @@ export function Button({
   const getBackground = () => {
     if (variant === 'primary') return isDark ? colors.accent : colors.primary;
     if (variant === 'accent') return colors.accent;
-    if (variant === 'outline' || variant === 'ghost') return 'transparent';
+    if (variant === 'outline' || variant === 'ghost' || variant === 'danger') {
+      return 'transparent';
+    }
     return colors.primary;
   };
 
   const getTextColor = () => {
     if (variant === 'primary') return isDark ? colors.primary : colors.white;
     if (variant === 'accent') return colors.primary;
+    if (variant === 'danger') return colors.error;
     if (variant === 'outline' || variant === 'ghost') return colors.text;
     return colors.white;
   };
@@ -60,8 +63,12 @@ export function Button({
         {
           backgroundColor: getBackground(),
           borderColor:
-            variant === 'outline' ? colors.border : 'transparent',
-          borderWidth: variant === 'outline' ? 1.5 : 0,
+            variant === 'outline'
+              ? colors.border
+              : variant === 'danger'
+              ? colors.error
+              : 'transparent',
+          borderWidth: variant === 'outline' || variant === 'danger' ? 1.5 : 0,
           paddingVertical: paddingV,
           opacity: isDisabled ? 0.55 : pressed ? 0.85 : 1,
           transform: [{ scale: pressed && !isDisabled ? 0.985 : 1 }],

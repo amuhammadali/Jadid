@@ -20,18 +20,31 @@ export function ScreenHeader({
   const router = useRouter();
   const { colors } = useTheme();
 
+  const handleBack = () => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/(tabs)');
+    }
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.leftRow}>
         {showBack ? (
           <Pressable
-            onPress={() => router.back()}
-            style={[
+            onPress={handleBack}
+            hitSlop={8}
+            style={({ pressed }) => [
               styles.backBtn,
-              { backgroundColor: colors.surface, borderColor: colors.border },
+              {
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+                opacity: pressed ? 0.75 : 1,
+              },
             ]}
           >
-            <Ionicons name="arrow-back" size={20} color={colors.text} />
+            <Ionicons name="arrow-back" size={21} color={colors.text} />
           </Pressable>
         ) : null}
         <View style={styles.titleBlock}>
@@ -69,10 +82,10 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    borderWidth: 1,
+    width: 42,
+    height: 42,
+    borderRadius: 13,
+    borderWidth: 1.5,
     alignItems: 'center',
     justifyContent: 'center',
   },

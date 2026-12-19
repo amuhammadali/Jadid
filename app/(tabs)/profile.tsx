@@ -279,7 +279,7 @@ export default function ProfileScreen() {
         <Button
           title={t('logout')}
           onPress={handleLogout}
-          variant="outline"
+          variant="danger"
           size="lg"
           icon={
             <Ionicons
@@ -288,7 +288,7 @@ export default function ProfileScreen() {
               color={colors.error}
             />
           }
-          style={{ borderColor: colors.error, marginTop: 10 }}
+          style={{ marginTop: 10 }}
         />
       </ScrollView>
     </SafeAreaView>
