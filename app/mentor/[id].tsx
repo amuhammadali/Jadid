@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '../../src/components/ui/Button';
 import { Card } from '../../src/components/ui/Card';
@@ -19,6 +19,7 @@ import { mentorService } from '../../src/services/mentorService';
 import { useAppStore } from '../../src/store/useAppStore';
 import {
   exportMentorToPdf,
+  exportWorkToPdf,
   speakText,
   stopSpeaking,
 } from '../../src/utils/mediaExport';
@@ -182,20 +183,43 @@ export default function MentorDetailScreen() {
         </Card>
 
         <Text style={[styles.sectionTitle, { color: colors.text }]}>
-          {t('works')}
+          {t('works')} (PDF)
         </Text>
         <Card style={styles.listCard}>
           {mentor.works.map((work, index) => (
-            <View key={index} style={styles.bulletRow}>
+            <Pressable
+              key={index}
+              onPress={() =>
+                exportWorkToPdf({
+                  mentorName: loc(mentor.name),
+                  mentorYears: mentor.years,
+                  workTitle: loc(work),
+                  quote: loc(mentor.quote),
+                  biography: loc(mentor.biography),
+                  views: mentor.pedagogicalViews.map((v) => loc(v)),
+                })
+              }
+              style={({ pressed }) => [
+                styles.workRow,
+                {
+                  backgroundColor: colors.background,
+                  borderColor: colors.border,
+                  opacity: pressed ? 0.78 : 1,
+                },
+              ]}
+            >
               <Ionicons
-                name="book-outline"
-                size={16}
+                name="document-text-outline"
+                size={18}
                 color={COLORS.accentDark}
               />
               <Text style={[styles.bulletText, { color: colors.text }]}>
                 {loc(work)}
               </Text>
-            </View>
+              <View style={styles.pdfTag}>
+                <Text style={styles.pdfTagText}>PDF</Text>
+              </View>
+            </Pressable>
           ))}
         </Card>
 
@@ -306,6 +330,25 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: 10,
+  },
+  workRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    padding: 11,
+    borderRadius: 10,
+    borderWidth: 1,
+  },
+  pdfTag: {
+    backgroundColor: COLORS.primary,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
+  },
+  pdfTagText: {
+    color: COLORS.accent,
+    fontSize: 10,
+    fontWeight: '800',
   },
   bulletText: {
     flex: 1,
