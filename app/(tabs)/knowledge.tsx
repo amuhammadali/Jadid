@@ -161,22 +161,27 @@ export default function KnowledgeScreen() {
                 style={styles.card}
               >
                 <View style={styles.topRow}>
-                  <Badge
-                    label={
-                      item.type === 'hadis'
-                        ? t('hadiths')
-                        : item.type === 'hikoya'
-                        ? t('stories')
-                        : item.type === 'book'
-                        ? t('books')
-                        : t('articles')
-                    }
-                    variant={
-                      item.type === 'book' || item.type === 'hadis'
-                        ? 'primary'
-                        : 'accent'
-                    }
-                  />
+                  <View style={{ flexDirection: 'row', gap: 6, flexWrap: 'wrap', flex: 1 }}>
+                    <Badge
+                      label={
+                        item.type === 'hadis'
+                          ? t('hadiths')
+                          : item.type === 'hikoya'
+                          ? t('stories')
+                          : item.type === 'book'
+                          ? t('books')
+                          : t('articles')
+                      }
+                      variant={
+                        item.type === 'book' || item.type === 'hadis'
+                          ? 'primary'
+                          : 'accent'
+                      }
+                    />
+                    {item.externalUrl ? (
+                      <Badge label="Mutolaa • Audio" variant="success" />
+                    ) : null}
+                  </View>
                   <Pressable
                     onPress={() => toggleSave(item.id)}
                     hitSlop={10}

@@ -157,6 +157,8 @@ export interface KnowledgeItem {
   type: 'book' | 'article' | 'hadis' | 'hikoya';
   category: 'pedagogika' | 'tarix' | 'adabiyot' | 'metodika' | 'axloq';
   readTimeMinutes: number;
+  externalUrl?: string;
+  sourcePlatform?: string;
   summary: LocalizedText;
   content: LocalizedText;
   tags: LocalizedText[];

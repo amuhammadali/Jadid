@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Badge } from '../../src/components/ui/Badge';
 import { Button } from '../../src/components/ui/Button';
@@ -176,6 +176,22 @@ export default function KnowledgeDetailScreen() {
             }
           />
         </View>
+
+        {item.externalUrl ? (
+          <Button
+            title="Mutolaa’da Audio / E-kitobni ochish"
+            onPress={() => Linking.openURL(item.externalUrl!)}
+            variant="primary"
+            size="md"
+            icon={
+              <Ionicons
+                name="headset-outline"
+                size={18}
+                color={COLORS.accent}
+              />
+            }
+          />
+        ) : null}
 
         <Card style={styles.summaryCard}>
           <Text style={[styles.summaryText, { color: colors.text }]}>

@@ -1080,6 +1080,8 @@ export const MOCK_KNOWLEDGE_ITEMS: KnowledgeItem[] = [
     type: 'book',
     category: 'pedagogika',
     readTimeMinutes: 12,
+    externalUrl: 'https://mutolaa.com/uz/book/turkiy-guliston-yoxud-axloq',
+    sourcePlatform: 'Mutolaa (Audio & E-kitob)',
     summary: {
       uz_lat: 'Oʻzbek pedagogikasining shoh asari. Yaxshi va yomon xulqlar, tarbiyaning hayotiy ahamiyati haqida.',
       uz_cyr: 'Ўзбек педагогикасининг шоҳ асари. Яхши ва ёмон хулқлар, тарбиянинг ҳаётий аҳамияти ҳақида.',
@@ -1445,6 +1447,240 @@ export const MOCK_KNOWLEDGE_ITEMS: KnowledgeItem[] = [
     tags: [
       { uz_lat: 'Shamoil', uz_cyr: 'Шамоил' },
       { uz_lat: 'Ustoz odobi', uz_cyr: 'Устоз одоби' },
+    ],
+  },
+  {
+    id: 'k-m1',
+    title: {
+      uz_lat: 'Oʻtkan kunlar (Audio & E-kitob)',
+      uz_cyr: 'Ўткан кунлар (Аудио & Э-китоб)',
+    },
+    author: { uz_lat: 'Abdulla Qodiriy', uz_cyr: 'Абдулла Қодирий' },
+    year: '1925',
+    type: 'book',
+    category: 'adabiyot',
+    readTimeMinutes: 25,
+    externalUrl: 'https://mutolaa.com/uz/book/o-tkan-kunlar',
+    sourcePlatform: 'Mutolaa (Audio & E-kitob)',
+    summary: {
+      uz_lat: 'Oʻzbek romanchiligining shoh asari. Yoshlar ishlari agentligining «Mutolaa» loyihasida toʻliq audio va elektron shaklda.',
+      uz_cyr: 'Ўзбек романчилигининг шоҳ асари. Ёшлар ишлари агентлигининг «Мутолаа» лойиҳасида тўлиқ аудио ва электрон шаклда.',
+    },
+    content: {
+      uz_lat: '«Oʻtkan kunlar» — XIX asr oʻrtalaridagi Turkiston ijtimoiy hayoti, Otabek va Kumush muhabbati orqali milliy uygʻonish, halollik va vatanparvarlik gʻoyalarini aks ettiruvchi buyuk roman.\n\n«Mutolaa» platformasida ushbu asarni professional aktyorlar ijrosidagi audio kitob va elektron kitob shaklida bepul tinglashingiz va oʻqishingiz mumkin.',
+      uz_cyr: '«Ўткан кунлар» — XIX аср ўрталаридаги Туркистон ижтимоий ҳаёти, Отабек ва Кумуш муҳаббати орқали миллий уйғониш, ҳалоллик ва ватанпарварлик ғояларини акс эттирувчи буюк роман.\n\n«Мутолаа» платформасида ушбу асарни профессионал актёрлар ижросидаги аудио китоб ва электрон китоб шаклида бепул тинглашингиз ва ўқишингиз мумкин.',
+    },
+    tags: [
+      { uz_lat: 'Mutolaa', uz_cyr: 'Мутолаа' },
+      { uz_lat: 'Audio kitob', uz_cyr: 'Аудио китоб' },
+    ],
+  },
+  {
+    id: 'k-m2',
+    title: {
+      uz_lat: 'Kecha va kunduz (Audio & E-kitob)',
+      uz_cyr: 'Кеча ва кундуз (Аудио & Э-китоб)',
+    },
+    author: { uz_lat: 'Abdulhamid Choʻlpon', uz_cyr: 'Абдулҳамид Чўлпон' },
+    year: '1936',
+    type: 'book',
+    category: 'adabiyot',
+    readTimeMinutes: 20,
+    externalUrl: 'https://mutolaa.com/uz/book/kecha-va-kunduz',
+    sourcePlatform: 'Mutolaa (Audio & E-kitob)',
+    summary: {
+      uz_lat: 'Zebi va Akbarali mingboshi taqdiri orqali jamiyatdagi maʼrifatsizlik va erkka intilishni koʻrsatuvchi roman.',
+      uz_cyr: 'Зеби ва Акбарали мингбоши тақдири орқали жамиятдаги маърифатсизлик ва эркка интилишни кўрсатувчи роман.',
+    },
+    content: {
+      uz_lat: 'Choʻlponning «Kecha va kunduz» romani jadid adabiyotining eng yirik nasriy asarlaridan biridir. Asarda ayollar taqdiri, jaholat va maʼrifat toʻqnashuvi badiiy mahorat bilan tasvirlangan.\n\n«Mutolaa» platformasi orqali toʻliq audio va elektron shaklida oʻqishingiz mumkin.',
+      uz_cyr: 'Чўлпоннинг «Кеча ва кундуз» романи жадид адабиётининг энг йирик насрий асарларидан биридир. Асарда аёллар тақдири, жаҳолат ва маърифат тўқнашуви бадиий маҳорат билан тасвирланган.\n\n«Мутолаа» платформаси орқали тўлиқ аудио ва электрон шаклида ўқишингиз мумкин.',
+    },
+    tags: [
+      { uz_lat: 'Mutolaa', uz_cyr: 'Мутолаа' },
+      { uz_lat: 'Roman', uz_cyr: 'Роман' },
+    ],
+  },
+  {
+    id: 'k-m3',
+    title: {
+      uz_lat: 'Qatlnoma (Audio & E-kitob)',
+      uz_cyr: 'Қатлнома (Аудио & Э-китоб)',
+    },
+    author: { uz_lat: 'Nabijon Boqiy', uz_cyr: 'Набижон Боқий' },
+    year: 'Mutolaa',
+    type: 'book',
+    category: 'tarix',
+    readTimeMinutes: 18,
+    externalUrl: 'https://mutolaa.com/uz/book/qatlnoma',
+    sourcePlatform: 'Mutolaa (Audio & E-kitob)',
+    summary: {
+      uz_lat: 'Abdulla Qodiriy va jadid mutafakkirlarining qatagʻon davridagi fojiali taqdirini hujjatlar asosida yorituvchi asar.',
+      uz_cyr: 'Абдулла Қодирий ва жадид мутафаккирларининг қатағон давридаги фожиали тақдирини ҳужжатлар асосида ёритувчи асар.',
+    },
+    content: {
+      uz_lat: '«Qatlnoma» hujjatli qissasi jadid bobolarimizning millat ozodligi va maʼrifati yoʻlida chekkan mashaqqatlari, arxiv hujjatlari va tarixiy haqiqatlar haqida hikoya qiladi.\n\n«Mutolaa» platformasida audio va elektron shaklda mavjud.',
+      uz_cyr: '«Қатлнома» ҳужжатли қиссаси жадид боболаримизнинг миллат озодлиги ва маърифати йўлида чеккан машаққатлари, архив ҳужжатлари ва тарихий ҳақиқатлар ҳақида ҳикоя қилади.\n\n«Мутолаа» платформасида аудио ва электрон шаклда мавжуд.',
+    },
+    tags: [
+      { uz_lat: 'Mutolaa', uz_cyr: 'Мутолаа' },
+      { uz_lat: 'Tarix', uz_cyr: 'Тарих' },
+    ],
+  },
+  {
+    id: 'k-m4',
+    title: {
+      uz_lat: 'Hind sayyohining qissasi (Audio & E-kitob)',
+      uz_cyr: 'Ҳинд сайёҳининг қиссаси (Аудио & Э-китоб)',
+    },
+    author: { uz_lat: 'Abdurauf Fitrat', uz_cyr: 'Абдурауф Фитрат' },
+    year: '1911',
+    type: 'book',
+    category: 'pedagogika',
+    readTimeMinutes: 14,
+    externalUrl: 'https://mutolaa.com/uz/book/hind-sayyohining-qissasi',
+    sourcePlatform: 'Mutolaa (Audio & E-kitob)',
+    summary: {
+      uz_lat: 'Taʼlim, sogʻliqni saqlash va jamiyat islohotlari haqida hind sayyohi tilidan yozilgan tanqidiy-maʼrifiy asar.',
+      uz_cyr: 'Таълим, соғлиқни сақлаш ва жамият ислоҳотлари ҳақида ҳинд сайёҳи тилидан ёзилган танқидий-маърифий асар.',
+    },
+    content: {
+      uz_lat: 'Abdurauf Fitrat ushbu asarida Buxoro va Turkistondagi maktab, madrasa, tibbiyot va boshqaruv tizimini xolis sayyoh nigohi bilan tahlil qilib, zamonaviy ilm-fan zarurligini koʻrsatadi.\n\n«Mutolaa» platformasida audio va elektron shaklda taqdim etilgan.',
+      uz_cyr: 'Абдурауф Фитрат ушбу асарида Бухоро ва Туркистондаги мактаб, мадраса, тиббиёт ва бошқарув тизимини холис сайёҳ нигоҳи билан таҳлил қилиб, замонавий илм-фан зарурлигини кўрсатади.\n\n«Мутолаа» платформасида аудио ва электрон шаклда тақдим этилган.',
+    },
+    tags: [
+      { uz_lat: 'Mutolaa', uz_cyr: 'Мутолаа' },
+      { uz_lat: 'Maʼrifat', uz_cyr: 'Маърифат' },
+    ],
+  },
+  {
+    id: 'k-m5',
+    title: {
+      uz_lat: 'Abulfayzxon (Audio & E-kitob)',
+      uz_cyr: 'Абулфайзхон (Аудио & Э-китоб)',
+    },
+    author: { uz_lat: 'Abdurauf Fitrat', uz_cyr: 'Абдурауф Фитрат' },
+    year: '1924',
+    type: 'book',
+    category: 'tarix',
+    readTimeMinutes: 12,
+    externalUrl: 'https://mutolaa.com/uz/book/abulfayzxon',
+    sourcePlatform: 'Mutolaa (Audio & E-kitob)',
+    summary: {
+      uz_lat: 'Tarixiy fojea va adolatli davlat boshqaruvi haqidagi mashhur jadid dramasi.',
+      uz_cyr: 'Тарихий фожеа ва адолатли давлат бошқаруви ҳақидаги машҳур жадид драмаси.',
+    },
+    content: {
+      uz_lat: 'Fitratning «Abulfayzxon» dramasi XVIII asr Buxoro xonligidagi siyosiy inqiroz, xiyonat va adolatsizlikning halokatli oqibatlarini ochib beradi.\n\n«Mutolaa» platformasida audio va elektron shaklda mavjud.',
+      uz_cyr: 'Фитратнинг «Абулфайзхон» драмаси XVIII аср Бухоро хонлигидаги сиёсий инқироз, хиёнат ва адолатсизликнинг ҳалокатли оқибатларини очиб беради.\n\n«Мутолаа» платформасида аудио ва электрон шаклда мавжуд.',
+    },
+    tags: [
+      { uz_lat: 'Mutolaa', uz_cyr: 'Мутолаа' },
+      { uz_lat: 'Drama', uz_cyr: 'Драма' },
+    ],
+  },
+  {
+    id: 'k-m6',
+    title: {
+      uz_lat: 'Jinlar bazmi (Audio & E-kitob)',
+      uz_cyr: 'Жинлар базми (Аудио & Э-китоб)',
+    },
+    author: { uz_lat: 'Abdulla Qodiriy', uz_cyr: 'Абдулла Қодирий' },
+    year: '1916',
+    type: 'hikoya',
+    category: 'adabiyot',
+    readTimeMinutes: 7,
+    externalUrl: 'https://mutolaa.com/uz/book/jinlar-bazmi',
+    sourcePlatform: 'Mutolaa (Audio & E-kitob)',
+    summary: {
+      uz_lat: 'Xurofot va qoʻrquv ustidan kuluvchi, tafakkurga chorlovchi mashhur jadid hikoyasi.',
+      uz_cyr: 'Хурофот ва қўрқув устидан кулувчи, тафаккурга чорловчи машҳур жадид ҳикояси.',
+    },
+    content: {
+      uz_lat: 'Abdulla Qodiriy «Jinlar bazmi» hikoyasida xalq orasidagi asossiz vahima va xurofotlarni nozik yumor bilan fosh etadi.\n\n«Mutolaa» platformasida audio va elektron kitob koʻrinishida mavjud.',
+      uz_cyr: 'Абдулла Қодирий «Жинлар базми» ҳикоясида халқ орасидаги асоссиз ваҳима ва хурофотларни нозик юмор билан фош этади.\n\n«Мутолаа» платформасида аудио ва электрон китоб кўринишида мавжуд.',
+    },
+    tags: [
+      { uz_lat: 'Mutolaa', uz_cyr: 'Мутолаа' },
+      { uz_lat: 'Hikoya', uz_cyr: 'Ҳикоя' },
+    ],
+  },
+  {
+    id: 'k-m7',
+    title: {
+      uz_lat: 'Eski maktab (Audio & E-kitob)',
+      uz_cyr: 'Эски мактаб (Аудио & Э-китоб)',
+    },
+    author: { uz_lat: 'Sadriddin Ayniy', uz_cyr: 'Садриддин Айний' },
+    year: '1935',
+    type: 'book',
+    category: 'pedagogika',
+    readTimeMinutes: 14,
+    externalUrl: 'https://mutolaa.com/uz/book/eski-maktab',
+    sourcePlatform: 'Mutolaa (Audio & E-kitob)',
+    summary: {
+      uz_lat: 'Eski maktab taʼlim usullari va jadid maktablari islohotining tarixiy zaruratini koʻrsatuvchi qissa.',
+      uz_cyr: 'Эски мактаб таълим усуллари ва жадид мактаблари ислоҳотининг тарихий заруратини кўрсатувчи қисса.',
+    },
+    content: {
+      uz_lat: 'Sadriddin Ayniy «Eski maktab» asarida bolalik xotiralari asosida quruq yodlash va jismoniy jazoga asoslangan eski tizim kamchiliklarini ochib beradi hamda yangi usul taʼlimining afzalligini koʻrsatadi.\n\n«Mutolaa» platformasida audio va elektron shaklda mavjud.',
+      uz_cyr: 'Садриддин Айний «Эски мактаб» асарида болалик хотиралари асосида қуруқ ёдлаш ва жисмоний жазога асосланган эски тизим камчиликларини очиб беради ҳамда янги усул таълимининг афзаллигини кўрсатади.\n\n«Мутолаа» платформасида аудио ва электрон шаклда мавжуд.',
+    },
+    tags: [
+      { uz_lat: 'Mutolaa', uz_cyr: 'Мутолаа' },
+      { uz_lat: 'Pedagogika', uz_cyr: 'Педагогика' },
+    ],
+  },
+  {
+    id: 'k-m8',
+    title: {
+      uz_lat: 'Bir vafolik zaifaning xususida (Audio & E-kitob)',
+      uz_cyr: 'Бир вафолик заифанинг хусусида (Аудио & Э-китоб)',
+    },
+    author: { uz_lat: 'Mahmudxoʻja Behbudiy', uz_cyr: 'Маҳмудхўжа Беҳбудий' },
+    year: '1914',
+    type: 'article',
+    category: 'axloq',
+    readTimeMinutes: 8,
+    externalUrl: 'https://mutolaa.com/uz/book/bir-vafolik-zaifaning-xususida',
+    sourcePlatform: 'Mutolaa (Audio & E-kitob)',
+    summary: {
+      uz_lat: 'Oila vafo, ayol qadri va ijtimoiy adolat haqida Behbudiyning ibratli asari.',
+      uz_cyr: 'Оила вафо, аёл қадри ва ижтимоий адолат ҳақида Беҳбудийнинг ибратли асари.',
+    },
+    content: {
+      uz_lat: 'Mahmudxoʻja Behbudiy ushbu asarida oilaviy sadoqat, ayollarga hurmat va jamiyatdagi axloqiy masʼuliyat masalalarini taʼsirchan tarzda yoritgan.\n\n«Mutolaa» platformasida audio va elektron shaklda taqdim etilgan.',
+      uz_cyr: 'Маҳмудхўжа Беҳбудий ушбу асарида оилавий садоқат, аёлларга ҳурмат ва жамиятдаги ахлоқий масъулият масалаларини таъсирчан тарзда ёритган.\n\n«Мутолаа» платформасида аудио ва электрон шаклда тақдим этилган.',
+    },
+    tags: [
+      { uz_lat: 'Mutolaa', uz_cyr: 'Мутолаа' },
+      { uz_lat: 'Axloq', uz_cyr: 'Ахлоқ' },
+    ],
+  },
+  {
+    id: 'k-m9',
+    title: {
+      uz_lat: 'Odob-axloq kitobi (Audio & E-kitob)',
+      uz_cyr: 'Одоб-ахлоқ китоби (Аудио & Э-китоб)',
+    },
+    author: { uz_lat: 'Munavvarqori Abdurashidxonov', uz_cyr: 'Мунавварқори Абдурашидхонов' },
+    year: '1912',
+    type: 'book',
+    category: 'axloq',
+    readTimeMinutes: 10,
+    externalUrl: 'https://mutolaa.com/uz/book/odob-axloq-kitobi',
+    sourcePlatform: 'Mutolaa (Audio & E-kitob)',
+    summary: {
+      uz_lat: 'Bolalar va oʻquvchilarda goʻzal odob, halollik va vatanparvarlikni tarbiyalovchi jadid darsligi.',
+      uz_cyr: 'Болалар ва ўқувчиларда гўзал одоб, ҳалоллик ва ватанпарварликни тарбияловчи жадид дарслиги.',
+    },
+    content: {
+      uz_lat: 'Munavvarqori Abdurashidxonovning «Odob-axloq kitobi» yosh avlodga ota-ona, ustoz, doʻstlar va jamiyat oldidagi odob qoidalarini sodda va tushunarli tilda oʻrgatadi.\n\n«Mutolaa» platformasida toʻliq audio va elektron shaklda mavjud.',
+      uz_cyr: 'Мунавварқори Абдурашидхоновнинг «Одоб-ахлоқ китоби» ёш авлодга ота-она, устоз, дўстлар ва жамият олдидаги одоб қоидаларини содда ва тушунарли тилда ўргатади.\n\n«Мутолаа» платформасида тўлиқ аудио ва электрон шаклда мавжуд.',
+    },
+    tags: [
+      { uz_lat: 'Mutolaa', uz_cyr: 'Мутолаа' },
+      { uz_lat: 'Odob', uz_cyr: 'Одоб' },
     ],
   },
 ];
