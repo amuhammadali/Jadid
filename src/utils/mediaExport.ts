@@ -1,7 +1,7 @@
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import * as Speech from 'expo-speech';
-import { Alert, Platform } from 'react-native';
+import { Alert, Platform, Share } from 'react-native';
 
 function escapeHtml(text: string): string {
   return text
@@ -11,28 +11,47 @@ function escapeHtml(text: string): string {
     .replace(/\n/g, '<br/>');
 }
 
-async function generateAndSharePdf(html: string, dialogTitle: string) {
+async function generateAndSharePdf(
+  html: string,
+  dialogTitle: string,
+  plainTextFallback: string
+) {
   try {
     if (Platform.OS === 'web') {
       await Print.printAsync({ html });
       return;
     }
-    const { uri } = await Print.printToFileAsync({ html });
-    const canShare = await Sharing.isAvailableAsync();
-    if (canShare) {
-      await Sharing.shareAsync(uri, {
-        mimeType: 'application/pdf',
-        dialogTitle,
-        UTI: 'com.adobe.pdf',
-      });
-    } else {
-      await Print.printAsync({ html });
+
+    // Try generating PDF file and sharing/saving it
+    try {
+      const { uri } = await Print.printToFileAsync({ html });
+      const canShare = await Sharing.isAvailableAsync();
+      if (canShare) {
+        await Sharing.shareAsync(uri, {
+          mimeType: 'application/pdf',
+          dialogTitle,
+          UTI: 'com.adobe.pdf',
+        });
+        return;
+      }
+    } catch {
+      // Fallback to native Print preview (which also saves as PDF on iOS/Android)
     }
+
+    await Print.printAsync({ html });
   } catch {
-    Alert.alert(
-      'PDF xatoligi',
-      'PDF faylni yaratishda muammo yuz berdi. Qayta urinib koʻring.'
-    );
+    // Ultimate fallback: native text share so the user is never blocked
+    try {
+      await Share.share({
+        title: dialogTitle,
+        message: plainTextFallback,
+      });
+    } catch {
+      Alert.alert(
+        'PDF xatoligi',
+        'PDF ochish uchun Expo Go ilovasini qayta yuklang (Reload) va qayta urinib koʻring.'
+      );
+    }
   }
 }
 
@@ -71,7 +90,11 @@ export async function exportKnowledgeToPdf(params: {
     </body>
   </html>`;
 
-  await generateAndSharePdf(html, params.title);
+  await generateAndSharePdf(
+    html,
+    params.title,
+    `${params.title}\n${params.author} (${params.year})\n\n${params.summary}\n\n${params.content}`
+  );
 }
 
 export async function exportMentorToPdf(params: {
@@ -126,7 +149,11 @@ export async function exportMentorToPdf(params: {
     </body>
   </html>`;
 
-  await generateAndSharePdf(html, params.name);
+  await generateAndSharePdf(
+    html,
+    params.name,
+    `${params.name} (${params.years})\n\n«${params.quote}»\n\n${params.biography}`
+  );
 }
 
 export async function exportWorkToPdf(params: {
@@ -175,7 +202,11 @@ export async function exportWorkToPdf(params: {
     </body>
   </html>`;
 
-  await generateAndSharePdf(html, params.workTitle);
+  await generateAndSharePdf(
+    html,
+    params.workTitle,
+    `${params.workTitle} — ${params.mentorName}\n\n«${params.quote}»\n\n${params.biography}`
+  );
 }
 
 let isStopping = false;
@@ -189,30 +220,42 @@ export async function speakText(
     await Speech.stop();
     isStopping = false;
 
-    const voices = await Speech.getAvailableVoicesAsync();
-    const preferred =
-      voices.find((v) => v.language.toLowerCase().startsWith('uz')) ||
-      voices.find((v) => v.language.toLowerCase().startsWith('tr')) ||
-      voices.find((v) => v.language.toLowerCase().startsWith('ru')) ||
-      voices.find((v) => v.language.toLowerCase().startsWith('en'));
-
-    // Split into chunks <= 350 chars so iOS/Android TTS never drops long text
-    const chunks = text
-      .split(/(?<=[.!?])\s+/)
-      .reduce<string[]>((acc, sentence) => {
-        const last = acc[acc.length - 1];
-        if (last && last.length + sentence.length < 320) {
-          acc[acc.length - 1] = `${last} ${sentence}`;
-        } else {
-          acc.push(sentence.slice(0, 350));
-        }
-        return acc;
-      }, [])
-      .filter(Boolean);
-
-    if (chunks.length === 0) {
+    const clean = text.replace(/\s+/g, ' ').trim();
+    if (!clean) {
       callbacks?.onDone?.();
       return;
+    }
+
+    // Split into safe chunks <= 300 chars
+    const chunks: string[] = [];
+    const sentences = clean.split(/(?<=[.!?])\s+/);
+    let current = '';
+    for (const s of sentences) {
+      if ((current + ' ' + s).trim().length <= 280) {
+        current = (current + ' ' + s).trim();
+      } else {
+        if (current) chunks.push(current);
+        current = s.slice(0, 280);
+      }
+    }
+    if (current) chunks.push(current);
+
+    let voiceOptions: { language?: string; voice?: string } = {};
+    try {
+      const voices = await Speech.getAvailableVoicesAsync();
+      const preferred =
+        voices.find((v) => v.language.toLowerCase().startsWith('uz')) ||
+        voices.find((v) => v.language.toLowerCase().startsWith('tr')) ||
+        voices.find((v) => v.language.toLowerCase().startsWith('ru')) ||
+        voices.find((v) => v.language.toLowerCase().startsWith('en'));
+      if (preferred) {
+        voiceOptions = {
+          language: preferred.language,
+          voice: preferred.identifier,
+        };
+      }
+    } catch {
+      // Use device default voice if voice enumeration is unavailable
     }
 
     const speakChunk = (index: number) => {
@@ -221,8 +264,7 @@ export async function speakText(
         return;
       }
       Speech.speak(chunks[index], {
-        language: preferred?.language || 'tr-TR',
-        voice: preferred?.identifier,
+        ...voiceOptions,
         rate: 0.92,
         pitch: 1.0,
         onDone: () => speakChunk(index + 1),
@@ -239,7 +281,7 @@ export async function speakText(
   } catch {
     Alert.alert(
       'Audio xatoligi',
-      'Qurilmada ovozli oʻqish (TTS) xizmati topilmadi yoki ovoz oʻchirilgan.'
+      'Qurilmada ovozli oʻqish ishga tushmadi. Telefon ovozi (Silent mode) oʻchiq ekanini tekshiring.'
     );
     callbacks?.onError?.();
   }
