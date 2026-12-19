@@ -1,0 +1,235 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useQuery } from '@tanstack/react-query';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import React from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Button } from '../../src/components/ui/Button';
+import { Card } from '../../src/components/ui/Card';
+import { ScreenHeader } from '../../src/components/ui/ScreenHeader';
+import {
+  EmptyState,
+  LoadingState,
+} from '../../src/components/ui/StateViews';
+import { COLORS, RADIUS } from '../../src/constants/theme';
+import { useTheme } from '../../src/hooks/useTheme';
+import { useTranslation } from '../../src/hooks/useTranslation';
+import { mentorService } from '../../src/services/mentorService';
+import { useAppStore } from '../../src/store/useAppStore';
+
+export default function MentorDetailScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const router = useRouter();
+  const { colors } = useTheme();
+  const { t, loc } = useTranslation();
+  const createChatSession = useAppStore((s) => s.createChatSession);
+
+  const { data: mentor, isLoading } = useQuery({
+    queryKey: ['mentor', id],
+    queryFn: () => mentorService.getMentorById(id || ''),
+    enabled: Boolean(id),
+  });
+
+  const handleStartChat = () => {
+    if (!mentor) return;
+    createChatSession(mentor.id, loc(mentor.name));
+    router.push('/(tabs)/chat');
+  };
+
+  if (isLoading) {
+    return (
+      <SafeAreaView
+        style={[styles.safe, { backgroundColor: colors.background }]}
+      >
+        <ScreenHeader title={t('mentorTitle')} showBack />
+        <LoadingState />
+      </SafeAreaView>
+    );
+  }
+
+  if (!mentor) {
+    return (
+      <SafeAreaView
+        style={[styles.safe, { backgroundColor: colors.background }]}
+      >
+        <ScreenHeader title={t('mentorTitle')} showBack />
+        <EmptyState />
+      </SafeAreaView>
+    );
+  }
+
+  return (
+    <SafeAreaView
+      style={[styles.safe, { backgroundColor: colors.background }]}
+    >
+      <ScreenHeader title={loc(mentor.name)} showBack />
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+      >
+        <LinearGradient
+          colors={[mentor.accentColor, COLORS.primary]}
+          style={styles.hero}
+        >
+          <View style={styles.avatar}>
+            <Text style={styles.initials}>{mentor.initials}</Text>
+          </View>
+          <Text style={styles.heroName}>{loc(mentor.name)}</Text>
+          <Text style={styles.heroYears}>
+            {mentor.years} • {loc(mentor.birthPlace)}
+          </Text>
+          <Text style={styles.heroSpec}>{loc(mentor.specialty)}</Text>
+        </LinearGradient>
+
+        <Card style={styles.quoteCard}>
+          <Ionicons
+            name="chatbox-ellipses-outline"
+            size={20}
+            color={COLORS.accent}
+          />
+          <Text style={[styles.quoteText, { color: colors.text }]}>
+            «{loc(mentor.quote)}»
+          </Text>
+        </Card>
+
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>
+          {t('biography')}
+        </Text>
+        <Card>
+          <Text style={[styles.bodyText, { color: colors.textSecondary }]}>
+            {loc(mentor.biography)}
+          </Text>
+        </Card>
+
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>
+          {t('works')}
+        </Text>
+        <Card style={styles.listCard}>
+          {mentor.works.map((work, index) => (
+            <View key={index} style={styles.bulletRow}>
+              <Ionicons
+                name="book-outline"
+                size={16}
+                color={COLORS.accentDark}
+              />
+              <Text style={[styles.bulletText, { color: colors.text }]}>
+                {loc(work)}
+              </Text>
+            </View>
+          ))}
+        </Card>
+
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>
+          {t('pedagogicalViews')}
+        </Text>
+        <Card style={styles.listCard}>
+          {mentor.pedagogicalViews.map((view, index) => (
+            <View key={index} style={styles.bulletRow}>
+              <Ionicons
+                name="checkmark-circle-outline"
+                size={17}
+                color={colors.success}
+              />
+              <Text style={[styles.bulletText, { color: colors.textSecondary }]}>
+                {loc(view)}
+              </Text>
+            </View>
+          ))}
+        </Card>
+
+        <Button
+          title={t('askMentor')}
+          onPress={handleStartChat}
+          size="lg"
+          variant="accent"
+          icon={<Ionicons name="sparkles" size={18} color={COLORS.primary} />}
+          style={styles.cta}
+        />
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safe: { flex: 1 },
+  scroll: {
+    padding: 16,
+    paddingBottom: 32,
+    gap: 12,
+  },
+  hero: {
+    borderRadius: RADIUS.xl,
+    padding: 22,
+    alignItems: 'center',
+    gap: 6,
+  },
+  avatar: {
+    width: 72,
+    height: 72,
+    borderRadius: 22,
+    backgroundColor: 'rgba(255,255,255,0.14)',
+    borderWidth: 1.5,
+    borderColor: COLORS.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 6,
+  },
+  initials: {
+    color: COLORS.accent,
+    fontSize: 26,
+    fontWeight: '800',
+  },
+  heroName: {
+    color: COLORS.white,
+    fontSize: 22,
+    fontWeight: '800',
+    textAlign: 'center',
+  },
+  heroYears: {
+    color: COLORS.accentLight,
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  heroSpec: {
+    color: '#CBD5E1',
+    fontSize: 13,
+    textAlign: 'center',
+  },
+  quoteCard: {
+    gap: 8,
+    borderLeftWidth: 4,
+    borderLeftColor: COLORS.accent,
+  },
+  quoteText: {
+    fontSize: 14,
+    fontStyle: 'italic',
+    lineHeight: 21,
+    fontWeight: '600',
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: '800',
+    marginTop: 6,
+  },
+  bodyText: {
+    fontSize: 14,
+    lineHeight: 22,
+  },
+  listCard: {
+    gap: 10,
+  },
+  bulletRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 10,
+  },
+  bulletText: {
+    flex: 1,
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  cta: {
+    marginTop: 10,
+  },
+});
