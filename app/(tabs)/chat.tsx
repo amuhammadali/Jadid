@@ -284,15 +284,19 @@ export default function JadidChatScreen() {
                           {
                             backgroundColor: isDark
                               ? colors.surfaceElevated
-                              : '#FBF8F1',
-                            borderColor: COLORS.accent,
+                              : '#F4F6FA',
+                            borderColor: COLORS.primary,
                           },
                         ]}
                       >
                         <Text
                           style={[
                             styles.structLabel,
-                            { color: COLORS.accentDark },
+                            {
+                              color: isDark
+                                ? COLORS.accentLight
+                                : COLORS.primary,
+                            },
                           ]}
                         >
                           {t('sourceLabel')}
@@ -300,7 +304,7 @@ export default function JadidChatScreen() {
                         <Text
                           style={[
                             styles.structBody,
-                            { color: colors.textSecondary },
+                            { color: colors.text },
                           ]}
                         >
                           {item.structured.source}

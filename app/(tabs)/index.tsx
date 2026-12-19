@@ -881,6 +881,8 @@ const styles = StyleSheet.create({
     marginBottom: 14,
     paddingVertical: 6,
     gap: 2,
+    borderWidth: 1.5,
+    borderColor: COLORS.accent,
   },
   searchResultRow: {
     flexDirection: 'row',

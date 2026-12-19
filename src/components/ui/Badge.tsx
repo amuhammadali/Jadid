@@ -15,8 +15,8 @@ export function Badge({ label, variant = 'accent' }: BadgeProps) {
     switch (variant) {
       case 'primary':
         return {
-          bg: isDark ? colors.surfaceElevated : '#E8ECF4',
-          text: isDark ? colors.accent : colors.primary,
+          bg: isDark ? '#23325B' : '#E8ECF4',
+          text: isDark ? '#F6F3EC' : colors.primary,
         };
       case 'success':
         return { bg: colors.successBg, text: colors.success };
@@ -27,8 +27,8 @@ export function Badge({ label, variant = 'accent' }: BadgeProps) {
       case 'accent':
       default:
         return {
-          bg: isDark ? '#3A2E14' : '#F6EEDB',
-          text: isDark ? colors.accentLight : colors.accentDark,
+          bg: isDark ? '#3A2E14' : '#F3E8CE',
+          text: isDark ? '#F5E4B8' : '#5C4210',
         };
     }
   };
