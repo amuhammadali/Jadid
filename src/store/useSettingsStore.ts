@@ -7,11 +7,13 @@ interface SettingsState {
   language: AppLanguage;
   theme: ThemeMode;
   notificationsEnabled: boolean;
+  dailyReminderTime: '08:00' | '12:00' | '18:00';
   hasSeenOnboarding: boolean;
   setLanguage: (language: AppLanguage) => void;
   toggleTheme: () => void;
   setTheme: (theme: ThemeMode) => void;
   setNotificationsEnabled: (enabled: boolean) => void;
+  setDailyReminderTime: (time: '08:00' | '12:00' | '18:00') => void;
   setHasSeenOnboarding: (seen: boolean) => void;
 }
 
@@ -21,6 +23,7 @@ export const useSettingsStore = create<SettingsState>()(
       language: 'uz_lat',
       theme: 'light',
       notificationsEnabled: true,
+      dailyReminderTime: '08:00',
       hasSeenOnboarding: false,
       setLanguage: (language) => set({ language }),
       toggleTheme: () =>
@@ -28,6 +31,7 @@ export const useSettingsStore = create<SettingsState>()(
       setTheme: (theme) => set({ theme }),
       setNotificationsEnabled: (notificationsEnabled) =>
         set({ notificationsEnabled }),
+      setDailyReminderTime: (dailyReminderTime) => set({ dailyReminderTime }),
       setHasSeenOnboarding: (hasSeenOnboarding) => set({ hasSeenOnboarding }),
     }),
     {

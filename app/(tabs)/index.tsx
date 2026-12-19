@@ -2,12 +2,13 @@ import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -17,7 +18,10 @@ import { COLORS, RADIUS, SHADOWS } from '../../src/constants/theme';
 import { useTheme } from '../../src/hooks/useTheme';
 import { useTranslation } from '../../src/hooks/useTranslation';
 import { mentorService } from '../../src/services/mentorService';
-import { knowledgeService } from '../../src/services/modulesService';
+import {
+  knowledgeService,
+  valuesService,
+} from '../../src/services/modulesService';
 import { useAppStore } from '../../src/store/useAppStore';
 import { useAuthStore } from '../../src/store/useAuthStore';
 
@@ -29,7 +33,9 @@ export default function HomeDashboardScreen() {
   const recentActivities = useAppStore((s) => s.recentActivities);
   const completedSim = useAppStore((s) => s.completedSimulatorIds.length);
   const completedConf = useAppStore((s) => s.completedConflictIds.length);
+  const lastReadId = useAppStore((s) => s.lastReadKnowledgeId);
   const createChatSession = useAppStore((s) => s.createChatSession);
+  const [globalQuery, setGlobalQuery] = useState('');
 
   const { data: mentors = [] } = useQuery({
     queryKey: ['mentors'],
@@ -41,6 +47,54 @@ export default function HomeDashboardScreen() {
     queryFn: knowledgeService.getAll,
   });
 
+  const { data: values = [] } = useQuery({
+    queryKey: ['values'],
+    queryFn: valuesService.getAll,
+  });
+
+  const lastReadMaterial = materials.find((m) => m.id === lastReadId);
+
+  const searchResults = useMemo(() => {
+    const q = globalQuery.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const mentorMatches = mentors
+      .filter(
+        (m) =>
+          loc(m.name).toLowerCase().includes(q) ||
+          loc(m.specialty).toLowerCase().includes(q)
+      )
+      .slice(0, 3)
+      .map((m) => ({
+        id: `m-${m.id}`,
+        title: loc(m.name),
+        type: 'Mentor',
+        route: `/mentor/${m.id}`,
+      }));
+    const bookMatches = materials
+      .filter(
+        (k) =>
+          loc(k.title).toLowerCase().includes(q) ||
+          loc(k.author).toLowerCase().includes(q)
+      )
+      .slice(0, 3)
+      .map((k) => ({
+        id: `k-${k.id}`,
+        title: loc(k.title),
+        type: 'Kutubxona',
+        route: `/knowledge/${k.id}`,
+      }));
+    const valueMatches = values
+      .filter((v) => loc(v.title).toLowerCase().includes(q))
+      .slice(0, 2)
+      .map((v) => ({
+        id: `v-${v.id}`,
+        title: loc(v.title),
+        type: 'Qadriyat',
+        route: `/values/${v.slug}`,
+      }));
+    return [...mentorMatches, ...bookMatches, ...valueMatches];
+  }, [globalQuery, mentors, materials, values, loc]);
+
   const hour = new Date().getHours();
   const greeting =
     hour < 12
@@ -51,40 +105,77 @@ export default function HomeDashboardScreen() {
 
   const featuredMentor = mentors[0];
 
-  const coreModules = [
-    {
-      id: 'chat',
-      label: t('modChat'),
-      desc: 'AI ustoz bilan suhbat',
-      icon: 'chatbubble-ellipses-outline' as const,
-      color: '#16203B',
-      route: '/(tabs)/chat',
-    },
-    {
-      id: 'mentor',
-      label: t('modMentor'),
-      desc: '11 nafar mutafakkir',
-      icon: 'people-outline' as const,
-      color: '#0369A1',
-      route: '/(tabs)/mentor',
-    },
-    {
-      id: 'quiz',
-      label: t('modQuiz'),
-      desc: 'Oson, Oʻrta, Qiyin',
-      icon: 'school-outline' as const,
-      color: '#0F766E',
-      route: '/quiz',
-    },
-    {
-      id: 'knowledge',
-      label: t('modKnowledge'),
-      desc: 'Elektron kutubxona',
-      icon: 'library-outline' as const,
-      color: '#B45309',
-      route: '/(tabs)/knowledge',
-    },
-  ];
+  const isStudent = user?.roleType === 'student';
+
+  const coreModules = isStudent
+    ? [
+        {
+          id: 'quiz',
+          label: t('modQuiz'),
+          desc: 'Oson, Oʻrta, Qiyin',
+          icon: 'school-outline' as const,
+          color: '#0F766E',
+          route: '/quiz',
+        },
+        {
+          id: 'mentor',
+          label: t('modMentor'),
+          desc: '11 nafar mutafakkir',
+          icon: 'people-outline' as const,
+          color: '#0369A1',
+          route: '/(tabs)/mentor',
+        },
+        {
+          id: 'knowledge',
+          label: t('modKnowledge'),
+          desc: 'Elektron kutubxona',
+          icon: 'library-outline' as const,
+          color: '#B45309',
+          route: '/(tabs)/knowledge',
+        },
+        {
+          id: 'values',
+          label: t('modValues'),
+          desc: '7 milliy qadriyat',
+          icon: 'heart-outline' as const,
+          color: '#BE123C',
+          route: '/values',
+        },
+      ]
+    : [
+        {
+          id: 'chat',
+          label: t('modChat'),
+          desc: 'AI ustoz bilan suhbat',
+          icon: 'chatbubble-ellipses-outline' as const,
+          color: '#16203B',
+          route: '/(tabs)/chat',
+        },
+        {
+          id: 'method',
+          label: t('modMethod'),
+          desc: 'Dars rejasi tuzish',
+          icon: 'create-outline' as const,
+          color: '#6D28D9',
+          route: '/method',
+        },
+        {
+          id: 'reviewer',
+          label: t('modReviewer'),
+          desc: 'Konspekt tahlili',
+          icon: 'document-text-outline' as const,
+          color: '#4338CA',
+          route: '/lesson-review',
+        },
+        {
+          id: 'simulator',
+          label: t('modSimulator'),
+          desc: 'Pedagogik keyslar',
+          icon: 'game-controller-outline' as const,
+          color: '#15803D',
+          route: '/simulator',
+        },
+      ];
 
   const extraTools = [
     {
@@ -175,6 +266,87 @@ export default function HomeDashboardScreen() {
             </Text>
           </Pressable>
         </View>
+
+        {/* Global Search Bar */}
+        <View
+          style={[
+            styles.searchBar,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
+        >
+          <Ionicons name="search-outline" size={18} color={colors.textMuted} />
+          <TextInput
+            value={globalQuery}
+            onChangeText={setGlobalQuery}
+            placeholder="Jadid, kitob yoki qadriyat qidirish..."
+            placeholderTextColor={colors.textMuted}
+            style={[styles.searchInput, { color: colors.text }]}
+          />
+          {globalQuery ? (
+            <Pressable onPress={() => setGlobalQuery('')} hitSlop={8}>
+              <Ionicons
+                name="close-circle"
+                size={18}
+                color={colors.textMuted}
+              />
+            </Pressable>
+          ) : null}
+        </View>
+
+        {searchResults.length > 0 ? (
+          <Card style={styles.searchResultsCard}>
+            {searchResults.map((res) => (
+              <Pressable
+                key={res.id}
+                onPress={() => {
+                  setGlobalQuery('');
+                  router.push(res.route as any);
+                }}
+                style={[
+                  styles.searchResultRow,
+                  { borderBottomColor: colors.border },
+                ]}
+              >
+                <Text
+                  style={[styles.searchResTitle, { color: colors.text }]}
+                  numberOfLines={1}
+                >
+                  {res.title}
+                </Text>
+                <Badge label={res.type} variant="primary" />
+              </Pressable>
+            ))}
+          </Card>
+        ) : null}
+
+        {lastReadMaterial ? (
+          <Card
+            onPress={() => router.push(`/knowledge/${lastReadMaterial.id}`)}
+            style={styles.continueCard}
+          >
+            <Ionicons
+              name="bookmark-outline"
+              size={20}
+              color={COLORS.accentDark}
+            />
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.continueEyebrow, { color: colors.textMuted }]}>
+                Oxirgi oʻqilgan material
+              </Text>
+              <Text
+                style={[styles.continueTitle, { color: colors.text }]}
+                numberOfLines={1}
+              >
+                {loc(lastReadMaterial.title)}
+              </Text>
+            </View>
+            <Ionicons
+              name="chevron-forward"
+              size={18}
+              color={colors.textMuted}
+            />
+          </Card>
+        ) : null}
 
         {/* Hero Stats Card */}
         <LinearGradient
@@ -690,6 +862,53 @@ const styles = StyleSheet.create({
   toolLabel: {
     fontSize: 12,
     fontWeight: '700',
+  },
+  searchBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 14,
+    height: 44,
+    borderRadius: RADIUS.lg,
+    borderWidth: 1,
+    marginBottom: 14,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 14,
+  },
+  searchResultsCard: {
+    marginBottom: 14,
+    paddingVertical: 6,
+    gap: 2,
+  },
+  searchResultRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 10,
+    borderBottomWidth: 0.5,
+    gap: 10,
+  },
+  searchResTitle: {
+    flex: 1,
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  continueCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    padding: 12,
+    marginBottom: 14,
+  },
+  continueEyebrow: {
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  continueTitle: {
+    fontSize: 14,
+    fontWeight: '800',
   },
   horizontalList: {
     gap: 12,

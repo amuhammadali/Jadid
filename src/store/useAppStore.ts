@@ -5,12 +5,14 @@ import { ActivityItem, ChatMessage, ChatSession } from '../types';
 
 interface AppState {
   savedKnowledgeIds: string[];
+  lastReadKnowledgeId: string | null;
   completedSimulatorIds: string[];
   completedConflictIds: string[];
   chatSessions: ChatSession[];
   activeChatId: string | null;
   recentActivities: ActivityItem[];
   toggleSaveKnowledge: (id: string) => void;
+  setLastReadKnowledgeId: (id: string) => void;
   markSimulatorCompleted: (id: string) => void;
   markConflictCompleted: (id: string) => void;
   createChatSession: (mentorId: string, title: string) => string;
@@ -54,6 +56,7 @@ export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
       savedKnowledgeIds: ['k-1'],
+      lastReadKnowledgeId: null,
       completedSimulatorIds: [],
       completedConflictIds: [],
       chatSessions: [],
@@ -68,6 +71,7 @@ export const useAppStore = create<AppState>()(
               : [id, ...state.savedKnowledgeIds],
           };
         }),
+      setLastReadKnowledgeId: (id) => set({ lastReadKnowledgeId: id }),
       markSimulatorCompleted: (id) =>
         set((state) => ({
           completedSimulatorIds: state.completedSimulatorIds.includes(id)
