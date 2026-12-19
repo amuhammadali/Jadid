@@ -1,0 +1,909 @@
+import {
+  ConflictCase,
+  JadidMentor,
+  JadidValueItem,
+  KnowledgeItem,
+  SimulatorCase,
+} from '../types';
+
+export const MOCK_MENTORS: JadidMentor[] = [
+  {
+    id: 'avloniy',
+    name: {
+      uz_lat: 'Abdulla Avloniy',
+      uz_cyr: 'Абдулла Авлоний',
+    },
+    years: '1878 – 1934',
+    birthPlace: {
+      uz_lat: 'Toshkent',
+      uz_cyr: 'Тошкент',
+    },
+    specialty: {
+      uz_lat: 'Pedagog, maʼrifatparvar, shoir',
+      uz_cyr: 'Педагог, маърифатпарвар, шоир',
+    },
+    category: 'pedagog',
+    initials: 'AA',
+    accentColor: '#16203B',
+    rating: 4.9,
+    shortBio: {
+      uz_lat: 'Oʻzbek pedagogikasi asoschilaridan biri, «Turkiy guliston yoxud axloq» asari muallifi.',
+      uz_cyr: 'Ўзбек педагогикаси асосчиларидан бири, «Туркий гулистон ёхуд ахлоқ» асари муаллифи.',
+    },
+    biography: {
+      uz_lat: 'Abdulla Avloniy 1878-yilda Toshkentning Mergancha mahallasida tugʻilgan. U yangi usul (usuli jadid) maktablari ochib, oʻzbek bolalari uchun ilk darsliklar — «Birinchi muallim», «Ikkinchi muallim», «Turkiy guliston yoxud axloq» asarlarini yaratgan. Uning «Tarbiya biz uchun yo hayot – yo mamot» degan fikri bugungi taʼlim tizimining ham asosiy shioriga aylangan.',
+      uz_cyr: 'Абдулла Авлоний 1878 йилда Тошкентнинг Мерганча маҳалласида туғилган. У янги усул (усули жадид) мактаблари очиб, ўзбек болалари учун илк дарсликлар — «Биринчи муаллим», «Иккинчи муаллим», «Туркий гулистон ёхуд ахлоқ» асарларини яратган. Унинг «Тарбия биз учун ё ҳаёт – ё мамот» деган фикри бугунги таълим тизимининг ҳам асосий шиорига айланган.',
+    },
+    quote: {
+      uz_lat: 'Tarbiya biz uchun yo hayot – yo mamot, yo najot – yo halokat, yo saodat – yo falokat masalasidir.',
+      uz_cyr: 'Тарбия биз учун ё ҳаёт – ё мамот, ё нажот – ё ҳалокат, ё саодат – ё фалокат масаласидир.',
+    },
+    works: [
+      { uz_lat: 'Turkiy guliston yoxud axloq (1913)', uz_cyr: 'Туркий гулистон ёхуд ахлоқ (1913)' },
+      { uz_lat: 'Birinchi muallim (1909)', uz_cyr: 'Биринчи муаллим (1909)' },
+      { uz_lat: 'Ikkinchi muallim (1912)', uz_cyr: 'Иккинчи муаллим (1912)' },
+      { uz_lat: 'Maktab gulistoni (1915)', uz_cyr: 'Мактаб гулистони (1915)' },
+    ],
+    pedagogicalViews: [
+      {
+        uz_lat: 'Tarbiya badan tarbiyasi, fikr tarbiyasi va axloq tarbiyasidan iborat yaxlit jarayondir.',
+        uz_cyr: 'Тарбия бадан тарбияси, фикр тарбияси ва ахлоқ тарбиясидан иборат яхлит жараёндир.',
+      },
+      {
+        uz_lat: 'Muallim oʻzining axloqi, halolligi va mehribonligi bilan shogirdga oʻrnak boʻlishi shart.',
+        uz_cyr: 'Муаллим ўзининг ахлоқи, ҳалоллиги ва меҳрибонлиги билан шогирдга ўрнак бўлиши шарт.',
+      },
+      {
+        uz_lat: 'Oʻqitishda quruq yodlash emas, tushunish va hayotga tatbiq etish muhimdir.',
+        uz_cyr: 'Ўқитишда қуруқ ёдлаш эмас, тушуниш ва ҳаётга татбиқ этиш муҳимдир.',
+      },
+    ],
+  },
+  {
+    id: 'fitrat',
+    name: {
+      uz_lat: 'Abdurauf Fitrat',
+      uz_cyr: 'Абдурауф Фитрат',
+    },
+    years: '1886 – 1938',
+    birthPlace: {
+      uz_lat: 'Buxoro',
+      uz_cyr: 'Бухоро',
+    },
+    specialty: {
+      uz_lat: 'Olim, adib, oila va tarbiya nazariyotchisi',
+      uz_cyr: 'Олим, адиб, оила ва тарбия назариётчиси',
+    },
+    category: 'adib',
+    initials: 'AF',
+    accentColor: '#2A4365',
+    rating: 4.9,
+    shortBio: {
+      uz_lat: '«Oila» asarida sogʻlom avlod, oilaviy tarbiya va aqliy kamolot masalalarini ilmiy asoslagan alloma.',
+      uz_cyr: '«Оила» асарида соғлом авлод, оилавий тарбия ва ақлий камолот масалаларини илмий асослаган аллома.',
+    },
+    biography: {
+      uz_lat: 'Abdurauf Fitrat 1886-yilda Buxoroda tugʻilgan. Istanbulda tahsil olgan va Turkiston jadidchilik harakatining yetakchi nazariyotchilaridan biriga aylangan. Uning «Oila», «Rahbari najot» asarlarida bola tarbiyasi, ota-ona va ustoz hamkorligi, tanqidiy tafakkur hamda milliy til ravnaqi chuqur yoritilgan.',
+      uz_cyr: 'Абдурауф Фитрат 1886 йилда Бухорода туғилган. Истанбулда таҳсил олган ва Туркистон жадидчилик ҳаракатининг етакчи назариётчиларидан бирига айланган. Унинг «Оила», «Раҳбари нажот» асарларида бола тарбияси, ота-она ва устоз ҳамкорлиги, танқидий тафаккур ҳамда миллий тил равнақи чуқур ёритилган.',
+    },
+    quote: {
+      uz_lat: 'Har bir millatning saodati va izzati, albatta, shu xalqning ichki intizomi va totuvligiga bogʻliqdir.',
+      uz_cyr: 'Ҳар бир миллатнинг саодати ва иззати, албатта, шу халқнинг ички интизоми ва тотувлигига боғлиқдир.',
+    },
+    works: [
+      { uz_lat: 'Oila (1914)', uz_cyr: 'Оила (1914)' },
+      { uz_lat: 'Rahbari najot (1915)', uz_cyr: 'Раҳбари нажот (1915)' },
+      { uz_lat: 'Munozara (1909)', uz_cyr: 'Мунозара (1909)' },
+      { uz_lat: 'Oʻzbek adabiyoti namunalari (1928)', uz_cyr: 'Ўзбек адабиёти намуналари (1928)' },
+    ],
+    pedagogicalViews: [
+      {
+        uz_lat: 'Jismoniy, aqliy va axloqiy tarbiya oʻzaro uygʻun olib borilishi kerak.',
+        uz_cyr: 'Жисмоний, ақлий ва ахлоқий тарбия ўзаро уйғун олиб борилиши керак.',
+      },
+      {
+        uz_lat: 'Bola qoʻrquv bilan emas, qiziqish va mantiqiy savollar orqali oʻrganishi lozim.',
+        uz_cyr: 'Бола қўрқув билан эмас, қизиқиш ва мантиқий саволлар орқали ўрганиши лозим.',
+      },
+      {
+        uz_lat: 'Oila va maktab oʻrtasidagi uzviy hamkorlik tarbiya samarasini belgilaydi.',
+        uz_cyr: 'Оила ва мактаб ўртасидаги узвий ҳамкорлик тарбия самарасини белгилайди.',
+      },
+    ],
+  },
+  {
+    id: 'behbudiy',
+    name: {
+      uz_lat: 'Mahmudxoʻja Behbudiy',
+      uz_cyr: 'Маҳмудхўжа Беҳбудий',
+    },
+    years: '1875 – 1919',
+    birthPlace: {
+      uz_lat: 'Samarqand',
+      uz_cyr: 'Самарқанд',
+    },
+    specialty: {
+      uz_lat: 'Turkiston jadidchiligi otasi, dramaturg, noshir',
+      uz_cyr: 'Туркистон жадидчилиги отаси, драматург, ношир',
+    },
+    category: 'publitsist',
+    initials: 'MB',
+    accentColor: '#4A3423',
+    rating: 5.0,
+    shortBio: {
+      uz_lat: '«Padarkush» dramasi va «Oyina» jurnali asoschisi, zamonaviy dunyoviy fanlar targʻibotchisi.',
+      uz_cyr: '«Падаркуш» драмаси ва «Ойина» журнали асосчиси, замонавий дунёвий фанлар тарғиботчиси.',
+    },
+    biography: {
+      uz_lat: 'Mahmudxoʻja Behbudiy 1875-yilda Samarqand yaqinidagi Baxshitepa qishlogʻida tugʻilgan. U Turkistonda yangi usul maktablari, kutubxonalar, teatr va matbuotning asoschilaridan biridir. Behbudiy yoshlarni nafaqat diniy, balki zamonaviy dunyoviy ilmlar va chet tillarini oʻrganishga daʼvat etgan.',
+      uz_cyr: 'Маҳмудхўжа Беҳбудий 1875 йилда Самарқанд яқинидаги Бахшитепа қишлоғида туғилган. У Туркистонда янги усул мактаблари, кутубхоналар, театр ва матбуотнинг асосчиларидан биридир. Беҳбудий ёшларни нафақат диний, балки замонавий дунёвий илмлар ва чет тилларини ўрганишга даъват этган.',
+    },
+    quote: {
+      uz_lat: 'Haq olinur, berilmas! Millatni maʼrifat va ilm qutqarur.',
+      uz_cyr: 'Ҳақ олинур, берилмас! Миллатни маърифат ва илм қутқарур.',
+    },
+    works: [
+      { uz_lat: 'Padarkush (1911)', uz_cyr: 'Падаркуш (1911)' },
+      { uz_lat: 'Oyina jurnali (1913–1915)', uz_cyr: 'Ойина журнали (1913–1915)' },
+      { uz_lat: 'Muntaxabi jugʻrofiyai umumiy', uz_cyr: 'Мунтахаби жуғрофияи умумий' },
+      { uz_lat: 'Kitobatul-atfol', uz_cyr: 'Китобатул-атфол' },
+    ],
+    pedagogicalViews: [
+      {
+        uz_lat: 'Zamonaviy taʼlimda ona tili bilan birga xorijiy tillarni bilish taraqqiyot garovidir.',
+        uz_cyr: 'Замонавий таълимда она тили билан бирга хорижий тилларни билиш тараққиёт гаровидир.',
+      },
+      {
+        uz_lat: 'Teatr va sanʼat — xalqni hamda oʻquvchilarni tarbiyalovchi ibratxona.',
+        uz_cyr: 'Театр ва санъат — халқни ҳамда ўқувчиларни тарбияловчи ибратхона.',
+      },
+    ],
+  },
+  {
+    id: 'munavvarqori',
+    name: {
+      uz_lat: 'Munavvarqori Abdurashidxonov',
+      uz_cyr: 'Мунавварқори Абдурашидхонов',
+    },
+    years: '1878 – 1931',
+    birthPlace: {
+      uz_lat: 'Toshkent',
+      uz_cyr: 'Тошкент',
+    },
+    specialty: {
+      uz_lat: 'Taʼlim islohotchisi, darsliklar muallifi',
+      uz_cyr: 'Таълим ислоҳотчиси, дарсликлар муаллифи',
+    },
+    category: 'pedagog',
+    initials: 'MA',
+    accentColor: '#1E4E4A',
+    rating: 4.8,
+    shortBio: {
+      uz_lat: 'Toshkentda ilk usuli savtiya maktabini ochgan va «Adibi avval», «Adibi soniy» darsliklarini yozgan ustoz.',
+      uz_cyr: 'Тошкентда илк усули савтия мактабини очган ва «Адиби аввал», «Адиби соний» дарсликларини ёзган устоз.',
+    },
+    biography: {
+      uz_lat: 'Munavvarqori Abdurashidxonov 1878-yilda Toshkentda ziyoli oilada tugʻilgan. U 1901-yildayoq yangi usul maktabini ochib, tovush (savtiya) metodi asosida qisqa muddatda savod chiqarish tizimini yoʻlga qoʻygan. Oʻqituvchilar tayyorlash va maktab dasturlarini tizimlashtirishga ulkan hissa qoʻshgan.',
+      uz_cyr: 'Мунавварқори Абдурашидхонов 1878 йилда Тошкентда зиёли оилада туғилган. У 1901 йилдаёқ янги усул мактабини очиб, товуш (савтия) методи асосида қисқа муддатда савод чиқариш тизимини йўлга қўйган. Ўқитувчилар тайёрлаш ва мактаб дастурларини тизимлаштиришга улкан ҳисса қўшган.',
+    },
+    quote: {
+      uz_lat: 'Maktab — millatning yuragi, muallim esa uning jonidir.',
+      uz_cyr: 'Мактаб — миллатнинг юраги, муаллим эса унинг жонидир.',
+    },
+    works: [
+      { uz_lat: 'Adibi avval (1907)', uz_cyr: 'Адиби аввал (1907)' },
+      { uz_lat: 'Adibi soniy (1907)', uz_cyr: 'Адиби соний (1907)' },
+      { uz_lat: 'Yer yuzi (Jugʻrofiya)', uz_cyr: 'Ер юзи (Жуғрофия)' },
+      { uz_lat: 'Tajvid (1911)', uz_cyr: 'Тажвид (1911)' },
+    ],
+    pedagogicalViews: [
+      {
+        uz_lat: 'Savod oʻrgatishda fonetik (usuli savtiya) yondashuv oʻquvchining vaqtini tejaydi.',
+        uz_cyr: 'Савод ўргатишда фонетик (усули савтия) ёндашув ўқувчининг вақтини тежайди.',
+      },
+      {
+        uz_lat: 'Darsliklar bolaning yosh xususiyatiga mos, sodda va tushunarli tilda yozilishi lozim.',
+        uz_cyr: 'Дарсликлар боланинг ёш хусусиятига мос, содда ва тушунарли тилда ёзилиши лозим.',
+      },
+    ],
+  },
+  {
+    id: 'ibrat',
+    name: {
+      uz_lat: 'Isʼhoqxon Ibrat',
+      uz_cyr: 'Исҳоқхон Ибрат',
+    },
+    years: '1862 – 1937',
+    birthPlace: {
+      uz_lat: 'Toʻraqoʻrgʻon (Namangan)',
+      uz_cyr: 'Тўрақўрғон (Наманган)',
+    },
+    specialty: {
+      uz_lat: 'Tilshunos, tarixchi, matbaachi, poliglot',
+      uz_cyr: 'Тилшунос, тарихчи, матбаачи, полиглот',
+    },
+    category: 'tilshunos',
+    initials: 'II',
+    accentColor: '#5B3A66',
+    rating: 4.8,
+    shortBio: {
+      uz_lat: 'Olti tilda lugʻat tuzgan («Lugʻati sitta al-sina»), «Matbaai Isʼhoqiya» asoschisi va maʼrifatparvar.',
+      uz_cyr: 'Олти тилда луғат тузган («Луғати ситта ал-сина»), «Матбааи Исҳоқия» асосчиси ва маърифатпарвар.',
+    },
+    biography: {
+      uz_lat: 'Isʼhoqxon Toʻra Junaydullaxoʻja oʻgʻli Ibrat 1862-yilda Namangan yaqinidagi Toʻraqoʻrgʻon qishlogʻida tugʻilgan. Sharq va Yevropa mamlakatlariga sayohat qilib, arab, fors, turk, rus, hind va ingliz tillarini oʻrgangan. U qishlogʻida zamonaviy maktab, kutubxona va bosmaxona tashkil etgan.',
+      uz_cyr: 'Исҳоқхон Тўра Жунайдуллахўжа ўғли Ибрат 1862 йилда Наманган яқинидаги Тўрақўрғон қишлоғида туғилган. Шарқ ва Европа мамлакатларига саёҳат қилиб, араб, форс, турк, рус, ҳинд ва инглиз тилларини ўрганган. У қишлоғида замонавий мактаб, кутубхона ва босмахона ташкил этган.',
+    },
+    quote: {
+      uz_lat: 'Ilm-u maʼrifatning kaliti — tillarni bilish va kitobxonlikdir.',
+      uz_cyr: 'Илм-у маърифатнинг калити — тилларни билиш ва китобхонликдир.',
+    },
+    works: [
+      { uz_lat: 'Lugʻati sitta al-sina (1901)', uz_cyr: 'Луғати ситта ал-сина (1901)' },
+      { uz_lat: 'Jomeʼ ul-xutut (1912)', uz_cyr: 'Жомеъ ул-хутут (1912)' },
+      { uz_lat: 'Tarixi Fargʻona (1916)', uz_cyr: 'Тарихи Фарғона (1916)' },
+      { uz_lat: 'Mezon uz-zamon', uz_cyr: 'Мезон уз-замон' },
+    ],
+    pedagogicalViews: [
+      {
+        uz_lat: 'Koʻp tillilik oʻquvchining dunyoqarashini kengaytiradi va jahon ilmiga yoʻl ochadi.',
+        uz_cyr: 'Кўп тиллилик ўқувчининг дунёқарашини кенгайтиради ва жаҳон илмига йўл очади.',
+      },
+      {
+        uz_lat: 'Texnologiya va matbaa imkoniyatlaridan taʼlim sifatini oshirishda foydalanish zarur.',
+        uz_cyr: 'Технология ва матбаа имкониятларидан таълим сифатини оширишда фойдаланиш зарур.',
+      },
+    ],
+  },
+];
+
+export const MOCK_SIMULATOR_CASES: SimulatorCase[] = [
+  {
+    id: 'sim-1',
+    title: {
+      uz_lat: 'Passiv oʻquvchini darsga jalb qilish',
+      uz_cyr: 'Пассив ўқувчини дарсга жалб қилиш',
+    },
+    category: {
+      uz_lat: 'Sinf boshqaruvi',
+      uz_cyr: 'Синф бошқаруви',
+    },
+    difficulty: 'medium',
+    mentorId: 'avloniy',
+    situation: {
+      uz_lat: '7-sinf oʻquvchisi Sardor darslarda doimiy ravishda oxirgi partada jim oʻtiradi, savollarga javob bermaydi, lekin daftarga chiroyli rasmlar chizib oʻtiradi. Sinfdoshlari uni «dangasa» deb masxara qila boshladi. Qanday yoʻl tutasiz?',
+      uz_cyr: '7-синф ўқувчиси Сардор дарсларда доимий равишда охирги партада жим ўтиради, саволларга жавоб бермайди, лекин дафтарга чиройли расмлар чизиб ўтиради. Синфдошлари уни «дангаса» деб масхара қила бошлади. Қандай йўл тутасиз?',
+    },
+    options: [
+      {
+        id: 'opt-1',
+        text: {
+          uz_lat: 'Sinf oldida qattiq tanbeh berib, daftarni olib qoʻyish va ota-onasini chaqirish.',
+          uz_cyr: 'Синф олдида қаттиқ танбеҳ бериб, дафтарни олиб қўйиш ва ота-онасини чақириш.',
+        },
+        isOptimal: false,
+        score: 35,
+        analysis: {
+          uz_lat: 'Ommaviy tanbeh oʻquvchining oʻziga boʻlgan ishonchini yanada pasaytiradi va sinfdoshlarining masxarasini kuchaytiradi.',
+          uz_cyr: 'Оммавий танбеҳ ўқувчининг ўзига бўлган ишончини янада пасайтиради ва синфдошларининг масхарасини кучайтиради.',
+        },
+        recommendation: {
+          uz_lat: 'Abdulla Avloniy taʼkidlaganidek, bola qalbiga qoʻrquv emas, mehr va ragʻbat bilan kirish lozim.',
+          uz_cyr: 'Абдулла Авлоний таъкидлаганидек, бола қалбига қўрқув эмас, меҳр ва рағбат билан кириш лозим.',
+        },
+      },
+      {
+        id: 'opt-2',
+        text: {
+          uz_lat: 'Darsdan soʻng yakka suhbatlashib, uning rasm chizish qobiliyatini dars mavzusiga oid vizual loyihaga yoʻnaltirish.',
+          uz_cyr: 'Дарсдан сўнг якка суҳбатлашиб, унинг расм чизиш қобилиятини дарс мавзусига оид визуал лойиҳага йўналтириш.',
+        },
+        isOptimal: true,
+        score: 96,
+        analysis: {
+          uz_lat: 'Aʼlo tanlov! Siz oʻquvchining kuchli tomonini (vizual fikrlash) aniqladingiz va uni jamoaviy eʼtirofga olib chiqdingiz.',
+          uz_cyr: 'Аъло танлов! Сиз ўқувчининг кучли томонини (визуал фикрлаш) аниқладингиз ва уни жамоавий эътирофга олиб чиқдингиз.',
+        },
+        recommendation: {
+          uz_lat: 'Keyingi darsda Sardorga guruh posterini tayyorlash vazifasini bering va natijasini sinf oldida ijobiy baholang.',
+          uz_cyr: 'Кейинги дарсда Сардорга гуруҳ постерини тайёрлаш вазифасини беринг ва натижасини синф олдида ижобий баҳоланг.',
+        },
+      },
+      {
+        id: 'opt-3',
+        text: {
+          uz_lat: 'Eʼtibor bermaslik, chunki u boshqalarga xalaqit bermayapti.',
+          uz_cyr: 'Эътибор бермаслик, чунки у бошқаларга халақит бермаяпти.',
+        },
+        isOptimal: false,
+        score: 45,
+        analysis: {
+          uz_lat: 'Beparvolik oʻquvchining iqtidori soʻnishiga va jamoadan ajralib qolishiga olib keladi.',
+          uz_cyr: 'Бепарволик ўқувчининг иқтидори сўнишига ва жамоадан ажралиб қолишига олиб келади.',
+        },
+        recommendation: {
+          uz_lat: 'Har bir oʻquvchining yashirin isteʼdodini kashf etish muallimning asosiy burchidir.',
+          uz_cyr: 'Ҳар бир ўқувчининг яширин истеъдодини кашф этиш муаллимнинг асосий бурчидир.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'sim-2',
+    title: {
+      uz_lat: 'Yodlashdan tanqidiy fikrlashga oʻtish',
+      uz_cyr: 'Ёдлашдан танқидий фикрлашга ўтиш',
+    },
+    category: {
+      uz_lat: 'Dars metodikasi',
+      uz_cyr: 'Дарс методикаси',
+    },
+    difficulty: 'easy',
+    mentorId: 'fitrat',
+    situation: {
+      uz_lat: 'Oʻquvchilar tarixiy mavzuni darslikdan soʻzma-soʻz yodlab aytib berishmoqda, ammo «Nega bu voqea sodir boʻldi?» degan savolga javob bera olishmayapti.',
+      uz_cyr: 'Ўқувчилар тарихий мавзуни дарсликдан сўзма-сўз ёдлаб айтиб беришмоқда, аммо «Нега бу воқеа содир бўлди?» деган саволга жавоб бера олишмаяпти.',
+    },
+    options: [
+      {
+        id: 'opt-1',
+        text: {
+          uz_lat: 'Yodlab kelganlar uchun ham yuqori baho qoʻyaverish, chunki ular harakat qilgan.',
+          uz_cyr: 'Ёдлаб келганлар учун ҳам юқори баҳо қўявериш, чунки улар ҳаракат қилган.',
+        },
+        isOptimal: false,
+        score: 50,
+        analysis: {
+          uz_lat: 'Bu yondashuv mexanik yodlashni ragʻbatlantiradi va tahliliy fikrlashni rivojlantirmaydi.',
+          uz_cyr: 'Бу ёндашув механик ёдлашни рағбатлантиради ва таҳлилий фикрлашни ривожлантирмайди.',
+        },
+        recommendation: {
+          uz_lat: 'Abdurauf Fitrat quruq yodlashni tanqid qilib, sabab-oqibatni anglashni ustuvor qoʻygan.',
+          uz_cyr: 'Абдурауф Фитрат қуруқ ёдлашни танқид қилиб, сабаб-оқибатни англашни устувор қўйган.',
+        },
+      },
+      {
+        id: 'opt-2',
+        text: {
+          uz_lat: 'Darsda «Munozara» usulini qoʻllab, oʻquvchilarni ikki guruhga boʻlish va dalil keltirishni soʻrash.',
+          uz_cyr: 'Дарсда «Мунозара» усулини қўллаб, ўқувчиларни икки гуруҳга бўлиш ва далил келтиришни сўраш.',
+        },
+        isOptimal: true,
+        score: 98,
+        analysis: {
+          uz_lat: 'Ajoyib yechim! Munozara va dalillash oʻquvchilarda mustaqil tafakkurni shakllantiradi.',
+          uz_cyr: 'Ажойиб ечим! Мунозара ва далиллаш ўқувчиларда мустақил тафаккурни шакллантиради.',
+        },
+        recommendation: {
+          uz_lat: 'Har bir darsda kamida 10 daqiqa «Nima uchun?» va «Agar shunday boʻlganda-chi?» savollariga ajrating.',
+          uz_cyr: 'Ҳар бир дарсда камида 10 дақиқа «Нима учун?» ва «Агар шундай бўлганда-чи?» саволларига ажратинг.',
+        },
+      },
+    ],
+  },
+];
+
+export const MOCK_CONFLICT_CASES: ConflictCase[] = [
+  {
+    id: 'conf-1',
+    title: {
+      uz_lat: 'Ota-ona va oʻqituvchi oʻrtasidagi baho nizosi',
+      uz_cyr: 'Ота-она ва ўқитувчи ўртасидаги баҳо низоси',
+    },
+    parties: {
+      uz_lat: 'Ona va Sinf rahbari',
+      uz_cyr: 'Она ва Синф раҳбари',
+    },
+    escalationLevel: 'yuqori',
+    context: {
+      uz_lat: 'Chorak yakunida oʻquvchining onasi maktabga gʻazab bilan kelib, farzandiga «3» qoʻyilganini adolatsizlik deb daʼvo qilmoqda va rahbariyatga shikoyat qilish bilan tahdid qilmoqda.',
+      uz_cyr: 'Чорак якунида ўқувчининг онаси мактабга ғазаб билан келиб, фарзандига «3» қўйилганини адолатсизлик деб даъво қилмоқда ва раҳбариятга шикоят қилиш билан таҳдид қилмоқда.',
+    },
+    options: [
+      {
+        id: 'c-opt-1',
+        text: {
+          uz_lat: 'Hissiyotga berilib, onaga farzandi dars qilmasligini keskin ohangda aytish.',
+          uz_cyr: 'Ҳиссиётга берилиб, онага фарзанди дарс қилмаслигини кескин оҳангда айтиш.',
+        },
+        approach: {
+          uz_lat: 'Konfrontatsion yondashuv',
+          uz_cyr: 'Конфронтацион ёндашув',
+        },
+        effectivenessScore: 25,
+        outcome: {
+          uz_lat: 'Nizo yanada avj oladi, ota-ona va maktab oʻrtasidagi ishonch buziladi.',
+          uz_cyr: 'Низо янада авж олади, ота-она ва мактаб ўртасидаги ишонч бузилади.',
+        },
+        jadidPrinciple: {
+          uz_lat: 'Abdulla Avloniy: «Gʻazab aqlning dushmanidir, muallim sabr va hilm bilan ziynatlanmogʻi lozim».',
+          uz_cyr: 'Абдулла Авлоний: «Ғазаб ақлнинг душманидир, муаллим сабр ва ҳилм билан зийнатланмоғи лозим».',
+        },
+      },
+      {
+        id: 'c-opt-2',
+        text: {
+          uz_lat: 'Xotirjamlik bilan tinglash, oʻquvchining yozma ishlari va mezonlarini koʻrsatib, keyingi chorakda qoʻshimcha reja taklif qilish.',
+          uz_cyr: 'Хотиржамлик билан тинглаш, ўқувчининг ёзма ишлари ва мезонларини кўрсатиб, кейинги чоракда қўшимча режа таклиф қилиш.',
+        },
+        approach: {
+          uz_lat: 'Hamkorlik va shaffoflik',
+          uz_cyr: 'Ҳамкорлик ва шаффофлик',
+        },
+        effectivenessScore: 95,
+        outcome: {
+          uz_lat: 'Ona aniq dalillarni koʻrib tinchlanadi va farzandi bilan uyda ishlashga rozi boʻladi.',
+          uz_cyr: 'Она аниқ далилларни кўриб тинчланади ва фарзанди билан уйда ишлашга рози бўлади.',
+        },
+        jadidPrinciple: {
+          uz_lat: 'Abdurauf Fitrat: «Ota-ona va maktab bir maqsad yoʻlida ittifoqdosh boʻlsagina natija boʻladi».',
+          uz_cyr: 'Абдурауф Фитрат: «Ота-она ва мактаб бир мақсад йўлида иттифоқдош бўлсагина натижа бўлади».',
+        },
+      },
+    ],
+  },
+  {
+    id: 'conf-2',
+    title: {
+      uz_lat: 'Sinfdagi ikki yetakchi oʻquvchi raqobati',
+      uz_cyr: 'Синфдаги икки етакчи ўқувчи рақобати',
+    },
+    parties: {
+      uz_lat: 'Ikki nafar 9-sinf oʻquvchisi',
+      uz_cyr: 'Икки нафар 9-синф ўқувчиси',
+    },
+    escalationLevel: 'orta',
+    context: {
+      uz_lat: 'Jamoaviy loyiha vaqtida ikki aʼlochi oʻquvchi sardorlik talashib, guruhni ikkiga boʻlib qoʻydi va ish toʻxtab qoldi.',
+      uz_cyr: 'Жамоавий лойиҳа вақтида икки аълочи ўқувчи сардорлик талашиб, гуруҳни иккига бўлиб қўйди ва иш тўхтаб қолди.',
+    },
+    options: [
+      {
+        id: 'c-opt-3',
+        text: {
+          uz_lat: 'Ikkalasini ham vazifadan chetlatib, loyihani oʻzingiz taqsimlash.',
+          uz_cyr: 'Иккаласини ҳам вазифадан четлатиб, лойиҳани ўзингиз тақсимлаш.',
+        },
+        approach: {
+          uz_lat: 'Avtoritar yechim',
+          uz_cyr: 'Авторитар ечим',
+        },
+        effectivenessScore: 45,
+        outcome: {
+          uz_lat: 'Muammo vaqtincha bosiladi, lekin oʻquvchilarda tashabbuskorlik soʻnadi.',
+          uz_cyr: 'Муаммо вақтинча босилади, лекин ўқувчиларда ташаббускорлик сўнади.',
+        },
+        jadidPrinciple: {
+          uz_lat: 'Mahmudxoʻja Behbudiy: «Millat yoshlari mustaqil fikr va tashabbusga oʻrgatilishi kerak».',
+          uz_cyr: 'Маҳмудхўжа Беҳбудий: «Миллат ёшлари мустақил фикр ва ташаббусга ўргатилиши керак».',
+        },
+      },
+      {
+        id: 'c-opt-4',
+        text: {
+          uz_lat: 'Loyihada ikki teng ahamiyatli yoʻnalish (tadqiqot va taqdimot) ajratib, har biriga alohida masʼuliyat berish.',
+          uz_cyr: 'Лойиҳада икки тенг аҳамиятли йўналиш (тадқиқот ва тақдимот) ажратиб, ҳар бирига алоҳида масъулият бериш.',
+        },
+        approach: {
+          uz_lat: 'Konstruktiv mediatsiya',
+          uz_cyr: 'Конструктив медиация',
+        },
+        effectivenessScore: 94,
+        outcome: {
+          uz_lat: 'Raqobat sogʻlom hamkorlikka aylanadi va loyiha yuqori saviyada yakunlanadi.',
+          uz_cyr: 'Рақобат соғлом ҳамкорликка айланади ва лойиҳа юқори савияда якунланади.',
+        },
+        jadidPrinciple: {
+          uz_lat: 'Abdurauf Fitrat: «Totuvlik va vazifalar taqsimoti har qanday ishning barakasidir».',
+          uz_cyr: 'Абдурауф Фитрат: «Тотувлик ва вазифалар тақсимоти ҳар қандай ишнинг баракасидир».',
+        },
+      },
+    ],
+  },
+];
+
+export const MOCK_VALUES: JadidValueItem[] = [
+  {
+    id: 'val-1',
+    slug: 'vatanparvarlik',
+    title: { uz_lat: 'Vatanparvarlik', uz_cyr: 'Ватанпарварлик' },
+    subtitle: {
+      uz_lat: 'Yurt ravnaqi yoʻlidagi fidoyilik',
+      uz_cyr: 'Юрт равнақи йўлидаги фидойилик',
+    },
+    icon: 'flag-outline',
+    color: '#1E3A8A',
+    definition: {
+      uz_lat: 'Vatanparvarlik — faqat shior aytish emas, balki halol mehnat, ilm egallash va jamiyatga foyda keltirish orqali yurt ravnaqiga hissa qoʻshishdir.',
+      uz_cyr: 'Ватанпарварлик — фақат шиор айтиш эмас, балки ҳалол меҳнат, илм эгаллаш ва жамиятга фойда келтириш орқали юрт равнақига ҳисса қўшишдир.',
+    },
+    historicalRoot: {
+      uz_lat: 'Jadidlar vatan ozodligi va taraqqiyotini birinchi navbatda zamonaviy maktablar ochish va milliy kadrlar yetishtirishda koʻrganlar.',
+      uz_cyr: 'Жадидлар ватан озодлиги ва тараққиётини биринчи навбатда замонавий мактаблар очиш ва миллий кадрлар етиштиришда кўрганлар.',
+    },
+    mentorQuote: {
+      author: { uz_lat: 'Abdulla Avloniy', uz_cyr: 'Абдулла Авлоний' },
+      text: {
+        uz_lat: 'Vatanni sevmoq iymondandir. Har bir kishi oʻz yurtining ilm-u fani uchun xizmat qilmogʻi shart.',
+        uz_cyr: 'Ватанни севмоқ иймондандир. Ҳар бир киши ўз юртининг илм-у фани учун хизмат қилмоғи шарт.',
+      },
+    },
+    classroomPractices: [
+      {
+        uz_lat: 'Mahalliy tarix va allomalar merosiga oid kichik tadqiqot loyihalari tashkil etish.',
+        uz_cyr: 'Маҳаллий тарих ва алломалар меросига оид кичик тадқиқот лойиҳалари ташкил этиш.',
+      },
+      {
+        uz_lat: 'Maktab hududini obodonlashtirish va ekologik aksiyalar oʻtkazish.',
+        uz_cyr: 'Мактаб ҳудудини ободонлаштириш ва экологик акциялар ўтказиш.',
+      },
+    ],
+    reflectionQuestion: {
+      uz_lat: 'Bugungi darsingizda oʻquvchilarga yurtga daxldorlik tuygʻusini qaysi amaliy misol orqali koʻrsata olasiz?',
+      uz_cyr: 'Бугунги дарсингизда ўқувчиларга юртга дахлдорлик туйғусини қайси амалий мисол орқали кўрсата оласиз?',
+    },
+  },
+  {
+    id: 'val-2',
+    slug: 'halollik',
+    title: { uz_lat: 'Halollik', uz_cyr: 'Ҳалоллик' },
+    subtitle: {
+      uz_lat: 'Soʻz va amal birligi',
+      uz_cyr: 'Сўз ва амал бирлиги',
+    },
+    icon: 'shield-checkmark-outline',
+    color: '#15803D',
+    definition: {
+      uz_lat: 'Halollik — taʼlim jarayonida adolatli baholash, akademik poklik, vaʼdaga vafo va vijdon amriga sodiqlikdir.',
+      uz_cyr: 'Ҳалоллик — таълим жараёнида адолатли баҳолаш, академик поклик, ваъдага вафо ва виждон амрига содиқликдир.',
+    },
+    historicalRoot: {
+      uz_lat: 'Jadid mutafakkirlari jamiyatdagi barcha illatlarning ildizini yolgʻon va xiyonatda koʻrib, bolalikdan toʻgʻrilikni singdirishni talab qilganlar.',
+      uz_cyr: 'Жадид мутафаккирлари жамиятдаги барча иллатларнинг илдизини ёлғон ва хиёнатда кўриб, болаликдан тўғриликни сингдиришни талаб қилганлар.',
+    },
+    mentorQuote: {
+      author: { uz_lat: 'Abdulla Avloniy', uz_cyr: 'Абдулла Авлоний' },
+      text: {
+        uz_lat: 'Toʻgʻrilik va rostgoʻylik insonning eng goʻzal bezagidir.',
+        uz_cyr: 'Тўғрилик ва ростгўйлик инсоннинг энг гўзал безагидир.',
+      },
+    },
+    classroomPractices: [
+      {
+        uz_lat: 'Imtihon va nazorat ishlarida koʻchirmachilikka qarshi ongli madaniyat shakllantirish.',
+        uz_cyr: 'Имтиҳон ва назорат ишларида кўчирмачиликка қарши онгли маданият шакллантириш.',
+      },
+      {
+        uz_lat: 'Baholash mezonlarini oldindan ochiq eʼlon qilish.',
+        uz_cyr: 'Баҳолаш мезонларини олдиндан очиқ эълон қилиш.',
+      },
+    ],
+    reflectionQuestion: {
+      uz_lat: 'Oʻquvchi xatosini tan olganda uni qanday qoʻllab-quvvatlaysiz?',
+      uz_cyr: 'Ўқувчи хатосини тан олганда уни қандай қўллаб-қувватлайсиз?',
+    },
+  },
+  {
+    id: 'val-3',
+    slug: 'adolat',
+    title: { uz_lat: 'Adolat', uz_cyr: 'Адолат' },
+    subtitle: {
+      uz_lat: 'Har bir oʻquvchiga teng munosabat',
+      uz_cyr: 'Ҳар бир ўқувчига тенг муносабат',
+    },
+    icon: 'scale-outline',
+    color: '#B45309',
+    definition: {
+      uz_lat: 'Adolat — sinfdagi har bir oʻquvchining ijtimoiy kelib chiqishi yoki qobiliyatidan qatʼi nazar teng hurmat va xolis baho olishidir.',
+      uz_cyr: 'Адолат — синфдаги ҳар бир ўқувчининг ижтимоий келиб чиқиши ёки қобилиятидан қатъи назар тенг ҳурмат ва холис баҳо олишидир.',
+    },
+    historicalRoot: {
+      uz_lat: 'Mahmudxoʻja Behbudiy va Munavvarqori maktablarda boy va kambagʻal bolalarining bir partada oʻtirib teng bilim olishini taʼminlagan.',
+      uz_cyr: 'Маҳмудхўжа Беҳбудий ва Мунавварқори мактабларда бой ва камбағал болаларининг бир партада ўтириб тенг билим олишини таъминлаган.',
+    },
+    mentorQuote: {
+      author: { uz_lat: 'Mahmudxoʻja Behbudiy', uz_cyr: 'Маҳмудхўжа Беҳбудий' },
+      text: {
+        uz_lat: 'Adolat bor joyda baraka va taraqqiyot boʻlur.',
+        uz_cyr: 'Адолат бор жойда барака ва тараққиёт бўлур.',
+      },
+    },
+    classroomPractices: [
+      {
+        uz_lat: 'Savol-javoblarda faqat faol oʻquvchilarga emas, barcha oʻquvchilarga navbat berish.',
+        uz_cyr: 'Савол-жавобларда фақат фаол ўқувчиларга эмас, барча ўқувчиларга навбат бериш.',
+      },
+      {
+        uz_lat: 'Sinf qoidalarini barcha uchun bir xil qoʻllash.',
+        uz_cyr: 'Синф қоидаларини барча учун бир хил қўллаш.',
+      },
+    ],
+    reflectionQuestion: {
+      uz_lat: 'Sinfingizda eʼtibordan chetda qolayotgan oʻquvchilar bormi?',
+      uz_cyr: 'Синфингизда эътибордан четда қолаётган ўқувчилар борми?',
+    },
+  },
+  {
+    id: 'val-4',
+    slug: 'insonparvarlik',
+    title: { uz_lat: 'Insonparvarlik', uz_cyr: 'Инсонпарварлик' },
+    subtitle: {
+      uz_lat: 'Shaxs qadr-qimmatiga hurmat',
+      uz_cyr: 'Шахс қадр-қимматига ҳурмат',
+    },
+    icon: 'heart-outline',
+    color: '#BE123C',
+    definition: {
+      uz_lat: 'Insonparvarlik — oʻquvchining his-tuygʻularini tushunish (empatiya), jismoniy va ruhiy tazyiqdan xoli muhit yaratishdir.',
+      uz_cyr: 'Инсонпарварлик — ўқувчининг ҳис-туйғуларини тушуниш (эмпатия), жисмоний ва руҳий тазйиқдан холи муҳит яратишдир.',
+    },
+    historicalRoot: {
+      uz_lat: 'Eski maktablardagi jismoniy jazolash usulidan voz kechib, jadidlar mehr va tushuntirishga asoslangan pedagogikani joriy qilganlar.',
+      uz_cyr: 'Эски мактаблардаги жисмоний жазолаш усулидан воз кечиб, жадидлар меҳр ва тушунтиришга асосланган педагогикани жорий қилганлар.',
+    },
+    mentorQuote: {
+      author: { uz_lat: 'Abdurauf Fitrat', uz_cyr: 'Абдурауф Фитрат' },
+      text: {
+        uz_lat: 'Bolaning qalbini sindirish — kelajak bogʻining niholini payhon qilishdir.',
+        uz_cyr: 'Боланинг қалбини синдириш — келажак боғининг ниҳолини пайҳон қилишдир.',
+      },
+    },
+    classroomPractices: [
+      {
+        uz_lat: 'Xato qilgan oʻquvchini kamsitmasdan, «qayta urinib koʻrish» madaniyatini yoʻlga qoʻyish.',
+        uz_cyr: 'Хато қилган ўқувчини камситмасдан, «қайта уриниб кўриш» маданиятини йўлга қўйиш.',
+      },
+      {
+        uz_lat: 'Oʻquvchilarning ruhiy holatiga eʼtibor qaratish.',
+        uz_cyr: 'Ўқувчиларнинг руҳий ҳолатига эътибор қаратиш.',
+      },
+    ],
+    reflectionQuestion: {
+      uz_lat: 'Qaysi vaziyatda sizning bir ogʻiz iliq soʻzingiz oʻquvchi hayotini oʻzgartirishi mumkin?',
+      uz_cyr: 'Қайси вазиятда сизнинг бир оғиз илиқ сўзингиз ўқувчи ҳаётини ўзгартириши мумкин?',
+    },
+  },
+  {
+    id: 'val-5',
+    slug: 'masuliyat',
+    title: { uz_lat: 'Masʼuliyat', uz_cyr: 'Масъулият' },
+    subtitle: {
+      uz_lat: 'Kelajak oldidagi javobgarlik',
+      uz_cyr: 'Келажак олдидаги жавобгарлик',
+    },
+    icon: 'ribbon-outline',
+    color: '#6D28D9',
+    definition: {
+      uz_lat: 'Masʼuliyat — oʻqituvchining oʻz ustida tinimsiz ishlashi, oʻquvchining esa oʻz bilimi va xatti-harakati uchun javobgarlikni his qilishidir.',
+      uz_cyr: 'Масъулият — ўқитувчининг ўз устида тинимсиз ишлаши, ўқувчининг эса ўз билими ва хатти-ҳаракати учун жавобгарликни ҳис қилишидир.',
+    },
+    historicalRoot: {
+      uz_lat: 'Jadidlar millat taqdiri uchun masʼuliyatni oʻz zimmalariga olib, shaxsiy mablagʻlari hisobidan maktab va nashriyotlar ochganlar.',
+      uz_cyr: 'Жадидлар миллат тақдири учун масъулиятни ўз зиммаларига олиб, шахсий маблағлари ҳисобидан мактаб ва нашриётлар очганлар.',
+    },
+    mentorQuote: {
+      author: { uz_lat: 'Munavvarqori Abdurashidxonov', uz_cyr: 'Мунавварқори Абдурашидхонов' },
+      text: {
+        uz_lat: 'Har bir muallim oʻz darsiga millatning taqdiri kabi masʼuliyat bilan yondashmogʻi darkor.',
+        uz_cyr: 'Ҳар бир муаллим ўз дарсига миллатнинг тақдири каби масъулият билан ёндашмоғи даркор.',
+      },
+    },
+    classroomPractices: [
+      {
+        uz_lat: 'Oʻquvchilarga sinfda navbatchilik va loyiha sardorligi vazifalarini topshirish.',
+        uz_cyr: 'Ўқувчиларга синфда навбатчилик ва лойиҳа сардорлиги вазифаларини топшириш.',
+      },
+      {
+        uz_lat: 'Vaqtni boshqarish va rejalashtirish koʻnikmalarini oʻrgatish.',
+        uz_cyr: 'Вақтни бошқариш ва режалаштириш кўникмаларини ўргатиш.',
+      },
+    ],
+    reflectionQuestion: {
+      uz_lat: 'Oʻquvchilarda mustaqil qaror qabul qilish masʼuliyatini qanday oshirish mumkin?',
+      uz_cyr: 'Ўқувчиларда мустақил қарор қабул қилиш масъулиятини қандай ошириш мумкин?',
+    },
+  },
+  {
+    id: 'val-6',
+    slug: 'marifatparvarlik',
+    title: { uz_lat: 'Maʼrifatparvarlik', uz_cyr: 'Маърифатпарварлик' },
+    subtitle: {
+      uz_lat: 'Ilm-fan va tafakkur ziyosi',
+      uz_cyr: 'Илм-фан ва тафаккур зиёси',
+    },
+    icon: 'bulb-outline',
+    color: '#0369A1',
+    definition: {
+      uz_lat: 'Maʼrifatparvarlik — jaholatga qarshi ilm bilan kurashish, uzluksiz oʻrganish va zamonaviy texnologiyalarni ezgulikka yoʻnaltirishdir.',
+      uz_cyr: 'Маърифатпарварлик — жаҳолатга қарши илм билан курашиш, узлуксиз ўрганиш ва замонавий технологияларни эзгуликка йўналтиришдир.',
+    },
+    historicalRoot: {
+      uz_lat: 'Isʼhoqxon Ibrat va Behbudiy gazeta, kutubxona va bosmaxonalar orqali xalqni jahon ilm-fani yutuqlaridan xabardor qilganlar.',
+      uz_cyr: 'Исҳоқхон Ибрат ва Беҳбудий газета, кутубхона ва босмахоналар орқали халқни жаҳон илм-фани ютуқларидан хабардор қилганлар.',
+    },
+    mentorQuote: {
+      author: { uz_lat: 'Isʼhoqxon Ibrat', uz_cyr: 'Исҳоқхон Ибрат' },
+      text: {
+        uz_lat: 'Ilmsiz millat qorongʻu kechada yoʻlsiz qolgan karvonga oʻxshar.',
+        uz_cyr: 'Илмсиз миллат қоронғу кечада йўлсиз қолган карвонга ўхшар.',
+      },
+    },
+    classroomPractices: [
+      {
+        uz_lat: 'Har hafta sinfda «Bir kitob — bir fikr» mutolaa soatini oʻtkazish.',
+        uz_cyr: 'Ҳар ҳафта синфда «Бир китоб — бир фикр» мутолаа соатини ўтказиш.',
+      },
+      {
+        uz_lat: 'Raqamli savodxonlik va sunʼiy intellektdan toʻgʻri foydalanishni oʻrgatish.',
+        uz_cyr: 'Рақамли саводхонлик ва сунъий интеллектдан тўғри фойдаланишни ўргатиш.',
+      },
+    ],
+    reflectionQuestion: {
+      uz_lat: 'Soʻnggi bir oyda kasbiy mahoratingizni oshirish uchun qanday yangi bilim egalladingiz?',
+      uz_cyr: 'Сўнгги бир ойда касбий маҳоратингизни ошириш учун қандай янги билим эгалландингиз?',
+    },
+  },
+  {
+    id: 'val-7',
+    slug: 'pedagogik_odob',
+    title: { uz_lat: 'Pedagogik odob', uz_cyr: 'Педагогик одоб' },
+    subtitle: {
+      uz_lat: 'Muallimning maʼnaviy qiyofasi',
+      uz_cyr: 'Муаллимнинг маънавий қиёфаси',
+    },
+    icon: 'school-outline',
+    color: '#9A6B22',
+    definition: {
+      uz_lat: 'Pedagogik odob — oʻqituvchining nutq madaniyati, vazminligi, kiyinish odobi, shogirdlar va hamkasblar bilan samimiy muloqot meʼyoridir.',
+      uz_cyr: 'Педагогик одоб — ўқитувчининг нутқ маданияти, вазминлиги, кийиниш одоби, шогирдлар ва ҳамкасблар билан самимий мулоқот меъёридир.',
+    },
+    historicalRoot: {
+      uz_lat: '«Turkiy guliston yoxud axloq» asarida muallimning odobi, muomalasi va shaxsiy namunasi tarbiyaning bosh omili sifatida koʻrsatilgan.',
+      uz_cyr: '«Туркий гулистон ёхуд ахлоқ» асарида муаллимнинг одоби, муомаласи ва шахсий намунаси тарбиянинг бош омили сифатида кўрсатилган.',
+    },
+    mentorQuote: {
+      author: { uz_lat: 'Abdulla Avloniy', uz_cyr: 'Абдулла Авлоний' },
+      text: {
+        uz_lat: 'Muallimning birgina goʻzal xulqi yuzta nasihatdan taʼsirliroqdir.',
+        uz_cyr: 'Муаллимнинг биргина гўзал хулқи юзта насиҳатдан таъсирлироқдир.',
+      },
+    },
+    classroomPractices: [
+      {
+        uz_lat: 'Oʻquvchilarga «Siz» deb murojaat qilish va fikrini oxirigacha tinglash.',
+        uz_cyr: 'Ўқувчиларга «Сиз» деб мурожаат қилиш ва фикрини охиригача тинглаш.',
+      },
+      {
+        uz_lat: 'Stressli vaziyatlarda ham ohang va tana tilini nazorat qilish.',
+        uz_cyr: 'Стрессли вазиятларда ҳам оҳанг ва тана тилини назорат қилиш.',
+      },
+    ],
+    reflectionQuestion: {
+      uz_lat: 'Oʻquvchilar sizni 10 yildan keyin qaysi fazilatingiz bilan eslashlarini xohlaysiz?',
+      uz_cyr: 'Ўқувчилар сизни 10 йилдан кейин қайси фазилатингиз билан эслашларини хоҳлайсиз?',
+    },
+  },
+];
+
+export const MOCK_KNOWLEDGE_ITEMS: KnowledgeItem[] = [
+  {
+    id: 'k-1',
+    title: {
+      uz_lat: 'Turkiy guliston yoxud axloq',
+      uz_cyr: 'Туркий гулистон ёхуд ахлоқ',
+    },
+    author: { uz_lat: 'Abdulla Avloniy', uz_cyr: 'Абдулла Авлоний' },
+    year: '1913',
+    type: 'book',
+    category: 'pedagogika',
+    readTimeMinutes: 12,
+    summary: {
+      uz_lat: 'Oʻzbek pedagogikasining shoh asari. Yaxshi va yomon xulqlar, tarbiyaning hayotiy ahamiyati haqida.',
+      uz_cyr: 'Ўзбек педагогикасининг шоҳ асари. Яхши ва ёмон хулқлар, тарбиянинг ҳаётий аҳамияти ҳақида.',
+    },
+    content: {
+      uz_lat: 'Asarda inson kamoloti uchun zarur boʻlgan fazilatlar — fatonat, diyonat, shijoat, iffat, qanoat, sabr, intizom, vijdon va vatan sevgisi chuqur tahlil qilinadi.\n\nAvloniy tarbiyani uch qismga boʻladi:\n1. Badan tarbiyasi — sogʻlom tana va pokizalik.\n2. Fikr tarbiyasi — aql va mantiqiy tafakkurni oʻstirish.\n3. Axloq tarbiyasi — insoniy fazilatlarni shakllantirish.\n\nZamonaviy oʻqituvchi ushbu asardan har bir darsning tarbiyaviy maqsadini belgilashda tayanch manba sifatida foydalanishi mumkin.',
+      uz_cyr: 'Асарда инсон камолоти учун зарур бўлган фазилатлар — фатонат, диёнат, шижоат, иффат, қаноат, сабр, интизом, виждон ва ватан севгиси чуқур таҳлил қилинади.\n\nАвлоний тарбияни уч қисмга бўлади:\n1. Бадан тарбияси — соғлом тана ва покизалик.\n2. Фикр тарбияси — ақл ва мантиқий тафаккурни ўстириш.\n3. Ахлоқ тарбияси — инсоний фазилатларни шакллантириш.\n\nЗамонавий ўқитувчи ушбу асардан ҳар бир дарснинг тарбиявий мақсадини белгилашда таянч манба сифатида фойдаланиши мумкин.',
+    },
+    tags: [
+      { uz_lat: 'Axloq', uz_cyr: 'Ахлоқ' },
+      { uz_lat: 'Tarbiya', uz_cyr: 'Тарбия' },
+    ],
+  },
+  {
+    id: 'k-2',
+    title: {
+      uz_lat: 'Oila yoki oila boshqarish tartiblari',
+      uz_cyr: 'Оила ёки оила бошқариш тартиблари',
+    },
+    author: { uz_lat: 'Abdurauf Fitrat', uz_cyr: 'Абдурауф Фитрат' },
+    year: '1914',
+    type: 'book',
+    category: 'pedagogika',
+    readTimeMinutes: 10,
+    summary: {
+      uz_lat: 'Bola tarbiyasida ota-ona masʼuliyati, sogʻlom muhit va aqliy rivojlanish asoslari.',
+      uz_cyr: 'Бола тарбиясида ота-она масъулияти, соғлом муҳит ва ақлий ривожланиш асослари.',
+    },
+    content: {
+      uz_lat: 'Fitrat ushbu asarida jamiyatning mustahkamligi oiladan boshlanishini ilmiy asoslab beradi. Farzand tarbiyasi faqat maktabning emas, balki birinchi navbatda oilaning vazifasidir.\n\nMuallif bolani mustaqil fikrlashga, mehnatsevarlikka va oʻz qadrini bilishga oʻrgatish zarurligini taʼkidlaydi. Ota-ona va oʻqituvchi oʻrtasidagi hamkorlik bolaning kelajakdagi muvaffaqiyatini belgilaydi.',
+      uz_cyr: 'Фитрат ушбу асарида жамиятнинг мустаҳкамлиги оиладан бошланишини илмий асослаб беради. Фарзанд тарбияси фақат мактабнинг эмас, балки биринчи навбатда оиланинг вазифасидир.\n\nМуаллиф болани мустақил фикрлашга, меҳнатсеварликка ва ўз қадрини билишга ўргатиш зарурлигини таъкидлайди. Ота-она ва ўқитувчи ўртасидаги ҳамкорлик боланинг келажакдаги муваффақиятини белгилайди.',
+    },
+    tags: [
+      { uz_lat: 'Oila', uz_cyr: 'Оила' },
+      { uz_lat: 'Psixologiya', uz_cyr: 'Психология' },
+    ],
+  },
+  {
+    id: 'k-3',
+    title: {
+      uz_lat: 'Ikki emas, toʻrt til lozim',
+      uz_cyr: 'Икки эмас, тўрт тил лозим',
+    },
+    author: { uz_lat: 'Mahmudxoʻja Behbudiy', uz_cyr: 'Маҳмудхўжа Беҳбудий' },
+    year: '1913',
+    type: 'article',
+    category: 'metodika',
+    readTimeMinutes: 6,
+    summary: {
+      uz_lat: '«Oyina» jurnalida chop etilgan mashhur maqola: koʻp tillilik va zamonaviy fanlarni egallash zaruriyati.',
+      uz_cyr: '«Ойина» журналида чоп этилган машҳур мақола: кўп тиллилик ва замонавий фанларни эгаллаш зарурияти.',
+    },
+    content: {
+      uz_lat: 'Behbudiy oʻz maqolasida yoshlarning dunyoqarashini kengaytirish va jahon ilm-fanidan bahramand boʻlishi uchun ona tili bilan bir qatorda mintaqaviy va xorijiy tillarni oʻrganishi shart ekanini uqtiradi.\n\nBugungi raqamli davrda ham bu gʻoya oʻz dolzarbligini yoʻqotmagan: til bilish — zamonaviy texnologiyalar va xalqaro ilmiy manbalarga eshik ochadi.',
+      uz_cyr: 'Беҳбудий ўз мақоласида ёшларнинг дунёқарашини кенгайтириш ва жаҳон илм-фанидан баҳраманд бўлиши учун она тили билан бир қаторда минтақавий ва хорижий тилларни ўрганиши шарт эканини уқтиради.\n\nБугунги рақамли даврда ҳам бу ғоя ўз долзарблигини йўқотмаган: тил билиш — замонавий технологиялар ва халқаро илмий манбаларга эшик очади.',
+    },
+    tags: [
+      { uz_lat: 'Tillar', uz_cyr: 'Тиллар' },
+      { uz_lat: 'Maʼrifat', uz_cyr: 'Маърифат' },
+    ],
+  },
+  {
+    id: 'k-4',
+    title: {
+      uz_lat: 'Usuli savtiya va boshlangʻich taʼlim',
+      uz_cyr: 'Усули савтия ва бошланғич таълим',
+    },
+    author: { uz_lat: 'Munavvarqori Abdurashidxonov', uz_cyr: 'Мунавварқори Абдурашидхонов' },
+    year: '1907',
+    type: 'article',
+    category: 'metodika',
+    readTimeMinutes: 8,
+    summary: {
+      uz_lat: 'Tovush metodi orqali savod oʻrgatish tajribasi va darslik tuzish tamoyillari.',
+      uz_cyr: 'Товуш методи орқали савод ўргатиш тажрибаси ва дарслик тузиш тамойиллари.',
+    },
+    content: {
+      uz_lat: 'Munavvarqori Toshkentda ochgan yangi usul maktablarida bolalarni 3–4 yil oʻrniga bir necha oy ichida oʻqish va yozishga oʻrgatishga erishgan. Buning siri — tovushlarni tushunish va hayotiy misollar bilan bogʻlash edi.\n\n«Adibi avval» va «Adibi soniy» kitoblari boshlangʻich sinf oʻqituvchilari uchun tizimli metodik qoʻllanma vazifasini bajargan.',
+      uz_cyr: 'Мунавварқори Тошкентда очган янги усул мактабларида болаларни 3–4 йил ўрнига бир неча ой ичида ўқиш ва ёзишга ўргатишга эришган. Бунинг сири — товушларни тушуниш ва ҳаётий мисоллар билан боғлаш эди.\n\n«Адиби аввал» ва «Адиби соний» китоблари бошланғич синф ўқитувчилари учун тизимли методик қўлланма вазифасини бажарган.',
+    },
+    tags: [
+      { uz_lat: 'Metodika', uz_cyr: 'Методика' },
+      { uz_lat: 'Savod', uz_cyr: 'Савод' },
+    ],
+  },
+  {
+    id: 'k-5',
+    title: {
+      uz_lat: 'Mezon uz-zamon (Zamon mezoni)',
+      uz_cyr: 'Мезон уз-замон (Замон мезони)',
+    },
+    author: { uz_lat: 'Isʼhoqxon Ibrat', uz_cyr: 'Исҳоқхон Ибрат' },
+    year: '1918',
+    type: 'book',
+    category: 'tarix',
+    readTimeMinutes: 9,
+    summary: {
+      uz_lat: 'Tarixiy tafakkur, taraqqiyot va zamon bilan hamnafas yashash falsafasi.',
+      uz_cyr: 'Тарихий тафаккур, тараққиёт ва замон билан ҳамнафас яшаш фалсафаси.',
+    },
+    content: {
+      uz_lat: 'Isʼhoqxon Ibrat asarida jamiyatning oʻzgaruvchan davrlarga moslashuvi, ilm-fan va texnika yangiliklarini qabul qilish zarurati haqida soʻz yuritadi.\n\nAlloma oʻtmishdan ibrat olish, biroq eskilikka yopishib olmasdan kelajak sari dadil intilish lozimligini uqtiradi.',
+      uz_cyr: 'Исҳоқхон Ибрат асарида жамиятнинг ўзгарувчан даврларга мослашуви, илм-фан ва техника янгиликларини қабул қилиш зарурати ҳақида сўз юритади.\n\nАллома ўтмишдан ибрат олиш, бироқ эскиликка ёпишиб олмасдан келажак сари дадил интилиш лозимлигини уқтиради.',
+    },
+    tags: [
+      { uz_lat: 'Tarix', uz_cyr: 'Тарих' },
+      { uz_lat: 'Falsafa', uz_cyr: 'Фалсафа' },
+    ],
+  },
+];
