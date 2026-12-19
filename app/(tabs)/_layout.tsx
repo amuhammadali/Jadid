@@ -1,10 +1,26 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
-import { Platform } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { COLORS } from '../../src/constants/theme';
 import { useTheme } from '../../src/hooks/useTheme';
 import { useTranslation } from '../../src/hooks/useTranslation';
+
+function TabIcon({
+  name,
+  focused,
+  color,
+}: {
+  name: keyof typeof Ionicons.glyphMap;
+  focused: boolean;
+  color: string;
+}) {
+  return (
+    <View style={[styles.iconWrap, focused && styles.iconFocused]}>
+      <Ionicons name={name} size={21} color={color} />
+    </View>
+  );
+}
 
 export default function TabsLayout() {
   const { colors, isDark } = useTheme();
@@ -20,13 +36,19 @@ export default function TabsLayout() {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
           borderTopWidth: 1,
-          height: Platform.OS === 'ios' ? 84 : 64,
-          paddingBottom: Platform.OS === 'ios' ? 24 : 8,
-          paddingTop: 8,
+          height: Platform.OS === 'ios' ? 86 : 66,
+          paddingBottom: Platform.OS === 'ios' ? 26 : 9,
+          paddingTop: 6,
+          elevation: 12,
+          shadowColor: '#16203B',
+          shadowOffset: { width: 0, height: -4 },
+          shadowOpacity: 0.06,
+          shadowRadius: 12,
         },
         tabBarLabelStyle: {
           fontSize: 11,
           fontWeight: '700',
+          marginTop: 2,
         },
       }}
     >
@@ -35,9 +57,9 @@ export default function TabsLayout() {
         options={{
           title: t('tabHome'),
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons
+            <TabIcon
               name={focused ? 'home' : 'home-outline'}
-              size={22}
+              focused={focused}
               color={color as string}
             />
           ),
@@ -48,9 +70,9 @@ export default function TabsLayout() {
         options={{
           title: t('tabMentor'),
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons
+            <TabIcon
               name={focused ? 'people' : 'people-outline'}
-              size={22}
+              focused={focused}
               color={color as string}
             />
           ),
@@ -61,9 +83,9 @@ export default function TabsLayout() {
         options={{
           title: t('tabChat'),
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons
+            <TabIcon
               name={focused ? 'chatbubbles' : 'chatbubbles-outline'}
-              size={22}
+              focused={focused}
               color={color as string}
             />
           ),
@@ -74,9 +96,9 @@ export default function TabsLayout() {
         options={{
           title: t('tabKnowledge'),
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons
+            <TabIcon
               name={focused ? 'library' : 'library-outline'}
-              size={22}
+              focused={focused}
               color={color as string}
             />
           ),
@@ -87,9 +109,9 @@ export default function TabsLayout() {
         options={{
           title: t('tabProfile'),
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons
+            <TabIcon
               name={focused ? 'person' : 'person-outline'}
-              size={22}
+              focused={focused}
               color={color as string}
             />
           ),
@@ -98,3 +120,14 @@ export default function TabsLayout() {
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  iconWrap: {
+    paddingHorizontal: 14,
+    paddingVertical: 4,
+    borderRadius: 14,
+  },
+  iconFocused: {
+    backgroundColor: 'rgba(210,180,117,0.18)',
+  },
+});

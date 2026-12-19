@@ -7,12 +7,25 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#16203B"
+    },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "uz.jadidai.app"
+      "bundleIdentifier": "uz.jadidai.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "JADID AI ovozli savol-javob studiyasi uchun mikrofondan foydalanadi."
+      }
     },
     "android": {
       "package": "uz.jadidai.app",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#16203B",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -26,6 +39,11 @@
     },
     "plugins": [
       "expo-router"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "jadid-ai-phd-edition"
+      }
+    }
   }
 }

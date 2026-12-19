@@ -153,6 +153,33 @@ export default function ProfileScreen() {
         </Card>
 
         <Card style={styles.settingsCard}>
+          <Pressable
+            onPress={() => router.push('/leaderboard')}
+            style={styles.settingRow}
+          >
+            <View style={styles.settingLeft}>
+              <Ionicons name="trophy-outline" size={20} color={COLORS.accentDark} />
+              <Text style={[styles.settingLabel, { color: colors.text }]}>
+                {t('leaderboardTitle')}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+          </Pressable>
+        </Card>
+
+        <Card style={styles.phdCard}>
+          <View style={styles.phdHeader}>
+            <Ionicons name="school-outline" size={20} color={COLORS.accent} />
+            <Text style={styles.phdTitle}>PhD Ilmiy-Metodik Platforma</Text>
+          </View>
+          <Text style={styles.phdBody}>
+            JADID AI — jadid mutafakkirlarining pedagogik merosini zamonaviy
+            sun’iy intellekt bilan uyg‘unlashtiruvchi ilmiy-amaliy ta’lim
+            tizimi (v1.0.0).
+          </Text>
+        </Card>
+
+        <Card style={styles.settingsCard}>
           <View style={styles.settingRow}>
             <View style={styles.settingLeft}>
               <Ionicons
@@ -194,6 +221,33 @@ export default function ProfileScreen() {
               thumbColor={COLORS.white}
             />
           </View>
+        </Card>
+
+        <Card style={styles.settingsCard}>
+          <Pressable
+            onPress={() => router.push('/leaderboard')}
+            style={styles.settingRow}
+          >
+            <View style={styles.settingLeft}>
+              <Ionicons name="trophy-outline" size={20} color={COLORS.accentDark} />
+              <Text style={[styles.settingLabel, { color: colors.text }]}>
+                {t('leaderboardTitle')}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+          </Pressable>
+        </Card>
+
+        <Card style={styles.phdCard}>
+          <View style={styles.phdHeader}>
+            <Ionicons name="school-outline" size={20} color={COLORS.accent} />
+            <Text style={styles.phdTitle}>PhD Ilmiy-Metodik Platforma</Text>
+          </View>
+          <Text style={styles.phdBody}>
+            JADID AI — jadid mutafakkirlarining pedagogik merosini zamonaviy
+            sun’iy intellekt bilan uyg‘unlashtiruvchi ilmiy-amaliy ta’lim
+            tizimi (v1.0.0).
+          </Text>
         </Card>
 
         <Card style={styles.settingsCard}>
@@ -338,5 +392,25 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
+  },
+  phdCard: {
+    backgroundColor: COLORS.primary,
+    borderColor: COLORS.accent,
+    gap: 6,
+  },
+  phdHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  phdTitle: {
+    color: COLORS.accent,
+    fontSize: 14,
+    fontWeight: '800',
+  },
+  phdBody: {
+    color: '#CBD5E1',
+    fontSize: 12,
+    lineHeight: 18,
   },
 });
