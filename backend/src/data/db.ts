@@ -21,6 +21,7 @@ export interface BackendUser {
   email: string;
   passwordHash: string;
   role: string;
+  roleType: 'teacher' | 'student';
   school?: string;
   avatarInitials: string;
   joinedAt: string;
@@ -34,7 +35,23 @@ export interface BackendUser {
 }
 
 export function hashPassword(password: string): string {
-  return crypto.createHash('sha256').update(password).digest('hex');
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+  return `${salt}:${derived}`;
+}
+
+export function verifyPassword(password: string, storedHash: string): boolean {
+  const parts = storedHash.split(':');
+  if (parts.length !== 2) {
+    // Legacy SHA-256 fallback if old storage.json exists
+    const legacy = crypto.createHash('sha256').update(password).digest('hex');
+    return legacy === storedHash;
+  }
+  const [salt, originalHex] = parts;
+  const derivedBuf = crypto.scryptSync(password, salt, 64);
+  const originalBuf = Buffer.from(originalHex, 'hex');
+  if (derivedBuf.length !== originalBuf.length) return false;
+  return crypto.timingSafeEqual(derivedBuf, originalBuf);
 }
 
 export const QUIZ_QUESTIONS = QUIZ_QUESTIONS_BANK;
@@ -129,6 +146,7 @@ function loadState(): PersistedState {
       email: 'dilnoza@jadid.ai',
       passwordHash: hashPassword('123456'),
       role: 'Ona tili va adabiyot oʻqituvchisi',
+      roleType: 'teacher',
       school: 'Toshkent shahar 110-maktab',
       avatarInitials: 'DK',
       joinedAt: '2026-09-01',

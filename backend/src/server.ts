@@ -1,6 +1,7 @@
 import cors from 'cors';
 import dotenv from 'dotenv';
 import express from 'express';
+import { authRateLimit, securityHeaders } from './middleware/auth';
 import { authRouter } from './routes/auth.routes';
 import { chatRouter } from './routes/chat.routes';
 import { communityRouter } from './routes/community.routes';
@@ -15,7 +16,8 @@ const app = express();
 const PORT = Number(process.env.PORT) || 4000;
 
 app.use(cors());
-app.use(express.json());
+app.use(securityHeaders);
+app.use(express.json({ limit: '1mb' }));
 
 app.get('/v1/health', (_req, res) => {
   res.json({
@@ -25,7 +27,7 @@ app.get('/v1/health', (_req, res) => {
   });
 });
 
-app.use('/v1/auth', authRouter);
+app.use('/v1/auth', authRateLimit, authRouter);
 app.use('/v1/mentors', mentorsRouter);
 app.use('/v1/chat', chatRouter);
 app.use('/v1/quiz', quizRouter);

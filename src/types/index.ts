@@ -11,6 +11,7 @@ export interface User {
   fullName: string;
   email: string;
   role: string;
+  roleType?: 'teacher' | 'student';
   subject?: string;
   school?: string;
   avatarInitials: string;
