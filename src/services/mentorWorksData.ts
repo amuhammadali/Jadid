@@ -23,9 +23,9 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
     keyIdeas: {
       uz_lat:
-        '• «Tarbiya biz uchun yo hayot – yo mamot, yo najot – yo halokat masalasidir».\n• Yaxshi xulqlar: fatonat, diyonat, shijoat, qanoat, sabr, intizom, vijdon, vatan sevgisi.\n• Yomon xulqlar: gʻazab, shahvat, jaholat, hasad, kibr, yolgʻon va gʻiybat.',
+        'Asardan asl parchalar va boblar:\n\n1. TARBIYANING ZAMONI: «Alhosil, tarbiya bizlar uchun yo hayot – yo mamot, yo najot – yo halokat, yo saodat – yo falokat masalasidir. Tarbiyani tugʻilgan kundan boshlamak, vujudimizni quvvatlanturmak, fikrimizni nurlandurmak, axloqimizni goʻzallandurmak, zehnimizni ravshanlandurmak lozimdir».\n\n2. BADAN TARBIYASI: «Sogʻlom fikr, yaxshi axloq, ilm-u maʼrifatga ega boʻlmoq uchun badanni tarbiya qilmak zarurdir. Badani tarbiyasiz kishining fikri ham zaif boʻlur».\n\n3. FIKR TARBIYASI: «Fikr tarbiyasi eng kerakli, koʻpdan beri taqdir qilinub kelgan, muallimlarning diqqatlariga suyalgan, vijdonlariga yuklangan muqaddas bir vazifadur».\n\n4. AXLOQ TARBIYASI (Yaxshi xulqlar): Fatonat (aql-idrok), Diyonat, Islomiyat, Shijoat, Gʻayrat, Riyozat, Qanoat, Sabr, Ilm, Intizom, Vijdon, Vatan sevgisi, Haqshunoslik, Iffat, Hayo, Idrok va Zako.',
       uz_cyr:
-        '• «Тарбия биз учун ё ҳаёт – ё мамот, ё нажот – ё ҳалокат масаласидир».\n• Яхши хулқлар: фатонат, диёнат, шижоат, қаноат, сабр, интизом, виждон, ватан севгиси.\n• Ёмон хулқлар: ғазаб, шаҳват, жаҳолат, ҳасад, кибр, ёлғон ва ғийбат.',
+        'Асардан асл парчалар ва боблар:\n\n1. ТАРБИЯНИНГ ЗАМОНИ: «Алҳосил, тарбия бизлар учун ё ҳаёт – ё мамот, ё нажот – ё ҳалокат, ё саодат – ё фалокат масаласидир. Тарбияни туғилган кундан бошламак, вужудимизни қувватлантурмак, фикримизни нурландурмак, ахлоқимизни гўзалландурмак, зеҳнимизни равшанландурмак лозимдир».\n\n2. БАДАН ТАРБИЯСИ: «Соғлом фикр, яхши ахлоқ, илм-у маърифатга эга бўлмоқ учун баданни тарбия қилмак зарурдир. Бадани тарбиясиз кишининг фикри ҳам заиф бўлур».\n\n3. ФИКР ТАРБИЯСИ: «Фикр тарбияси энг керакли, кўпдан бери тақдир қилинуб келган, муаллимларнинг диққатларига суялган, виждонларига юкланган муқаддас бир вазифадур».\n\n4. АХЛОҚ ТАРБИЯСИ (Яхши хулқлар): Фатонат (ақл-идрок), Диёнат, Исломият, Шижоат, Ғайрат, Риёзат, Қаноат, Сабр, Илм, Интизом, Виждон, Ватан севгиси, Ҳақшунослик, Иффат, Ҳаё, Идрок ва Зако.',
     },
     pedagogicalValue: {
       uz_lat:
@@ -79,6 +79,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Maktab gulistoni (1915)': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Yangi usul maktablarining yuqori sinf oʻquvchilari uchun moʻljallangan badiiy-tarbiyaviy oʻqish kitobi.',
@@ -111,9 +113,9 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
     keyIdeas: {
       uz_lat:
-        '• 1-qism: Oilaning maqsadi, uylanish shartlari, er-xotin huquq va burchlari, murosa va izzat.\n• 2-qism: Farzand tarbiyasi — badan tarbiyasi, aqliy tarbiya, axloqiy tarbiya, maktab va qizlar ilmi.',
+        'Asar mundarijasi va asl boblar:\n\nI QISM (Uylanish va oila boshqarish): Uylanishning foyda va zarari, mahr va toʻy xarajatlari, er-xotin huquqlari, iffat, gʻayrat, visol va murosa.\n\nII QISM (Farzand tarbiyasi):\n1. Badan tarbiyasi: homiladorlik davridan boshlab bolaning sogʻligi, tozaligi va ovqatlanishi.\n2. Aqliy tarbiya: bolada mustaqil fikrlash, qiziqish va mantiqiy savollar uygʻotish.\n3. Axloqiy tarbiya: halollik, jasorat, izzat-nafs va mehnatsevarlik.\n4. Maktab va qizlar ilmi: «Qizlarni oʻqitmasdan millatni tarbiyalab bo‘lmaydi».',
       uz_cyr:
-        '• 1-қисм: Оиланинг мақсади, уйланиш шартлари, эр-хотин ҳуқуқ ва бурчлари, муроса ва иззат.\n• 2-қисм: Фарзанд тарбияси — бадан тарбияси, ақлий тарбия, ахлоқий тарбия, мактаб ва қизлар илми.',
+        'Асар мундарижаси ва асл боблар:\n\nI ҚИСМ (Уйланиш ва оила бошқариш): Уйланишнинг фойда ва зарари, маҳр ва тўй харажатлари, эр-хотин ҳуқуқлари, иффат, ғайрат, висол ва муроса.\n\nII ҚИСМ (Фарзанд тарбияси):\n1. Бадан тарбияси: ҳомиладорлик давридан бошлаб боланинг соғлиги, тозалиги ва овқатланиши.\n2. Ақлий тарбия: болада мустақил фикрлаш, қизиқиш ва мантиқий саволлар уйғотиш.\n3. Ахлоқий тарбия: ҳалоллик, жасорат, иззат-нафс ва меҳнатсеварлик.\n4. Мактаб ва қизлар илми: «Қизларни ўқитмасдан миллатни тарбиялаб бўлмайди».',
     },
     pedagogicalValue: {
       uz_lat:
@@ -168,6 +170,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Oʻzbek adabiyoti namunalari (1928)': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Turkiy va oʻzbek mumtoz adabiyoti tarixini ilmiy asosda tizimlashtirgan majmua.',
@@ -190,7 +194,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
 
   // 3. Mahmudxo'ja Behbudiy
   'Padarkush (1911)': {
-    externalUrl: 'https://ziyouz.com/kutubxona/category/45-jadidlar',
+    externalUrl:
+      'https://www.ziyouz.com/kutubxona/adabiyot/uzbek-mumtoz-adabiyoti/mahmudxo-ja-behbudiy-padarkush-drama',
     sourcePlatform: 'Ziyouz.com',
     summary: {
       uz_lat:
@@ -212,6 +217,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Oyina jurnali (1913–1915)': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Samarqandda nashr etilgan va maʼrifat, tarix, tilshunoslik hamda zamonaviy taʼlim masalalarini yoritgan nufuzli jurnal.',
@@ -232,6 +239,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Muntaxabi jugʻrofiyai umumiy': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Yangi usul maktablari uchun yozilgan umumiy geografiya darsligi.',
@@ -252,6 +261,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Kitobatul-atfol': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Bolalar va oʻquvchilarga insho, xat yozish va fikrni ravon bayon etishni oʻrgatuvchi qoʻllanma.',
@@ -296,8 +307,9 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Adibi soniy (1907)': {
-    externalUrl: 'https://mutolaa.com/uz/book/odob-axloq-kitobi',
-    sourcePlatform: 'Mutolaa',
+    externalUrl:
+      'https://www.ziyouz.com/kutubxona/tarix/munavvarqori-abdurashidxonov-adibus-soniy',
+    sourcePlatform: 'Ziyouz.com',
     summary: {
       uz_lat:
         '«Adibi avval»dan keyingi bosqich — axloqiy hikoyalar, odob qoidalari va ilk ilmiy tushunchalarni oʻrgatuvchi oʻqish kitobi.',
@@ -318,6 +330,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Yer yuzi (Jugʻrofiya)': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Yangi usul maktablari uchun yer tuzilishi, iqlim va mamlakatlar haqida sodda tilda yozilgan darslik.',
@@ -338,6 +352,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Tajvid (1911)': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Toʻgʻri talaffuz, nutq aniqligi va qiroat qoidalarini tizimli oʻrgatuvchi darslik.',
@@ -382,6 +398,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Jomeʼ ul-xutut (1912)': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Dunyodagi 40 dan ortiq yozuv tizimlari tarixi va tahliliga bagʻishlangan ilmiy asar.',
@@ -402,6 +420,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Tarixi Fargʻona (1916)': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Fargʻona vodiysi va Qoʻqon xonligi tarixi, madaniyati hamda maʼrifiy hayotiga oid muhim tarixiy manba.',
@@ -422,6 +442,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Mezon uz-zamon': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         '«Zamon mezoni» — ilm-fan, texnika yangiliklari, matbaa, telefon va temiryoʻl kabi taraqqiyot vositalarini maʼrifat bilan uygʻunlashtirish haqidagi risola.',
@@ -444,8 +466,9 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
 
   // 6. Abdulla Qodiriy
   'Oʻtkan kunlar (1925)': {
-    externalUrl: 'https://mutolaa.com/uz/book/o-tkan-kunlar',
-    sourcePlatform: 'Mutolaa (Audio & E-kitob)',
+    externalUrl:
+      'https://ziyouz.uz/kutubxona/asarlar/abdulla-qodiriy-otkan-kunlar-roman',
+    sourcePlatform: 'Ziyouz.uz',
     summary: {
       uz_lat:
         'Oʻzbek romanchiligining ilk va eng buyuk durdonasi — Otabek va Kumush taqdiri orqali milliy uygʻonish, halollik va tarixiy saboqlar badiiy talqin qilingan.',
@@ -466,8 +489,9 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Mehrobdan chayon (1929)': {
-    externalUrl: 'https://ziyouz.com/kutubxona/category/45-jadidlar',
-    sourcePlatform: 'Ziyouz.com',
+    externalUrl:
+      'https://ziyouz.uz/kutubxona/asarlar/abdulla-qodiriy-mehrobdan-chayon-roman',
+    sourcePlatform: 'Ziyouz.uz',
     summary: {
       uz_lat:
         'Anvar va Raʼno obrazlari orqali halol ilm ahli bilan riyokorlik oʻrtasidagi maʼnaviy kurashni aks ettiruvchi roman.',
@@ -488,6 +512,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Obid ketmon (1934)': {
+    externalUrl: 'https://ziyouz.com/kutubxona/category/45-jadidlar',
+    sourcePlatform: 'Ziyouz.com',
     summary: {
       uz_lat:
         'Halol mehnat, yer bilan tillashish va jamoaviy hamjihatlik mavzusidagi qissa.',
@@ -508,6 +534,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Baxtsiz kuyov (1915)': {
+    externalUrl: 'https://ziyouz.com/kutubxona/category/45-jadidlar',
+    sourcePlatform: 'Ziyouz.com',
     summary: {
       uz_lat:
         'Isrofgarchilik, dabdabali toʻylar va jaholat oqibatlarini tanqid qiluvchi sahna asari.',
@@ -530,8 +558,9 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
 
   // 7. Abdulhamid Cho'lpon
   'Kecha va kunduz (1936)': {
-    externalUrl: 'https://mutolaa.com/uz/book/kecha-va-kunduz',
-    sourcePlatform: 'Mutolaa (Audio & E-kitob)',
+    externalUrl:
+      'https://ziyouz.uz/kutubxona/asarlar/abdulhamid-cholpon-kecha-va-kunduz-roman',
+    sourcePlatform: 'Ziyouz.uz',
     summary: {
       uz_lat:
         'Zebi taqdiri va Turkiston hayoti misolida xotin-qizlar huquqi, erk, maʼrifat va uygʻonish gʻoyalarini yuksak badiiy mahorat bilan ochib bergan roman.',
@@ -574,6 +603,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Buloqlar (1923)': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Tabiat, inson tuygʻulari va maʼnaviy poklikni kuylovchi lirik sheʼrlar toʻplami.',
@@ -594,6 +625,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Tong sirlari (1926)': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Falsafiy va ijtimoiy ruhdagi sheʼrlar majmuasi.',
@@ -616,6 +649,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
 
   // 8. Hamza Hakimzoda Niyoziy
   'Yengil adabiyot (1914)': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Boshlangʻich sinf oʻquvchilari uchun yozilgan sodda, ravon va tarbiyaviy sheʼrlar hamda hikoyalar darsligi.',
@@ -636,6 +671,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Qiroat kitobi (1915)': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Maktab oʻquvchilari uchun ifodali oʻqish va nutq madaniyatini rivojlantiruvchi qoʻllanma.',
@@ -656,6 +693,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Milliy ashulalar (1916)': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Maʼrifat, maktab va vatanparvarlik ruhidagi qoʻshiqlar toʻplami.',
@@ -676,6 +715,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Boy ila xizmatchi (1918)': {
+    externalUrl: 'https://ziyouz.com/kutubxona/category/45-jadidlar',
+    sourcePlatform: 'Ziyouz.com',
     summary: {
       uz_lat:
         'Ijtimoiy adolat va inson qadri haqidagi mashhur drama.',
@@ -698,6 +739,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
 
   // 9. Sadriddin Ayniy
   'Tahzib us-sibyon (1909)': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         '«Bolalar tarbiyasi» — Buxoro jadid maktablari uchun yaratilgan mashhur oʻqish va axloq darsligi.',
@@ -718,6 +761,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Qizbola yoxud Xolida (1914)': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Qiz bolalarning taʼlim olish huquqi va maʼrifatli boʻlishi jamiyat taraqqiyotiga xizmat qilishini koʻrsatuvchi asar.',
@@ -738,6 +783,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Odina (1924)': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Oddiy xalq vakilining hayot yoʻli va maʼrifatga intilishi haqidagi qissa.',
@@ -782,6 +829,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
 
   // 10. Ashurali Zohiriy
   'Imlo (1916)': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Oʻzbek adabiy tili imlosini tartibga solish va maktablarda toʻgʻri yozuvni oʻrgatish boʻyicha qoʻllanma.',
@@ -802,6 +851,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Ruscha-oʻzbekcha mukammal lugʻat': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Ikki tilli lugʻatchilik va terminologiya rivojiga qoʻshilgan muhim ilmiy hissa.',
@@ -822,6 +873,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Oʻzbek adabiyoti va tili haqida maqolalar': {
+    externalUrl: 'https://jadidlar.uz',
+    sourcePlatform: 'Jadidlar.uz',
     summary: {
       uz_lat:
         'Ona tilini asrash, milliy matbuot va oʻqituvchilar malakasini oshirishga bagʻishlangan publitsistik maqolalar.',
@@ -844,6 +897,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
 
   // 11. Usmon Nosir
   'Quyosh bilan suhbat (1932)': {
+    externalUrl: 'https://n.ziyouz.com',
+    sourcePlatform: 'Ziyouz.com',
     summary: {
       uz_lat:
         'Yoshlik shijoati, yorugʻlik va kelajakka intilish ruhidagi ilk sheʼrlar toʻplami.',
@@ -864,6 +919,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Yurak (1935)': {
+    externalUrl: 'https://n.ziyouz.com',
+    sourcePlatform: 'Ziyouz.com',
     summary: {
       uz_lat:
         'Insoniy tuygʻular, jasorat va soʻz sanʼati yuksakligini namoyon etuvchi sheʼriy toʻplam.',
@@ -884,6 +941,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Mehrim (1936)': {
+    externalUrl: 'https://n.ziyouz.com',
+    sourcePlatform: 'Ziyouz.com',
     summary: {
       uz_lat:
         'Vatanga, insonga va hayotga boʻlgan samimiy mehrni tarannum etuvchi toʻplam.',
@@ -904,6 +963,8 @@ const WORK_DETAILS_BY_TITLE: Record<string, MentorWorkDetail> = {
     },
   },
   'Naxshon (1935)': {
+    externalUrl: 'https://n.ziyouz.com',
+    sourcePlatform: 'Ziyouz.com',
     summary: {
       uz_lat:
         'Tarixiy-dramatik doston — erkinlik, adolat va insoniylik gʻoyalari tarannumi.',
