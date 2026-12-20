@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Print from 'expo-print';
 import React, { useState } from 'react';
 import {
+  Linking,
   Modal,
   Pressable,
   ScrollView,
@@ -19,6 +20,8 @@ export interface PdfDocumentData {
   title: string;
   subtitle: string;
   highlight?: string;
+  externalUrl?: string;
+  sourcePlatform?: string;
   sections: {
     heading?: string;
     body: string;
@@ -165,6 +168,22 @@ export function PdfDocumentModal({
               />
             }
           />
+          {data.externalUrl ? (
+            <Button
+              title={`Asl PDF / Kitobni ochish (${data.sourcePlatform || 'Manba'})`}
+              onPress={() => Linking.openURL(data.externalUrl!)}
+              variant="outline"
+              size="md"
+              icon={
+                <Ionicons
+                  name="open-outline"
+                  size={18}
+                  color={COLORS.accent}
+                />
+              }
+              style={styles.externalBtn}
+            />
+          ) : null}
         </View>
       </SafeAreaView>
     </Modal>
@@ -277,8 +296,12 @@ const styles = StyleSheet.create({
   },
   bottomBar: {
     padding: 14,
+    gap: 10,
     backgroundColor: COLORS.primaryDark,
     borderTopWidth: 1,
     borderTopColor: 'rgba(255,255,255,0.1)',
+  },
+  externalBtn: {
+    borderColor: COLORS.accent,
   },
 });

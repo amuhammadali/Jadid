@@ -21,6 +21,7 @@ import {
   PdfDocumentData,
   PdfDocumentModal,
 } from '../../src/components/ui/PdfDocumentModal';
+import { getMentorWorkPdfData } from '../../src/services/mentorWorksData';
 import {
   speakText,
   stopSpeaking,
@@ -192,23 +193,7 @@ export default function MentorDetailScreen() {
           {mentor.works.map((work, index) => (
             <Pressable
               key={index}
-              onPress={() =>
-                setPdfData({
-                  eyebrow: 'TAFAKKUR AI • JADID ASARLARI TOʻPLAMI',
-                  title: loc(work),
-                  subtitle: `Muallif: ${loc(mentor.name)} (${mentor.years})`,
-                  highlight: `«${loc(mentor.quote)}»`,
-                  sections: [
-                    { heading: 'Asar va muallif haqida', body: loc(mentor.biography) },
-                    {
-                      heading: 'Asosiy pedagogik gʻoyalar',
-                      body: mentor.pedagogicalViews
-                        .map((v) => `• ${loc(v)}`)
-                        .join('\n'),
-                    },
-                  ],
-                })
-              }
+              onPress={() => setPdfData(getMentorWorkPdfData(mentor, work, loc))}
               style={({ pressed }) => [
                 styles.workRow,
                 {
