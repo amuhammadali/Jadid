@@ -32,6 +32,8 @@ type FilterTab =
   | 'hadis'
   | 'hikoya'
   | 'pedagogika'
+  | 'adabiyot'
+  | 'falsafa'
   | 'metodika'
   | 'tarix'
   | 'saved';
@@ -62,6 +64,8 @@ export default function KnowledgeScreen() {
     { key: 'hadis', label: t('hadiths') },
     { key: 'hikoya', label: t('stories') },
     { key: 'pedagogika', label: 'Pedagogika' },
+    { key: 'adabiyot', label: 'Adabiyot' },
+    { key: 'falsafa', label: 'Falsafa' },
     { key: 'metodika', label: 'Metodika' },
     { key: 'tarix', label: 'Tarix' },
     { key: 'saved', label: `${t('savedTab')} (${savedIds.length})` },

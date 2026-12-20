@@ -155,7 +155,13 @@ export interface KnowledgeItem {
   author: LocalizedText;
   year: string;
   type: 'book' | 'article' | 'hadis' | 'hikoya';
-  category: 'pedagogika' | 'tarix' | 'adabiyot' | 'metodika' | 'axloq';
+  category:
+    | 'pedagogika'
+    | 'tarix'
+    | 'adabiyot'
+    | 'metodika'
+    | 'axloq'
+    | 'falsafa';
   readTimeMinutes: number;
   externalUrl?: string;
   sourcePlatform?: string;

@@ -1791,4 +1791,409 @@ export const MOCK_KNOWLEDGE_ITEMS: KnowledgeItem[] = [
       { uz_lat: 'Muallim qadri', uz_cyr: 'Муаллим қадри' },
     ],
   },
+  {
+    id: 'k-rn1',
+    title: {
+      uz_lat: 'Rahbari najot (Najot yoʻli): Ilm, aql va jamiyat taraqqiyoti',
+      uz_cyr: 'Раҳбари нажот (Нажот йўли): Илм, ақл ва жамият тараққиёти',
+    },
+    author: {
+      uz_lat: 'Abdurauf Fitrat',
+      uz_cyr: 'Абдурауф Фитрат',
+    },
+    year: '1915 (Tanlangan asarlar, V jild, 2010)',
+    type: 'book',
+    category: 'pedagogika',
+    readTimeMinutes: 11,
+    externalUrl:
+      'https://ziyouz.com/books/adabiyotshunoslik/Abdurauf%20Fitrat.%20Tanlangan%20asarlar.%205-jild.pdf',
+    sourcePlatform: 'Ziyouz.com',
+    summary: {
+      uz_lat:
+        'Fitratning «Ahvolimiz bayonida» muqaddimasi hamda aql, ilm-maʼrifat va saʼy-harakat orqali millatni tushkunlikdan qutqarish gʻoyalari.',
+      uz_cyr:
+        'Фитратнинг «Аҳволимиз баёнида» муқаддимаси ҳамда ақл, илм-маърифат ва саъй-ҳаракат орқали миллатни тушкунликдан қутқариш ғоялари.',
+    },
+    content: {
+      uz_lat:
+        'Abdurauf Fitrat «Rahbari najot» («Najot yoʻli», 1332 hijriy) asarida Turkistonning tushkunlikka tushish sabablarini ilmsizlik, tanballik va harakatsizlikda koʻradi.\n\n• «Alloh bergan neʼmatlarning eng buyugi AQLdir»: Aql insonni haqni botildan, foydalini zarardan ajratish uchun berilgan ilohiy nurdir.\n• Ajdodlarimiz ilmning asosiy mohiyatini chuqur anglab, undan amalda foydalanganlar (Forobiy, Buxoriy, Ibn Sino, Ulugʻbeklar merosi).\n• Quruq taqlid va chor-devor ichidagi befoyda bahslar emas, balki hayotga va jamiyat taraqqiyotiga xizmat qiluvchi tirik ilm najot yoʻlidir.',
+      uz_cyr:
+        'Абдурауф Фитрат «Раҳбари нажот» («Нажот йўли», 1332 ҳижрий) асарида Туркистоннинг тушкунликка тушиш сабабларини илмсизлик, танбаллик ва ҳаракатсизликда кўради.\n\n• «Аллоҳ берган неъматларнинг энг буюги АҚЛдир»: Ақл инсонни ҳақни ботилдан, фойдалини зарардан ажратиш учун берилган илоҳий нурдир.\n• Аждодларимиз илмнинг асосий моҳиятини чуқур англаб, ундан амалда фойдаланганлар (Форобий, Бухорий, Ибн Сино, Улуғбеклар мероси).\n• Қуруқ тақлид ва чор-девор ичидаги бефойда баҳслар эмас, балки ҳаётга ва жамият тараққиётига хизмат қилувчи тирик илм нажот йўлидир.',
+    },
+    tags: [
+      { uz_lat: 'Rahbari najot', uz_cyr: 'Раҳбари нажот' },
+      { uz_lat: 'Pedagogika', uz_cyr: 'Педагогика' },
+    ],
+  },
+  {
+    id: 'k-rn2',
+    title: {
+      uz_lat: 'Rahbari najot: Axloqiy kamolot, saʼy-harakat va oilaviy burch',
+      uz_cyr: 'Раҳбари нажот: Ахлоқий камолот, саъй-ҳаракат ва оилавий бурч',
+    },
+    author: {
+      uz_lat: 'Abdurauf Fitrat',
+      uz_cyr: 'Абдурауф Фитрат',
+    },
+    year: '1915 (Tanlangan asarlar, V jild, 2010)',
+    type: 'book',
+    category: 'axloq',
+    readTimeMinutes: 10,
+    externalUrl:
+      'https://ziyouz.com/books/adabiyotshunoslik/Abdurauf%20Fitrat.%20Tanlangan%20asarlar.%205-jild.pdf',
+    sourcePlatform: 'Ziyouz.com',
+    summary: {
+      uz_lat:
+        'Asardagi axloqiy poklik, oʻz-oʻzini isloh qilish, halol mehnat va yoshlarni masʼuliyatli shaxs sifatida tarbiyalash tamoyillari.',
+      uz_cyr:
+        'Асардаги ахлоқий поклик, ўз-ўзини ислоҳ қилиш, ҳалол меҳнат ва ёшларни масъулиятли шахс сифатида тарбиялаш тамойиллари.',
+    },
+    content: {
+      uz_lat:
+        'Fitrat inson saodatini tashqi sabablardan emas, balki insonning oʻz amali, axloqi va gʻayratidan izlashga chaqiradi:\n\n1. Oʻz-oʻzini oʻzgartirish: Har qanday qavm oʻz axloqini va niyatini tuzatmas ekan, ahvoli oʻzgarmaydi.\n2. Axloq va aql birligi: Ilm axloqsiz boʻlsa foyda bermaydi, axloq esa ilm bilan mustahkamlanadi.\n3. Zamonaviy darsda qoʻllash: Oʻquvchilarda «taqdirga tashlab qoʻyish» emas, faol masʼuliyat, tanqidiy fikrlash va tashabbuskorlikni shakllantirish.',
+      uz_cyr:
+        'Фитрат инсон саодатини ташқи сабаблардан эмас, балки инсоннинг ўз амали, ахлоқи ва ғайратидан излашга чақиради:\n\n1. Ўз-ўзини ўзгартириш: Ҳар қандай қавм ўз ахлоқини ва ниятини тузатмас экан, аҳволи ўзгармайди.\n2. Ахлоқ ва ақл бирлиги: Илм ахлоқсиз бўлса фойда бермайди, ахлоқ эса илм билан мустаҳкамланади.\n3. Замонавий дарсда қўллаш: Ўқувчиларда «тақдирга ташлаб қўйиш» эмас, фаол масъулият, танқидий фикрлаш ва ташаббускорликни шакллантириш.',
+    },
+    tags: [
+      { uz_lat: 'Rahbari najot', uz_cyr: 'Раҳбари нажот' },
+      { uz_lat: 'Axloq', uz_cyr: 'Ахлоқ' },
+    ],
+  },
+  {
+    id: 'k-am1',
+    title: {
+      uz_lat: 'Axloqi muhsiniy: 40 axloqiy fazilat va odob maktabi',
+      uz_cyr: 'Ахлоқи муҳсиний: 40 ахлоқий фазилат ва одоб мактаби',
+    },
+    author: {
+      uz_lat: 'Husayn Voiz Koshifiy',
+      uz_cyr: 'Ҳусайн Воиз Кошифий',
+    },
+    year: '1495 (Mumtoz nashr)',
+    type: 'book',
+    category: 'axloq',
+    readTimeMinutes: 12,
+    externalUrl:
+      'https://n.ziyouz.com/books/axloq_va_odob/Husayn%20Voiz%20Koshifiy.%20Axloqi%20muhsiniy.pdf',
+    sourcePlatform: 'Ziyouz.com',
+    summary: {
+      uz_lat:
+        '40 bobdan iborat mumtoz axloqiy-tarbiyaviy asar: hayo, adab, sabr, shukr, himmat, adolat, afv, hilm, shafqat, vafo va sidq haqida.',
+      uz_cyr:
+        '40 бобдан иборат мумтоз ахлоқий-тарбиявий асар: ҳаё, адаб, сабр, шукр, ҳиммат, адолат, афв, ҳилм, шафқат, вафо ва сидқ ҳақида.',
+    },
+    content: {
+      uz_lat:
+        'Husayn Voiz Koshifiyning «Axloqi muhsiniy» asari Sharq axloq ilmining eng nodir qoʻllanmalaridan biridir. Asar 40 bobga boʻlinib, har bir bobda hayotiy hikoyatlar orqali bir fazilat yoritiladi:\n\n• Ixlos, shukr, sabr va rizo — ruhiy barqarorlik asosi.\n• Hayo, iffat va adab — insoniy ziynatning eng goʻzal koʻrinishi.\n• Himmat, azm va jidd-u jahd — maqsad sari qatʼiyat bilan intilish.\n• Adolat, afv, hilm (muloyimlik) va shafqat — ustoz va rahbar uchun eng muhim fazilatlar.\n• Vafo, sidq (rostgoʻylik), mashvarat va farosat — jamoaviy hamkorlik va ishonch poydevori.',
+      uz_cyr:
+        'Ҳусайн Воиз Кошифийнинг «Ахлоқи муҳсиний» асари Шарқ ахлоқ илмининг энг нодир қўлланмаларидан биридир. Асар 40 бобга бўлиниб, хар бир бобда ҳаётий ҳикоятлар орқали бир фазилат ёритилади:\n\n• Ихлос, шукр, сабр ва ризо — руҳий барқарорлик асоси.\n• Ҳаё, иффат ва адаб — инсоний зийнатнинг энг гўзал кўриниши.\n• Ҳиммат, азм ва жидд-у жаҳд — мақсад сари қатъият билан интилиш.\n• Адолат, афв, ҳилм (мулойимлик) ва шафқат — устоз ва раҳбар учун энг муҳим фазилатлар.\n• Вафо, сидқ (ростгўйлик), машварат ва фаросат — жамоавий ҳамкорлик ва ишонч пойдевори.',
+    },
+    tags: [
+      { uz_lat: 'Axloqi muhsiniy', uz_cyr: 'Ахлоқи муҳсиний' },
+      { uz_lat: 'Axloq', uz_cyr: 'Ахлоқ' },
+    ],
+  },
+  {
+    id: 'k-fo1',
+    title: {
+      uz_lat: 'Fozil odamlar shahri: Baxt-saodat va komil jamiyat falsafasi',
+      uz_cyr: 'Фозил одамлар шаҳри: Бахт-саодат ва комил жамият фалсафаси',
+    },
+    author: {
+      uz_lat: 'Abu Nasr Forobiy',
+      uz_cyr: 'Абу Наср Форобий',
+    },
+    year: 'X asr (Toshkent nashri)',
+    type: 'book',
+    category: 'falsafa',
+    readTimeMinutes: 12,
+    externalUrl:
+      'https://www.ziyouz.com/books/axloq_va_odob/Abu%20Nasr%20Forobiy.%20Fozil%20odamlar%20shahri.pdf',
+    sourcePlatform: 'Ziyouz.com',
+    summary: {
+      uz_lat:
+        'Forobiyning fozil jamiyat, oʻzaro yordam, baxt-saodatga erishish hamda donishmand rahbar va ustozda boʻlishi shart 12 fazilat haqidagi taʼlimoti.',
+      uz_cyr:
+        'Форобийнинг фозил жамият, ўзаро ёрдам, бахт-саодатга эришиш ҳамда донишманд раҳбар ва устозда бўлиши шарт 12 фазилат ҳақидаги таълимоти.',
+    },
+    content: {
+      uz_lat:
+        '«Muallimi soniy» Abu Nasr Forobiy «Fozil odamlar shahri» asarida insonning yakka holda kamolotga yeta olmasligini, faqat oʻzaro hamkorlik va maʼrifatli jamiyatda baxt-saodatga erishishini isbotlaydi.\n\nFozil jamiyat ustoz va rahbarida boʻlishi zarur asosiy sifatlar:\n1. Sogʻlom aql va nozik farosat.\n2. Kuchli xotira va nutq ravonligi (fikrni aniq yetkazish).\n3. Ilm-maʼrifatga muhabbat va oʻrganishdan charchamaslik.\n4. Rostgoʻylikni sevish va yolgʻondan nafratlanish.\n5. Adolatparvarlik, nafsi toʻqlik va ezgu ishlarda qatʼiyat.',
+      uz_cyr:
+        '«Муаллими соний» Абу Наср Форобий «Фозил одамлар шаҳри» асарида инсоннинг якка ҳолда камолотга ета олмаслигини, фақат ўзаро ҳамкорлик ва маърифатли жамиятда бахт-саодатга эришишини исботлайди.\n\nФозил жамият устоз ва раҳбарида бўлиши зарур асосий сифатлар:\n1. Соғлом ақл ва нозик фаросат.\n2. Кучли хотира ва нутқ равонлиги (фикрни аниқ етказиш).\n3. Илм-маърифатга муҳаббат ва ўрганишдан чарчамаслик.\n4. Ростгўйликни севиш ва ёлғондан нафратланиш.\n5. Адолатпарварлик, нафси тўқлик ва эзгу ишларда қатъият.',
+    },
+    tags: [
+      { uz_lat: 'Forobiy', uz_cyr: 'Форобий' },
+      { uz_lat: 'Falsafa', uz_cyr: 'Фалсафа' },
+    ],
+  },
+  {
+    id: 'k-fo2',
+    title: {
+      uz_lat: 'Forobiy: Ilmlarning kelib chiqishi va taʼlim-tarbiya hikmatlari',
+      uz_cyr: 'Форобий: Илмларнинг келиб чиқиши ва таълим-тарбия ҳикматлари',
+    },
+    author: {
+      uz_lat: 'Abu Nasr Forobiy',
+      uz_cyr: 'Абу Наср Форобий',
+    },
+    year: 'X asr (Toshkent nashri)',
+    type: 'article',
+    category: 'pedagogika',
+    readTimeMinutes: 9,
+    externalUrl:
+      'https://www.ziyouz.com/books/axloq_va_odob/Abu%20Nasr%20Forobiy.%20Fozil%20odamlar%20shahri.pdf',
+    sourcePlatform: 'Ziyouz.com',
+    summary: {
+      uz_lat:
+        'Forobiyning taʼlim (soʻz va tushuntirish) hamda tarbiya (xalq va oʻquvchilarda axloqiy odatlarni shakllantirish) metodikasi.',
+      uz_cyr:
+        'Форобийнинг таълим (сўз ва тушунтириш) ҳамда тарбия (халқ ва ўқувчиларда ахлоқий одатларни шакллантириш) методикаси.',
+    },
+    content: {
+      uz_lat:
+        'Forobiy taʼlim va tarbiyani bir-biridan ajratib, ammo uzviy bogʻliq jarayon sifatida taʼriflaydi:\n\n• Taʼlim — faqat soʻz va oʻrgatish orqali nazariy bilimlarni berishdir.\n• Tarbiya — amaliy koʻnikma, yaxshi xulq va foydali odatlarni sabr bilan singdirishdir.\n• Ragʻbat va majburlash: Agar oʻquvchi oʻz ixtiyori bilan oʻrganishga intilsa — muloyimlik va ragʻbat yetarli; aks holda qatʼiyat va intizom bilan toʻgʻri yoʻlga solinadi.\n• Mantiq va til ilmi barcha fanlarni toʻgʻri tushunishning kalitidir.',
+      uz_cyr:
+        'Форобий таълим ва тарбияни бир-биридан ажратиб, аммо узвий боғлиқ жараён сифатида таърифлайди:\n\n• Таълим — фақат сўз ва ўргатиш орқали назарий билимларни беришдир.\n• Тарбия — амалий кўникма, яхши хулқ ва фойдали одатларни сабр билан сингдиришдир.\n• Рағбат ва мажбурлаш: Агар ўқувчи ўз ихтиёри билан ўрганишга интилса — мулойимлик ва рағбат етарли; акс ҳолда қатъият ва интизом билан тўғри йўлга солинади.\n• Мантиқ ва тил илми барча фанларни тўғри тушунишнинг калитидир.',
+    },
+    tags: [
+      { uz_lat: 'Forobiy', uz_cyr: 'Форобий' },
+      { uz_lat: 'Pedagogika', uz_cyr: 'Педагогика' },
+    ],
+  },
+  {
+    id: 'k-qb1',
+    title: {
+      uz_lat: 'Qutadgʻu bilig (Saodatga eltuvchi bilim)',
+      uz_cyr: 'Қутадғу билиг (Саодатга элтувчи билим)',
+    },
+    author: {
+      uz_lat: 'Yusuf Xos Hojib',
+      uz_cyr: 'Юсуф Хос Ҳожиб',
+    },
+    year: '1069 (Milliy kutubxona)',
+    type: 'book',
+    category: 'adabiyot',
+    readTimeMinutes: 11,
+    externalUrl: 'https://qr.natlib.uz/book/get/608',
+    sourcePlatform: 'Natlib.uz',
+    summary: {
+      uz_lat:
+        'Toʻrt asosiy timsol — Adolat (Kuntugʻdi), Davlat (Oytoʻldi), Aql (Oʻgdulmish) va Qanoat (Oʻzgʻurmish) orqali komil inson va jamiyat tarbiyasi.',
+      uz_cyr:
+        'Тўрт асосий тимсол — Адолат (Кунтуғди), Давлат (Ойтўлди), Ақл (Ўгдулмиш) ва Қаноат (Ўзғурмиш) орқали комил инсон ва жамият тарбияси.',
+    },
+    content: {
+      uz_lat:
+        'XI asrda yaratilgan «Qutadgʻu bilig» turkiy xalqlar axloqiy va pedagogik tafakkurining shoh asaridir.\n\nAsarning asosiy gʻoyalari:\n1. Bilim va aql qadri: «Bilim birla bilsa, uqush birla uq» — insonning ulugʻligi uning ilmi va aqlidadir.\n2. Til odobi: «Boshga yetadigan koʻp balolar til tufaylidir» — soʻzni oʻylab, kamtarona va rost gapirish.\n3. Adolat va halollik: Har qanday boshqaruv va ustozlikning asosiy mezoni — begʻaraz adolatdir.\n4. Farzand tarbiyasi: Bolaga yoshlikdan ilm, hunar va goʻzal odob oʻrgatish ota-onaning eng oliy burchidir.',
+      uz_cyr:
+        'XI асрда яратилган «Қутадғу билиг» туркий халқлар ахлоқий ва педагогик тафаккурининг шоҳ асаридир.\n\nАсарнинг асосий ғоялари:\n1. Билим ва ақл қадри: «Билим бирла билса, уқуш бирла уқ» — инсоннинг улуғлиги унинг илми ва ақлидадир.\n2. Тил одоби: «Бошга етадиган кўп балолар тил туфайлидир» — сўзни ўйлаб, камтарона ва рост гапириш.\n3. Адолат ва ҳалоллик: Ҳар қандай бошқарув ва устозликнинг асосий мезони — беғараз адолатдир.\n4. Фарзанд тарбияси: Болага ёшликдан илм, ҳунар ва гўзал одоб ўргатиш ота-онанинг энг олий бурчидир.',
+    },
+    tags: [
+      { uz_lat: 'Qutadgʻu bilig', uz_cyr: 'Қутадғу билиг' },
+      { uz_lat: 'Adabiyot', uz_cyr: 'Адабиёт' },
+    ],
+  },
+  {
+    id: 'k-qn1',
+    title: {
+      uz_lat: 'Qobusnoma: Ota nasihatlari va hayotiy axloq qoidalari',
+      uz_cyr: 'Қобуснома: Ота насиҳатлари ва ҳаётий ахлоқ қоидалари',
+    },
+    author: {
+      uz_lat: 'Kaykovus (Unsurulmaoniy)',
+      uz_cyr: 'Кайковус (Унсурулмаоний)',
+    },
+    year: '1082 (Milliy kutubxona)',
+    type: 'book',
+    category: 'axloq',
+    readTimeMinutes: 10,
+    externalUrl: 'https://qr.natlib.uz/book/get/540',
+    sourcePlatform: 'Natlib.uz',
+    summary: {
+      uz_lat:
+        '44 bobdan iborat pandnoma: ota-onani hurmat qilish, ilm oʻrganish, nutq odobi, doʻst tanlash, halol mehnat va farzand tarbiyasi haqida.',
+      uz_cyr:
+        '44 бобдан иборат панднома: ота-онани ҳурмат қилиш, илм ўрганиш, нутқ одоби, дўст танлаш, ҳалол меҳнат ва фарзанд тарбияси ҳақида.',
+    },
+    content: {
+      uz_lat:
+        'Kaykovus oʻgʻli Gilonshohga bagʻishlab yozgan «Qobusnoma» asari Sharq pedagogikasining amaliy dasturidir.\n\nMuhim pedagogik va axloqiy oʻgitlar:\n• Ota-ona haqqi: Ota-onani ranjitmaslik va ularga chin dildan xizmat qilish saodat kalitidir.\n• Soʻz odobi: «Bilib gapir, bilmagan narsangni gapirma; koʻp tingla, oz soʻzla».\n• Hunar va ilm: «Mol-dunyo yoʻqolishi mumkin, lekin hunar va ilm doimo inson bilan qoladi».\n• Farzand tarbiyasi: Bolani nazorat va mehr bilan ulgʻaytirish, unga halol kasb va adab oʻrgatish.',
+      uz_cyr:
+        'Кайковус ўғли Гилоншоҳга бағишлаб ёзган «Қобуснома» асари Шарқ педагогикасининг амалий дастуридир.\n\nМуҳим педагогик ва ахлоқий ўгитлар:\n• Ота-она ҳаққи: Ота-онани ранжитмаслик ва уларга чин дилдан хизмат қилиш саодат калитидир.\n• Сўз одоби: «Билиб гапир, билмаган нарсангни гапирма; кўп тингла, оз сўзла».\n• Ҳунар ва илм: «Мол-дунё йўқолиши мумкин, лекин ҳунар ва илм доимо инсон билан қолади».\n• Фарзанд тарбияси: Болани назорат ва меҳр билан улғайтириш, унга ҳалол касб ва адаб ўргатиш.',
+    },
+    tags: [
+      { uz_lat: 'Qobusnoma', uz_cyr: 'Қобуснома' },
+      { uz_lat: 'Axloq', uz_cyr: 'Ахлоқ' },
+    ],
+  },
+  {
+    id: 'k-mq1',
+    title: {
+      uz_lat: 'Mahbub ul-qulub (1-qism): Insonlar tabaqasi va ustoz odobi',
+      uz_cyr: 'Маҳбуб ул-қулуб (1-қисм): Инсонлар табақаси ва устоз одоби',
+    },
+    author: {
+      uz_lat: 'Alisher Navoiy',
+      uz_cyr: 'Алишер Навоий',
+    },
+    year: '1500 (Ziyouz nashri)',
+    type: 'book',
+    category: 'adabiyot',
+    readTimeMinutes: 11,
+    externalUrl:
+      'https://ziyouz.com/books/alisher_navoiy_asarlari/Alisher%20Navoiy.%20Mahbubul%20qulub.pdf',
+    sourcePlatform: 'Ziyouz.com',
+    summary: {
+      uz_lat:
+        'Navoiyning «Mahbub ul-qulub» 1-qismi (40 fasl): olimlar, mudarrislar, maktabdor ustozlar, tabiblar va jamiyat tabaqalarining axloqiy mezonlari.',
+      uz_cyr:
+        'Навоийнинг «Маҳбуб ул-қулуб» 1-қисми (40 фасл): олимлар, мударрислар, мактабдор устозлар, табиблар ва жамият табақаларининг ахлоқий мезонлари.',
+    },
+    content: {
+      uz_lat:
+        'Alisher Navoiy hayotining oxirida yozgan «Mahbub ul-qulub» («Qalblar sevgilisi») asarining birinchi qismida jamiyatdagi turli kasb va tabaqalar axloqini tahlil qiladi.\n\n• Haqiqiy olim va mudarris: Ilmi bilan amal qiladigan, taʼmagirlikdan yiroq, shogirdiga mehribon va sabrli ustoz.\n• Maktabdor (boshlangʻich sinf oʻqituvchisi): Bolalar bilan ishlash mashaqqatini koʻtaruvchi, toshdan gul undiruvchi zot sifatida ulugʻlanadi.\n• Ota-ona va ustoz haqqi: «Haq yoʻlida kim senga bir harf oʻqitmish ranj ila, Aylamak boʻlmas ado oning haqin yuz ganj ila».',
+      uz_cyr:
+        'Алишер Навоий ҳаётининг охирида ёзган «Маҳбуб ул-қулуб» («Қалблар севгилиси») асарининг биринчи қисмида жамиятдаги турли касб ва табақалар ахлоқини таҳлил қилади.\n\n• Ҳақиқий олим ва мударрис: Илми билан амал қиладиган, таъмагирликдан йироқ, шогирдига меҳрибон ва сабрли устоз.\n• Мактабдор (бошланғич синф ўқитувчиси): Болалар билан ишлаш машаққатини кўтарувчи, тошдан гул ундирувчи зот сифатида улуғланади.\n• Ота-она ва устоз ҳаққи: «Ҳақ йўлида ким сенга бир ҳарф ўқитмиш ранж ила, Айламак бўлмас адо онинг ҳақин юз ганж ила».',
+    },
+    tags: [
+      { uz_lat: 'Mahbub ul-qulub', uz_cyr: 'Маҳбуб ул-қулуб' },
+      { uz_lat: 'Adabiyot', uz_cyr: 'Адабиёт' },
+    ],
+  },
+  {
+    id: 'k-mq2',
+    title: {
+      uz_lat: 'Mahbub ul-qulub (2–3-qismlar): Axloqiy fazilatlar va tanbehlar',
+      uz_cyr: 'Маҳбуб ул-қулуб (2–3-қисмлар): Ахлоқий фазилатлар ва танбеҳлар',
+    },
+    author: {
+      uz_lat: 'Alisher Navoiy',
+      uz_cyr: 'Алишер Навоий',
+    },
+    year: '1500 (Ziyouz nashri)',
+    type: 'book',
+    category: 'axloq',
+    readTimeMinutes: 10,
+    externalUrl:
+      'https://ziyouz.com/books/alisher_navoiy_asarlari/Alisher%20Navoiy.%20Mahbubul%20qulub.pdf',
+    sourcePlatform: 'Ziyouz.com',
+    summary: {
+      uz_lat:
+        'Asarning 2-qismidagi 10 axloqiy bob (Qanoat, Sabr, Tavozuʼ, Rizo va b.) hamda 3-qismidagi 127 hikmatli tanbeh va maqollar.',
+      uz_cyr:
+        'Асарнинг 2-қисмидаги 10 ахлоқий боб (Қаноат, Сабр, Тавозуъ, Ризо ва б.) ҳамда 3-қисмидаги 127 ҳикматли танбеҳ ва мақоллар.',
+    },
+    content: {
+      uz_lat:
+        '«Mahbub ul-qulub»ning ikkinchi qismida inson qalbini poklovchi 10 ta fazilat — Tavba, Zuhd, Tavakkul, Qanoat, Sabr, Tavozuʼ, Zikr, Tavajjuh, Rizo va Ishq tahlil qilinadi.\n\nUchinchi qismda esa 127 ta qisqa va loʻnda tanbehlar berilgan:\n• «Oz-oz oʻrganib dono boʻlur, qatra-qatra yigʻilib daryo boʻlur».\n• «Tiliga ixtiyorsiz — eliga eʼtiborsiz».\n• «Vafosizda hayo yoʻq, hayosizda vafo yoʻq».\n• «Kamtarlik — ulugʻlik ziynati, takabburlik — razolat nishonasi».',
+      uz_cyr:
+        '«Маҳбуб ул-қулуб»нинг иккинчи қисмида инсон қалбини покловчи 10 та фазилат — Тавба, Зуҳд, Таваккул, Қаноат, Сабр, Тавозуъ, Зикр, Таважжуҳ, Ризо ва Ишқ таҳлил қилинади.\n\nУчинчи қисмда эса 127 та қисқа ва лўнда танбеҳлар берилган:\n• «Оз-оз ўрганиб доно бўлур, қатра-қатра йиғилиб дарё бўлур».\n• «Тилига ихтиёрсиз — элига эътиборсиз».\n• «Вафосизда ҳаё йўқ, ҳаёсизда вафо йўқ».\n• «Камтарлик — улуғлик зийнати, такаббурлик — разолат нишонаси».',
+    },
+    tags: [
+      { uz_lat: 'Mahbub ul-qulub', uz_cyr: 'Маҳбуб ул-қулуб' },
+      { uz_lat: 'Axloq', uz_cyr: 'Ахлоқ' },
+    ],
+  },
+  {
+    id: 'k-my1',
+    title: {
+      uz_lat: 'Maʼrifat yogʻdusi (Guliston va Boʻston hikmatlari)',
+      uz_cyr: 'Маърифат ёғдуси (Гулистон ва Бўстон ҳикматлари)',
+    },
+    author: {
+      uz_lat: 'Saʼdiy Sheroziy',
+      uz_cyr: 'Саъдий Шерозий',
+    },
+    year: '2015 (Hilol-Nashr)',
+    type: 'book',
+    category: 'adabiyot',
+    readTimeMinutes: 9,
+    externalUrl: 'https://qr.natlib.uz/book/get/555?lang=uz',
+    sourcePlatform: 'Natlib.uz',
+    summary: {
+      uz_lat:
+        'Saʼdiy Sheroziyning «Guliston» va «Boʻston» asarlaridan saralangan rostgoʻylik, nutq odobi, kamtarlik va ilm haqidagi hikmatlari.',
+      uz_cyr:
+        'Саъдий Шерозийнинг «Гулистон» ва «Бўстон» асарларидан сараланган ростгўйлик, нутқ одоби, камтарлик ва илм ҳақидаги ҳикматлари.',
+    },
+    content: {
+      uz_lat:
+        '«Hayot muallimi» Saʼdiy Sheroziyning «Maʼrifat yogʻdusi» toʻplami (Ogahiy, Gʻafur Gʻulom, Chustiy, Ergash Ochilov tarjimalarida) yoshlarga hayotiy odob va maʼrifat saboqlarini beradi:\n\n• Haqgoʻylik: «Kimga boʻlsa haqgoʻylik odat, Olamdan u topgay saodat».\n• Nutq odobi: «Avval oʻylab, keyin soʻzla har nafas, Fikringni yaxshilab pishirib soʻzla».\n• Yolgʻonning zarari: «Yolgʻon qilich zarbiga oʻxshaydi: jarohati tuzalsa ham, izi qoladi».\n• Hayotiy meros: «Jismimizdan qolmas bir kun nom-nishon, Yodgor boʻlib qolar soʻzimiz faqat».',
+      uz_cyr:
+        '«Ҳаёт муаллими» Саъдий Шерозийнинг «Маърифат ёғдуси» тўплами (Огаҳий, Ғафур Ғулом, Чустий, Эргаш Очилов таржималарида) ёшларга ҳаётий одоб ва маърифат сабоқларини беради:\n\n• Ҳақгўйлик: «Кимга бўлса ҳақгўйлик одат, Оламдан у топгай саодат».\n• Нутқ одоби: «Аввал ўйлаб, кейин сўзла ҳар нафас, Фикрингни яхшилаб пишириб сўзла».\n• Ёлғоннинг зарари: «Ёлғон қилич зарбига ўхшайди: жароҳати тузалса ҳам, изи қолади».\n• Ҳаётий мерос: «Жисмимиздан қолмас бир кун ном-нишон, Ёдгор бўлиб қолар сўзимиз фақат».',
+    },
+    tags: [
+      { uz_lat: 'Maʼrifat yogʻdusi', uz_cyr: 'Маърифат ёғдуси' },
+      { uz_lat: 'Adabiyot', uz_cyr: 'Адабиёт' },
+    ],
+  },
+  {
+    id: 'k-as1',
+    title: {
+      uz_lat: 'Axloqshunoslik: Axloq falsafasi, mezonlar va jadidlar merosi',
+      uz_cyr: 'Ахлоқшунослик: Ахлоқ фалсафаси, мезонлар ва жадидлар мероси',
+    },
+    author: {
+      uz_lat: 'Abdulla Sher',
+      uz_cyr: 'Абдулла Шер',
+    },
+    year: '2010 (Toshkent)',
+    type: 'book',
+    category: 'falsafa',
+    readTimeMinutes: 12,
+    externalUrl:
+      'https://namdu.uz/media/Books/pdf/2024/07/07/NamDU-ARM-9429-Axloqshunoslik_.pdf',
+    sourcePlatform: 'NamDU ARM',
+    summary: {
+      uz_lat:
+        'Axloqshunoslik fani predmeti, Turkiston maʼrifatchilari (jadidlar) axloqiy qarashlari hamda ezgulik, burch, vijdon, or-nomus mezonlari.',
+      uz_cyr:
+        'Ахлоқшунослик фани предмети, Туркистон маърифатчилари (жадидлар) ахлоқий қарашлари ҳамда эзгулик, бурч, виждон, ор-номус мезонлари.',
+    },
+    content: {
+      uz_lat:
+        'Abdulla Sherning «Axloqshunoslik» darsligi (1 va 2-qismlar) axloqiy tafakkur tarixini va nazariy asoslarini tizimli yoritadi:\n\n1. Axloqiy tafakkur tarixi: Qadimgi Sharq, Yunon falsafasi, Markaziy Osiyo mutafakkirlari (Forobiy, Ibn Sino, Navoiy) hamda Turkiston jadidlarining axloqiy-maʼrifiy qarashlari.\n2. Axloqning asosiy mezoniy tushunchalari (kategoriyalari): Ezgulik va yovuzlik, adolat, burch, vijdon, or-nomus, baxt va hayot mazmuni.\n3. Ixtiyor erkinligi va masʼuliyat: Inson oʻz tanlovi uchun axloqiy javobgardir.',
+      uz_cyr:
+        'Абдулла Шернинг «Ахлоқшунослик» дарслиги (1 ва 2-қисмлар) ахлоқий тафаккур тарихини ва назарий асосларини тизимли ёритади:\n\n1. Ахлоқий тафаккур тарихи: Қадимги Шарқ, Юнон фалсафаси, Марказий Осиё мутафаккирлари (Форобий, Ибн Сино, Навоий) ҳамда Туркистон жадидларининг ахлоқий-маърифий қарашлари.\n2. Ахлоқнинг асосий мезоний тушунчалари (категориялари): Эзгулик ва ёвузлик, адолат, бурч, виждон, ор-номус, бахт ва ҳаёт мазмуни.\n3. Ихтиёр эркинлиги ва масъулият: Инсон ўз танлови учун ахлоқий жавобгардир.',
+    },
+    tags: [
+      { uz_lat: 'Axloqshunoslik', uz_cyr: 'Ахлоқшунослик' },
+      { uz_lat: 'Falsafa', uz_cyr: 'Фалсафа' },
+    ],
+  },
+  {
+    id: 'k-as2',
+    title: {
+      uz_lat: 'Axloqshunoslik: Oila, jamiyat va zamonaviy axloqiy tarbiya',
+      uz_cyr: 'Ахлоқшунослик: Оила, жамият ва замонавий ахлоқий тарбия',
+    },
+    author: {
+      uz_lat: 'Abdulla Sher',
+      uz_cyr: 'Абдулла Шер',
+    },
+    year: '2010 (Toshkent)',
+    type: 'book',
+    category: 'pedagogika',
+    readTimeMinutes: 10,
+    externalUrl:
+      'https://namdu.uz/media/Books/pdf/2024/07/07/NamDU-ARM-9429-Axloqshunoslik_.pdf',
+    sourcePlatform: 'NamDU ARM',
+    summary: {
+      uz_lat:
+        'Darslikning 3-qismi: oila, mahalla va fuqarolik jamiyatining axloqiy asoslari, shaxs axloqiy madaniyati va zamonaviy tarbiya vositalari.',
+      uz_cyr:
+        'Дарсликнинг 3-қисми: оила, маҳалла ва фуқаролик жамиятининг ахлоқий асослари, шахс ахлоқий маданияти ва замонавий тарбия воситалари.',
+    },
+    content: {
+      uz_lat:
+        '«Axloqshunoslik» darsligining uchinchi qismi bevosita amaliy tarbiya va jamiyat hayotiga bagʻishlangan:\n\n• Oila va mahalla: Axloqiy tarbiyaning ilk maktabi oila boʻlib, mahalla esa ijtimoiy nazorat va hamjihatlik muhitini yaratadi.\n• Shaxs axloqiy madaniyati: Muomala odobi, kasbiy etika (xususan pedagogik odob) va ekologik axloq.\n• Zamonaviy axloqiy tarbiya yoʻllari: Shaxsiy namuna, badiiy adabiyot, milliy qadriyatlar va tanqidiy tahlil orqali oʻquvchida ichki axloqiy immunitetni shakllantirish.',
+      uz_cyr:
+        '«Ахлоқшунослик» дарслигининг учинчи қисми бевосита амалий тарбия ва жамият ҳаётига бағишланган:\n\n• Оила ва маҳалла: Ахлоқий тарбиянинг илк мактаби оила бўлиб, маҳалла эса ижтимоий назорат ва ҳамжиҳатлик муҳитини яратади.\n• Шахс ахлоқий маданияти: Муомала одоби, касбий этика (хусусан педагогик одоб) ва экологик ахлоқ.\n• Замонавий ахлоқий тарбия йўллари: Шахсий намуна, бадиий адабиёт, миллий қадриятлар ва танқидий таҳлил орқали ўқувчида ички ахлоқий иммунитетни шакллантириш.',
+    },
+    tags: [
+      { uz_lat: 'Axloqshunoslik', uz_cyr: 'Ахлоқшунослик' },
+      { uz_lat: 'Pedagogika', uz_cyr: 'Педагогика' },
+    ],
+  },
 ];
